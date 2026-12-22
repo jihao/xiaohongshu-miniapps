@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>雨后松坡 · 山路动作设计图</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ea;color:#183e34;font:16px/1.6 system-ui,"PingFang SC",sans-serif;margin:0}main{max-width:1150px;margin:auto;padding:16px 26px 60px}header,nav,.r{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding:0 0 15px;border-bottom:1px solid #c9cbbd;margin-bottom:18px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:.05em}small,.muted{color:#577169;font-size:14px}button{font:inherit;color:inherit;border:1px solid #bdc7ba;border-radius:30px;background:transparent;padding:6px 15px;cursor:pointer}button[aria-pressed=true],button:hover,#run{background:#154d40;color:white;border-color:#154d40}button:focus-visible{outline:3px solid #ea8b42}section{display:grid;grid-template-columns: minmax(280px,46%) 1fr;gap:32px}.painting{position:relative;align-self:start;overflow:hidden;border-radius:12px;box-shadow:0 6px 20px #14372d18}.painting img{display:block;width:100%}.painting svg{position:absolute;inset:0;width:100%;height:100%}
+aside{display:flex;flex-direction:column;gap:14px;padding:4px 0}h2{font:700 30px/1.3 "Songti SC",serif}#desc{min-height:3.4em}nav{justify-content:start}nav button{font-size:15px;padding:6px 13px}
+.panel{background:#e5ebdf;border-radius:14px;padding:14px 17px}canvas{width:100%;display:block;touch-action:pan-y;cursor:ew-resize}input{accent-color:#226850;flex:1;min-width:50px}#step{font-weight:bold;color:#a84422}.note{font-size:15px;border-left:3px solid #be562c;padding-left:13px}details{border-top:1px solid #c6c9bb;margin-top:24px;padding:12px 0}summary{cursor:pointer;font-weight:600}details img{width:100%;margin:12px auto;display:block}
+@media(max-width:760px){main{padding:12px}section{display:flex;flex-direction:column;gap:8px}.painting{width:min(100%,36vh);align-self:center}h1{font-size:21px}header{gap:4px;margin:0 0 10px;padding:0 0 8px}header small{display:none}nav button{font-size:14px;padding:5px 9px}aside{gap:10px}h2{font-size:23px}#desc{min-height:auto}p{font-size:15px}aside nav{order:-1;justify-content:center}}
+</style>
+<main><header><h1>雨后松坡 <small> / 松风岭</small></h1><a href="ridge.html" style="color:#174e41">体验连续行走 ↗</a></header>
+<section><div class="painting"><img src="slope.png" alt="雨后的山腰小路，树根、湿泥与石坎"><svg id="art" viewBox="0 0 1145 1374"></svg></div>
+<aside><nav id="tabs"><button>原画</button><button>山形</button><button>落脚面</button><button>走一遍</button></nav>
+<h2 id="title"></h2><p id="desc"></p>
+<div class="panel"><div class="r"><b>脚下的立体地形</b><small>拖动转向 · 高差放大</small></div>
+<canvas id="model" width="1020" height="536" aria-label="可转动的山坡剖面图"></canvas>
+<div class="r"><span>侧看</span><input id="angle" aria-label="地形观察角度" type="range" min="-85" max="85" value="-43"><span>侧看</span><button id="reset">复位</button></div></div>
+<div class="r"><button id="run">演示脚步</button><input id="clock" aria-label="分解动作" type="range" min="0" max="1000" value="0"><span id="step"></span></div><p class="note" id="note"></p>
+<p class="muted">原画为固定机位绘景，立体图为同一段路的简化设计模型。拖动进度可逐步查看动作。尺寸为关卡设计值。</p>
+</aside></section>
+<details><summary>镜头对照　/　怎样同时看清步子和路面</summary><img src="camera-study.png" alt="三种镜头示意"></details>
+<details><summary>附图　/　整座松风岭</summary><img src="songfeng-route.png" alt="路线及高度"></details></main>
+<script>
+const $=id=>document.getElementById(id),pi=Math.PI,{sin,cos,exp,abs,min,max,hypot}=Math
+const clamp=(v,a=0,b=1)=>max(a,min(v,b)),mix=(a,b,t)=>a+(b-a)*t
+const modes=[
+['把山势画进路面','左边山体挤进来，右边坡脚沉下去。先看清哪一块是站得住的地，再看哪里湿、哪里需要抬脚。'],
+['从横截面塑造山坡','沿路切出一排截面。每排分别画出山壁、内沿、路心、外沿和谷坡。改变路宽和左右高度，就能做出斜坡、凹槽和窄肩。'],
+['一双鞋能踩在哪儿？','蓝色是湿面，琥珀色是抬脚障碍，青绿是可承重的干面。石坎的顶面和立面要分开描，鞋底只能停在顶面。'],
+['前脚上去，身体再跟上','看橙色登山者的两只脚。支撑脚留在原地，另一脚抬起越障，落稳后髋部才抬升。立体模型可以转到侧面看。']]
+let mode=2,play=false,now=0
+const rows=[ // distance, lateral centre, height, halfwidth, left and right of painted surface
+[0,0,0,1.32,240,1360,946,1360],
+[1,-.08,.16,1.22,261,1080,920,1180],
+[1.65,-.14,.27,1.13,277,934,881,1070],
+[2.22,-.17,.36,1.08,236,795,862,942],
+[2.86,-.12,.46,1.02,286,736,815,802],
+[3.48,-.08,.54,.99,298,679,788,679],
+[3.48,-.08,.72,.99,299,613,792,613],
+[4.14,0,.75,.93,350,527,781,527],
+[4.14,0,.98,.93,355,462,780,462],
+[4.8,.1,1.01,.84,426,395,754,395],
+[4.8,.1,1.17,.84,427,339,753,339],
+[5.46,.19,1.20,.75,478,310,724,310],
+[6.18,.45,1.25,.64,559,246,803,246],
+[7,.89,1.30,.58,692,187,881,187],
+[7.7,1.25,1.35,.53,823,149,912,149]]
+function row(s){let i=0;while(i<rows.length-2&&s>=rows[i+1][0])i++
+ let a=rows[i],b=rows[i+1];return a.map((v,j)=>mix(v,b[j],clamp((s-a[0])/(b[0]-a[0]||1))))}
+function paper(s,u){let [,,,w,x,y,X,Y]=row(s),k=.5+u*.5;return [mix(x,X,k),mix(y,Y,k)]}
+const steps=[[.13,-.02],[.48,-.23],[.96,-.10],[1.32,-.36],[1.98,-.18],[2.41,-.48],[2.88,-.21],[3.23,-.48],[3.72,-.20],[4.39,-.37],[5.04,.06],[5.65,-.13],[6.18,.19],[6.69,-.21],[7.18,.16],[7.54,-.18]]
+const root=u=>1.65+.05*cos(6*u),rise=u=>.145-.07*u
+function ground(r,u){
+ let [s,x,z,w]=r,wall=max(0,-u-1),edge=max(0,u-1),mud=exp(-((u-.51)**2*9+(s-2.47)**2*3))
+ return [x+clamp(u,-1,1)*w+edge-wall,s,z+.06*max(0,-u)-.075*max(0,u)-.075*mud+wall*(1.28+.24*cos(s*2))-edge*(1.66+.25*sin(s*4))]
+}
+function feet(t){
+ let phase=t*(steps.length-2),i=min(steps.length-3,Math.floor(phase)),v=clamp(phase-i),f=clamp(v/.78),p=f*f*(3-2*f),a=steps[i],b=steps[i+1],c=steps[i+2]
+ let fixed=ground(row(b[0]),b[1]),from=ground(row(a[0]),a[1]),to=ground(row(c[0]),c[1]),swing=from.map((q,k)=>mix(q,to[k],p)),over=a[0]<1.65&&c[0]>1.65
+ let cut=clamp(f*2.4);swing[2]=mix(from[2],to[2],cut)+sin(pi*f)*(over?.31:.16)
+ let hip=from.map((q,k)=>.5*(mix(q,to[k],v)+fixed[k]));hip[2]+=.78-.05*sin(pi*v)
+ let foot=[fixed,swing];if(i%2===0)foot.reverse()
+ return {i,v,p,hip,foot,fixed,swing,s:mix(a[0],c[0],p),u:mix(a[1],c[1],p)}
+}
+function painted(){
+ let out=''
+ const path=(d,c)=>out+='<path d="'+d+'" fill="'+c+'" fill-opacity=".49" stroke="'+c+'" stroke-width="6" stroke-linejoin="round"/>'
+ const label=(x,y,str,c='#123e34')=>{let w=str.length*34+50;out+='<rect x="'+x+'" y="'+(y-34)+'" width="'+w+'" height="64" rx="18" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(y+10)+'" text-anchor="middle" font-size="32" font-weight="600" fill="white">'+str+'</text>'}
+ if(mode===1){
+  for(let r of rows){let [s,x,z,w,l,y,h,Y]=r;out+='<path d="M'+l+' '+y+' L'+h+' '+Y+'" stroke="#fff5cf" stroke-width="6" stroke-dasharray="14 9"/>'}
+  for(let j of [4,6])out+='<polyline fill="none" stroke="#ffae36" stroke-width="9" points="'+rows.map(r=>r[j]+','+r[j+1]).join(' ')+'"/>'
+  label(64,580,'山壁');label(881,587,'谷坡');label(302,1280,'入口 2.64 m');label(566,190,'窄肩 1.16 m')
+ }
+ if(mode===2){
+  path('M262 1015 Q340 965 463 1030 L628 1095 L849 1130 L908 1340 L275 1340Z','#58db9d')
+  path('M306 854 L280 779 L340 701 L512 699 L472 824 L478 935 L391 908Z','#58db9d')
+  path('M563 761 L652 694 L779 696 L752 779 L818 806 L816 930 L888 974 L876 1033 L751 1011 L634 972 L519 961 L508 845 Z','#4eafff')
+  path('M217 881 Q409 972 466 945 Q585 1034 658 997 Q803 1056 903 1072 L904 1100 Q750 1086 671 1045 Q557 1082 452 993 Q303 980 217 924Z','#ffc34f')
+  for(let d of ['M311 613L395 552L699 546L817 568L717 610L527 628Z','M362 450L452 408L677 410L779 437L630 473L481 466Z','M443 332L547 313L706 320L756 337L673 348L542 344Z'])path(d,'#58db9d')
+  label(74,1024,'树根 · 左高右低','#96501e');label(608,857,'湿泥凹槽','#245d89');label(246,760,'干土');label(422,500,'三块踏面');label(604,221,'横切山腰')
+ }
+ if(mode===3){
+  let q=feet(now)
+  steps.forEach(([s,u],k)=>{let [x,y]=paper(s,u);out+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(16-s)+'" ry="'+(24-s*1.8)+'" fill="'+(k<=q.i+1?'#fcf8d5':'#163e38')+'" stroke="#fff" stroke-width="3"/>'})
+  let [x,y]=paper(q.s,q.u),[X,Y]=paper(...steps[q.i+1]);out+='<circle cx="'+X+'" cy="'+Y+'" r="24" fill="none" stroke="#2effce" stroke-width="8"/><circle cx="'+x+'" cy="'+y+'" r="19" fill="#ff6424" stroke="#fff" stroke-width="5"/>'
+  label(44,74,'青圈支撑脚 · 橙点迈步脚')
+ }
+ $('art').innerHTML=out
+}
+function model(){
+ const ctx=$('model').getContext('2d'),a=+$('angle').value*pi/180
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,510,268)
+ const proj=([x,s,z])=>{let h=x-.4,b=s-3.85;return [255+43*(h*cos(a)-b*sin(a)),142-41*((h*sin(a)+b*cos(a))*.46+(z-.8)*1.17)]}
+ function paint(pts,c,w=0,stroke='#203e353d'){
+  ctx.beginPath();pts.map(proj).forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y))
+  ctx.lineJoin=ctx.lineCap='round'
+  if(!w){ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+  ctx.lineWidth=w||.65;ctx.strokeStyle=w?c:stroke;ctx.stroke()
+ }
+ let lanes=[-1.78,-1,-.65,-.3,0,.33,.7,1,1.84]
+ for(let j=rows.length-2;j>=0;j--){
+ let r=rows[j],n=rows[j+1]
+ for(let k=0;k<lanes.length-1;k++){
+ let i=a>0?k:lanes.length-2-k,l=lanes[i],h=lanes[i+1]
+ let c=i===0?'#607b55':i===7?'#37594c':r[0]===n[0]?'#72573d':(j>=6&&j<=10)?'#dcc29a':(j===2||j===3||j===4)&&l>=0?'#5898ad':'#d59d65'
+ if(mode===2&&i>0&&i<7&&c!=='#72573d'&&c!=='#5898ad')c='#7fc99c'
+ paint([ground(r,l),ground(r,h),ground(n,h),ground(n,l)],c)
+ }
+ }
+ for(let i=-10;i<10;i++){let u=i/10;let pts=[u,u+.1].map(v=>{let p=ground(row(root(v)),v);p[2]+=rise(v)*.52;return p});paint(pts,'#824523',rise(u)*50);paint(pts,'#f4ac42',rise(u)*24)}
+ const {foot,hip,i,v}=feet(now)
+ function add(p,x,y,z){return [p[0]+x,p[1]+y,p[2]+z]}
+ function ball(p,r,c){let [x,y]=proj(p);ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,pi*2);ctx.fill()}
+ for(let j of (a>0?[0,1]:[1,0])){
+ let side=j?1:-1,H=add(hip,side*.09,0,0),A=add(foot[j],0,0,.05)
+ let [x,y,z]=A.map((w,k)=>w-H[k]),len=hypot(x,y,z),bend=Math.sqrt(max(.002,.47**2-len*len/4)),l=hypot(y,z)||1
+ let knee=add(H,x/2,y/2-z*bend/l,z/2+y*bend/l)
+ paint([H,knee,A],j?'#162f3e':'#446479',6);paint([A,add(A,0,.15,0)],'#19282e',5);ball(foot[j],2.7,(i%2===j)?'#fe5b23':'#22e9ac')
+ }
+ let sh=[hip[0],hip[1]+.15,hip[2]+.43]
+ paint([hip,sh],'#ed5b2f',15)
+ for(let j of [-1,1]){let swing=.23*cos((i+v)*pi)*j;paint([add(sh,j*.17,0,0),add(sh,j*.24,swing,-.22),add(sh,j*.27,swing+.15,-.38)],'#aa4324',5)}
+ ball(add(sh,0,.04,.21),8,'#754730');ball(add(sh,0,.04,.28),7,'#f96b2d')
+ paint([add(hip,0,-.13,.14),add(sh,0,-.20,-.01)],'#763f21',14);paint([add(hip,0,-.15,.14),add(sh,0,-.22,-.01)],'#ffbd40',11)
+}
+function draw(){
+ let {i}=feet(now);$('clock').value=now*1000
+ let m=i<2?['接近','看树根后面的地面。先往左收半步，让支撑脚停在根前。']:i<4?['跨根','支撑脚留在根前，另一只脚抬高跨过。后脚也要抬，不能穿过树根。']:i<6?['绕湿泥','靠左走干土。右边的蓝色凹槽更低，走进去要缩短步幅。']:i<10?['上石坎','三级高差依次为 18、23、16 厘米。中间一级最高，脚先放稳，再伸膝抬髋。']:['横切','路面收窄，抬脚幅度回落，人物转向右前方，继续沿山腰走。']
+ $('step').textContent=m[0];$('note').textContent=m[1];painted();model()
+}
+function tab(n){
+ mode=n;document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ $('title').textContent=modes[n][0];$('desc').textContent=modes[n][1];draw()
+}
+let last=0,req
+function pause(){play=false;cancelAnimationFrame(req);$('run').textContent=now>=1?'再走一次':'演示脚步'}
+function advance(stamp){
+ if(!play)return
+ now=min(1,now+clamp(stamp-last,0,70)/14500);last=stamp;draw()
+ if(now===1)pause();else req=requestAnimationFrame(advance)
+}
+function run(){if(play){pause();return}if(now>=1)now=0;tab(3);play=true;last=performance.now();$('run').textContent='暂停';req=requestAnimationFrame(advance)}
+document.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>{pause();tab(j);if(j===3)run()})
+$('clock').oninput=e=>{pause();now=e.target.value/1000;tab(3)}
+$('run').onclick=run;$('angle').oninput=model;$('reset').onclick=()=>{$('angle').value=-43;model()}
+$('model').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);let x=e.clientX,k=+$('angle').value;e.currentTarget.onpointermove=f=>{if(f.currentTarget.hasPointerCapture(f.pointerId)){$('angle').value=clamp(k+(f.clientX-x)*.6,-85,85);model()}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+tab(2)
+</script></html>

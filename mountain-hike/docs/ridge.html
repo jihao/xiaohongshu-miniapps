@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>过鹰嘴 · 连续山路与单手操作</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f1e7;color:#183c34;margin:0;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{max-width:1060px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(320px,46%) 1fr;gap:46px;align-items:center}
+#scene{height:min(91vh,910px);min-height:520px;position:relative;overflow:hidden;border-radius:22px;background:#254938;box-shadow:0 14px 36px #133c3628;touch-action:none;user-select:none;cursor:grab;color:#fff;isolation:isolate}
+#scene *{pointer-events:none}#hill,canvas{position:absolute;top:0;left:0;display:block}#hill{transform-origin:0 0;max-width:none}canvas{height:100%;width:100%}
+#hud,footer{position:absolute;left:0;right:0;padding:22px;text-shadow:0 1px 4px #112d27;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#hud{top:0;background:linear-gradient(#081e1c9e,transparent);padding-bottom:56px}
+footer{bottom:0;padding-top:68px;background:linear-gradient(transparent,#0f241ee3);justify-content:center;flex-direction:column;gap:3px;font-size:14px}#meter{height:3px;position:absolute;top:60px;left:22px;right:22px;background:#ffffff50}#meter i{height:100%;display:block;background:#f8d073}h1,h2,p{margin:0}h1{font:700 44px/1.3 "Songti SC",serif;margin:12px 0}h2{font-size:19px;margin:22px 0 6px}small{color:#64776d;font-size:14px}p{color:#3d5d53}button,a{cursor:pointer;color:#18483c;border:1px solid #9daf9d;padding:7px 16px;border-radius:24px;font:inherit;background:none;text-decoration:none}button:hover,a:hover,.on{color:white;background:#174e41}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}article{padding:13px 0;border-top:1px solid #ced2c6;display:grid;grid-template-columns:95px 1fr;gap:5px}aside>p{margin-bottom:20px}#explain{min-height:3.5em}.tag{color:#b65230;font-weight:600;letter-spacing:.13em}#hint{font-size:17px}
+@media(max-width:750px){main{display:block;padding:0}#scene{height:78svh;min-height:430px;border-radius:0}aside{padding:16px}h1{font-size:30px}nav{gap:5px}button,a{font-size:14px;padding:6px 11px}#hud{padding-top:27px}}
+</style><main><div id="scene"><img id="hill" src="ridge.png" alt="挂在悬崖边的连续山路" draggable="false"><canvas id="actor"></canvas>
+<div id="hud"><b id="section"></b><span id="distance"></span></div><div id="meter"><i id="progress"></i></div>
+<footer><b id="hint">按住画面，出发</b><span id="direction">左右选脚下的位置　·　上推加速　·　下收减速</span></footer></div>
+<aside><div class="tag">松风岭　/　动作草图 02</div><h1>过鹰嘴，一口气走上去</h1><p>山壁从左边挤过来，右边是空谷。看到浅色脚印，提前左右挪。挡停后按住横拖，原地并步也能换边。</p>
+<article><b>按住</b><span>从按下的位置起算，保持不动就连续走。松手走完当前这一步，双脚停稳。</span></article>
+<article><b>左右挪</b><span>提前挑下一步落在哪里。移向山壁或路肩，到了弯道，人物会顺着路转身。</span></article>
+<article><b>上推 / 下收</b><span>上推迈开腿，回到原点恢复常步，往下收走碎步。手指不用一直往上滑。</span></article>
+<h2 id="what"></h2><p id="explain"></p>
+<nav><button id="again">回到坡脚</button><button id="watch">示范走法</button><button id="trace">显示路肩</button></nav>
+<small>可拖动的操作示意，演示一段山腰。正式设计为连续登山，当前图示不计分，不会坠落。</small>
+<nav><a href="terrain.html">看树根与落脚面 ↗</a><a href="ridge.png" target="_blank">看完整长图 ↗</a></nav></aside></main>
+<script>
+const el=id=>document.getElementById(id),scene=el('scene'),hill=el('hill'),cv=el('actor'),ctx=cv.getContext('2d')
+const {hypot,abs,cos,sin,min,max,PI}=Math,clamp=(a,l,h)=>max(l,min(a,h)),lerp=(a,b,t)=>a+(b-a)*t
+const path=[[175,1965,43],[168,1956,43],[161,1948,42],[153,1940,42],[129,1882,39],[142,1823,37],[239,1745,39],[283,1669,34],[289,1625,34],[253,1558,37],[161,1487,36],[119,1434,31],[122,1383,32],[165,1335,37],[249,1274,38],[294,1220,47],[271,1188,55],[217,1149,56],[198,1131,54],[214,1075,62],[197,1009,63],[198,968,61],[196,902,58],[181,846,56],[169,812,47],[148,773,51],[163,737,50],[226,693,43],[294,644,43],[358,592,39],[419,535,36],[468,490,34],[489,455,28],[461,425,16],[453,390,12],[449,353,15],[429,311,14],[388,268,14],[374,232,15],[406,202,15],[465,159,14],[511,122,14],[517,95,13],[469,65,14],[418,41,13]]
+const d=[0];for(let j=1;j<path.length;j++)d.push(d[j-1]+hypot(path[j][0]-path[j-1][0],path[j][1]-path[j-1][1]))
+const end=d[40],len=32
+function spot(q,lane=0){
+ let i=0;while(i<d.length-2&&d[i+1]<=q)i++
+ const p=path[i],n=path[i+1],t=clamp((q-d[i])/(d[i+1]-d[i]),0,1),w=lerp(p[2],n[2],t)
+ return {x:lerp(p[0],n[0],t)+lane*w,y:lerp(p[1],n[1],t),w,i}
+}
+const chapters=[
+ [0,'出发 · 顺坡找路','从慢步到常步','按住画面的下半部，试着不动手指走过第一个弯。再左右拖一点，看看脚下的位置。'],
+ [8,'外倾弯 · 碎石','进弯先收步','路面朝山谷倾斜，弯外都是小碎石。向下收一小段，往左挪到里面，再过弯。'],
+ [15,'鹰嘴 · 折返','先站住，再换方向','走到突出的鹰嘴，下一步向左上折回。松手让双脚并稳，再从新位置按住起步。'],
+ [18,'七级坎 · 水痕','抬膝，脚底落在石面','每一级锁定一个可踩的面。第三级右侧有水，试着向左收脚，看看高低脚的区别。'],
+ [26,'斜石板 · 临谷','靠内走，别踩亮边','右边石缝反光。向左挪一步，再收短步幅。连续大步走外侧会打滑，松手能站稳。'],
+ [32,'孤松 · 窄肩','过树后再加速','路窄到只够一人，双臂会展开。靠近路心慢慢走，穿过树枝时，头顶会被松枝短暂遮挡。'],
+ [38,'山坳 · 最后一个弯','还剩最后一段','走过岩角再放开步幅。这里结束本段图示，正式路线会继续接上山脊。']]
+let W,H,scale,offX,offY,start=null,auto=false,trace=false,current=0,aim=0,gait=1,phase=0,side=1,leg=null,last=0,raf=0,slip=0
+// Each decision is announced before contact. A stationary shuffle can clear a blocked line.
+const gates=[{at:10,to:-1,why:'弯外碎石',cue:'向左挪'},{at:23,to:1,why:'左侧碎边',cue:'向右挪'},{at:29,to:-1,why:'水痕延伸',cue:'向左挪'}]
+let blocked=null
+function coming(q){return gates.find(g=>q<d[g.at]&&d[g.at]-q<166)}
+let shoes=[{q:0,u:-.09},{q:0,u:.09}],lane=0
+function size(){
+ W=scene.clientWidth;H=scene.clientHeight
+ const r=min(devicePixelRatio||1,2);cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0)
+ scale=max(W/500,H/950);hill.style.width=724*scale+'px';draw()
+}
+function line(arr,c,w){ctx.beginPath();for(let [x,y] of arr)ctx.lineTo(x,y);ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+function circ(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,PI*2);ctx.fill()}
+function xy(p){return [p.x*scale+offX,p.y*scale+offY]}
+function next(){
+ let p=spot(current),i=p.i
+ if(auto){aim=(i>=18&&i<32)?-.43:(i>7&&i<15)?-.25:0;gait=i>=18&&i<38?0:1}
+ let gate=coming(current)
+ if(auto&&gate)aim=gate.to*.45
+ let climbing=i>=18&&i<26,narrow=i>=32
+ let u=lane+clamp(aim-lane,-.28,.28)
+ const wet=(i===20||i>=26&&i<32)&&u>.16&&gait===2
+ let ds=(narrow?[15,21,26]:[22,34,46])[gait]
+ let q=climbing?d[i+1]:min(end,current+ds,current<d[18]?d[18]:end)
+ blocked=null
+ if(gate&&q>=d[gate.at]&&u*gate.to<.16){
+  blocked=gate
+  if(abs(u-lane)<.005)return
+  q=current
+ }
+ let w=spot(q).w
+ let ahead=clamp(u+side*min(.20,5/w),-.84,.84)
+ leg={q,u,shoe:{q,u:ahead},old:shoes[side===1?1:0],duration:q===current?.26:wet?.62:climbing?[.52,.43,.36][gait]:[.41,.335,.285][gait],climbing,wet}
+ phase=0
+}
+function animate(ms){
+ raf=0;const dt=last?clamp((ms-last)/1000,0,.06):0;last=ms
+ if(!leg&&(start||auto)&&current<end)next()
+ if(leg){
+  phase=min(1,phase+dt/leg.duration)
+  if(phase===1){
+   lane=leg.u;current=leg.q;shoes[side===1?1:0]=leg.shoe;side*=-1;slip=leg.wet?.6:max(0,slip-.35);leg=null;phase=0
+   if(current>=end){auto=false;start=null;el('watch').textContent='示范走法'}
+   if(!start&&!auto){shoes[side===1?1:0]={q:current,u:lane+side*.09};slip=0}
+  }
+ }
+ draw();if(leg||((!blocked||abs(lane-aim)>.004||auto)&&(start||auto)&&current<end))raf=requestAnimationFrame(animate);else last=0
+}
+function kick(){if(!raf)raf=requestAnimationFrame(animate)}
+function draw(){
+ const tr=leg?phase:0,push=leg?.climbing?tr*tr*(3-2*tr):tr
+ const q=leg?lerp(current,leg.q,push):current,u=leg?lerp(lane,leg.u,push):lane
+ const center=spot(q),cam=spot(min(end,q+75)),p=spot(q,u)
+ offX=clamp(.48*W-(.7*center.x+.3*cam.x)*scale,W-724*scale,0);offY=clamp(.715*H-center.y*scale,H-2172*scale,0)
+ hill.style.transform='translate('+offX+'px,'+offY+'px)'
+ ctx.clearRect(0,0,W,H)
+ if(trace)for(let s of [-1,1]){ctx.setLineDash([6,5]);line(d.map(t=>xy(spot(t,s))),s===1?'#ffcb6b':'#96ffce',2.3);ctx.setLineDash([])}
+ let gate=coming(q)
+ if(gate){
+  const [gx,gy]=xy(spot(d[gate.at],gate.to*.46))
+  ctx.save();ctx.translate(gx,gy);ctx.rotate(gate.to*.31)
+  ctx.fillStyle='#143930c2';ctx.beginPath();ctx.ellipse(0,0,10,15,0,0,PI*2);ctx.fill()
+  ctx.strokeStyle='#fff5b9';ctx.lineWidth=2;ctx.stroke()
+  line([[-4,0],[0,-5],[4,0]],'#fff',2);ctx.restore()
+ }
+ const [X,Y]=xy(p),tilt=clamp((spot(q+18).x-spot(q-18).x)/36,-1,1)
+ const k=clamp((p.w+20)/72,.48,1.04)*scale
+ let wave=sin(PI*tr),lean=leg?.wet?wave*9:0,fly=leg?sin(PI*min(1,tr*1.22)):0
+ let feet=shoes.map(s=>spot(s.q,s.u))
+ if(leg){let f=min(1,tr*1.22);f=f*f*(3-2*f);feet[side===1?1:0]=spot(lerp(leg.old.q,leg.q,f),lerp(leg.old.u,leg.shoe.u,f))}
+ ctx.save();ctx.translate(X,Y);ctx.scale(k,k)
+ ctx.fillStyle='#36211352';ctx.beginPath();ctx.ellipse(0,0,18,6,0,0,PI*2);ctx.fill()
+ const hip=[lean+tilt*3,-32-wave*2],shoulder=[tilt*7-lean,-62-wave*2],balance=p.i>=32||lean>0
+ for(let j of [-1,1]){
+  let F=feet[j===1?1:0],h=leg&&side===j?fly:0
+  let fx=(F.x-p.x)*scale/k,fy=(F.y-p.y)*scale/k
+  const reach=max(1,hypot(fx,fy)/31);fx/=reach;fy/=reach
+  let foot=[fx,fy-h*(leg?.climbing?23:11)]
+  let knee=[lerp(hip[0],fx,.56)+j*(4+4*h)+tilt*h*7,lerp(hip[1],foot[1],.5)-h*7]
+  line([[hip[0]+j*4,hip[1]],knee,foot],'#172e38',10);line([knee,foot],'#3e5660',7)
+  line([[foot[0],foot[1]+1],[foot[0]+tilt*3,foot[1]-5]],'#352621',10);line([[foot[0]-3,foot[1]+1],[foot[0]+3,foot[1]+1]],'#fab859',2)
+ }
+ let swing=leg?side*cos(PI*tr):0
+ for(let j of [-1,1]){
+ let x=shoulder[0]+j*(balance?35:19),y=shoulder[1]+(balance?6:21)+swing*j*9
+ line([[shoulder[0]+j*9,shoulder[1]+3],[shoulder[0]+j*16,shoulder[1]+12],[x,y]],'#a6411b',10)
+ line([[shoulder[0]+j*9,shoulder[1]+3],[shoulder[0]+j*16,shoulder[1]+12],[x,y]],'#ff7228',7);circ(x,y+2,4,'#f6bb80')
+ }
+ line([hip,shoulder],'#8e3520',29);line([hip,shoulder],'#fb6624',25)
+ let [x,y]=shoulder;circ(x,y-12,13,'#3f2a21');circ(x+tilt*4,y-20,13,'#f45324')
+ line([[x-11,y-20],[x+11,y-20]],'#ff932c',5)
+ line([[x,y+5],[hip[0],hip[1]-4]],'#593420',23);line([[x,y+5],[hip[0],hip[1]-4]],'#f6ad32',18)
+ line([[x-6,y+7],[x+6,y+7]],'#ffe186',4);line([[hip[0]-6,hip[1]-6],[hip[0]+6,hip[1]-6]],'#ae5d21',6)
+ ctx.restore()
+ if(p.i>=30&&p.i<=35){
+ ctx.save();ctx.translate(offX,offY);ctx.scale(scale,scale);ctx.beginPath();ctx.moveTo(388,449);ctx.bezierCurveTo(427,346,472,400,516,402);ctx.lineTo(516,417);ctx.bezierCurveTo(466,420,444,363,400,455);ctx.closePath();ctx.clip();ctx.drawImage(hill,0,0,724,2172);ctx.restore()
+ }
+ if(start){
+ let x=start.x,y=start.y
+ circ(x,y,38,'#0d251f55');line([[x,y],[x+start.dx,y+start.dy]],'#ffedb98c',4);circ(x,y,5,'#fff');circ(x+start.dx,y+start.dy,12,'#ffbf52')
+ }
+ let chapter=chapters.filter(c=>c[0]<=p.i).at(-1)
+ el('section').textContent=chapter[1];el('what').textContent=chapter[2];el('explain').textContent=chapter[3]
+ el('distance').textContent=(len*q/end).toFixed(1)+' / '+len+' m';el('progress').style.width=q/end*100+'%'
+ el('hint').textContent=current>=end? '已翻过鹰嘴':blocked?blocked.why+' · '+blocked.cue:leg?.wet||slip?'踩滑了 · 松手稳住':start||auto?['碎步','常步','大步'][gait]+'　·　'+(aim<-.2?'靠山':aim>.2?'靠谷':'路心'):current?'已站稳 · 按住继续':'按住画面，出发'
+ el('direction').textContent=gate?gate.why+' · '+gate.cue+'到浅色脚印处':current>=end?'点「回到坡脚」重新体验':'左右选脚下的位置　·　上推加速　·　下收减速'
+}
+function stop(){start=null;auto=false;slip=0;el('watch').textContent='示范走法';kick()}
+function reset(){stop();blocked=null;current=0;leg=null;phase=lane=aim=0;side=1;gait=1;shoes=[{q:0,u:-.09},{q:0,u:.09}];draw()}
+scene.onpointerdown=e=>{if(start||!e.isPrimary||current>=end)return;stop();scene.setPointerCapture(e.pointerId);let b=scene.getBoundingClientRect();start={id:e.pointerId,x:e.clientX-b.left,y:e.clientY-b.top,X:e.clientX,Y:e.clientY,dx:0,dy:0,base:lane};aim=lane;gait=1;kick()}
+scene.onpointermove=e=>{if(!start||start.id!==e.pointerId)return;let x=e.clientX-start.X,y=e.clientY-start.Y;start.dx=clamp(x,-64,64);start.dy=clamp(y,-64,64);aim=clamp(start.base+Math.sign(x)*max(0,abs(x)-6)/75,-.66,.66);gait=y>25?0:y< -32?2:1;if(blocked)kick()}
+scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=e=>{if(start&&e.pointerId===start.id)stop()}
+el('again').onclick=reset;el('watch').onclick=()=>{if(auto){stop();return}if(current>=end)reset();start=null;auto=true;el('watch').textContent='停一下';kick()}
+el('trace').onclick=e=>{trace=!trace;e.target.classList.toggle('on',trace);e.target.textContent=trace?'隐藏路肩':'显示路肩';draw()}
+window.onblur=stop;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.onresize=size
+if(hill.complete)size();else hill.onload=size
+</script></html>
