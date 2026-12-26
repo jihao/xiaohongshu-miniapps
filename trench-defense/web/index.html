@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>打鬼子</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="field" aria-label="战壕机枪阵地，按住拖动射击"></canvas>
+  <canvas id="gunView" aria-hidden="true" hidden></canvas>
+  <header>
+    <div id="defense">
+      <svg viewBox="0 0 32 40"><path d="M16 3Q22 8 29 9V20Q28 30 16 37Q4 30 3 20V9Q10 8 16 3Z" stroke="currentColor" fill="none" stroke-width="2.6"/><path d="M16 8L25 12V20Q24 27 16 32Q8 27 7 20V12Z"/></svg>
+      <div>阵地 <b id="hp">100</b><div id="meter"><i></i></div></div>
+    </div>
+    <button id="missions" aria-label="查看百关战役">
+      <span id="level">第 1 关</span> <span class="arrow">›</span>
+      <small id="wave">第 1 波 / 3</small>
+    </button>
+    <button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg></button>
+    <div id="buff" hidden><i class="gear"></i><span></span></div>
+  </header>
+  <footer>
+    <button id="switchGun" aria-label="换枪">
+      <span id="currentIcon"></span>
+      <span class="loadout"><strong id="currentName"></strong><span id="ammo"><span id="count">60</span><span id="capacity"> / 60</span></span></span>
+      <span id="swap">换枪 ›</span>
+      <span id="rounds"><i></i></span>
+    </button>
+    <button id="air" hidden><i class="gear jet"></i>空袭<b id="flights">1</b></button>
+    <button id="grenade" aria-label="手榴弹" aria-pressed="false">
+      <svg viewBox="0 0 40 40"><g transform="rotate(32 20 20)">
+        <circle cx="11" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M15 4H28L35 18L32 20L26 8H24V11H15Z"/>
+        <path d="M13 13H18V20H9Q10 15 13 13M21 13H26Q29 15 30 20H21ZM8 22H18V29H8ZM21 22H31V29H21ZM9 31H18V38Q11 37 9 31M21 31H30Q28 37 21 38Z"/>
+      </g></svg>
+      <span id="throwLabel">手榴弹</span><b id="stock">2</b>
+    </button>
+    <button id="reload" aria-label="换弹"><svg viewBox="0 0 40 40"><path d="M4 18A16 16 0 0 1 31 8L36 3V17H22L27 12A10 10 0 0 0 10 18ZM36 22A16 16 0 0 1 9 32L4 37V23H18L13 28A10 10 0 0 0 30 22Z"/></svg><span>换弹</span></button>
+  </footer>
+  <div id="opening" hidden>
+    <strong id="gameName"></strong>
+    <span id="motto">真想把这箱子弹，送回九十年前</span>
+  </div>
+  <div id="hint">阵地准备中…</div>
+  <aside id="banner" hidden role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <div id="airdrop">
+      <i class="gear supplyIcon case"></i>
+      <small id="situation"></small>
+      <h2 id="pickTitle">空投补给 <span>三选一</span></h2>
+      <div id="offers"></div>
+      <div id="duration"></div>
+    </div>
+  </aside>
+  <section id="cover" hidden>
+    <article role="dialog" aria-modal="true" aria-labelledby="title">
+      <div id="place">暮山口防线</div>
+      <h1 id="title"></h1>
+      <div id="merit" hidden></div>
+      <div id="stats"></div>
+      <div id="prize" class="reward" hidden><i class="gear"></i><div><strong></strong><small></small></div></div>
+      <p id="tip"></p>
+      <div id="nextGoal" hidden>
+        <span id="goalName"></span><span id="goalLeft"></span>
+        <div><i id="goalMeter"></i></div>
+      </div>
+      <button id="resume">继续守卫</button>
+      <div class="actions" id="reportActions" hidden><button id="ranks">排行榜</button><button id="makePoster">生成战报图</button></div>
+      <div class="actions"><button id="restart">重开</button><button id="map">战役</button><button id="sound">音效开</button></div>
+    </article>
+  </section>
+  <section id="book" hidden>
+    <article role="dialog" aria-label="百关战役" aria-modal="true">
+      <div class="bookHead"><button id="stages">战役</button><button id="arsenal">战力</button><button id="bookRanks">排行榜</button><button id="back" aria-label="返回">×</button></div>
+      <div id="progress"></div>
+      <div id="sector">
+        <div class="switch"><button id="left" aria-label="上一战区">‹</button>
+          <div><strong id="region"></strong><small id="intel"></small></div>
+          <button id="right" aria-label="下一战区">›</button>
+        </div>
+        <div id="levels"></div>
+        <p id="brief"></p>
+        <button id="deploy">进入阵地</button>
+      </div>
+      <div id="perks" hidden></div>
+      <small id="saveState"></small>
+    </article>
+  </section>
+  <section id="locker" hidden>
+    <article role="dialog" aria-modal="true" aria-label="武器库">
+      <div class="bookHead"><strong>武器库</strong><small id="gunCount"></small><button id="closeLocker" aria-label="关闭武器库">×</button></div>
+      <p id="gunGoal"></p>
+      <div id="choices"></div>
+      <p id="gunDetails" aria-live="polite"></p>
+      <small id="gunHint">各枪独立装填，换枪保留剩余弹药</small>
+    </article>
+  </section>
+  <section class="reportLayer" id="standings" hidden>
+    <article role="dialog" aria-modal="true" aria-label="战功排行榜">
+      <div class="bookHead"><strong>战功排行榜</strong><button id="closeRanks" aria-label="关闭排行榜">×</button></div>
+      <div id="rankTabs"><button id="localRanks">本机战绩</button><button id="publicRanks">全服总榜</button></div>
+      <div id="rankStatus" role="status"></div>
+      <div id="rankRows"></div>
+      <button id="sendBest" hidden></button>
+      <small id="rankDetail"></small>
+      <details><summary>战功怎么算？</summary>击退每人 10 分，最高连击每次 20 分。守住阵地另加 1000 分、关卡数 × 100 和剩余耐久 × 5。</details>
+    </article>
+  </section>
+  <section class="reportLayer" id="poster" hidden>
+    <article role="dialog" aria-modal="true" aria-label="战报分享图">
+      <div class="bookHead"><strong>我的战报</strong><button id="closePoster" aria-label="关闭战报">×</button></div>
+      <canvas id="reportCanvas" width="1" height="1"></canvas>
+      <img id="reportImage" alt="本关战报" hidden>
+      <div class="actions"><button id="savePoster">保存到相册</button><button id="sharePoster">分享战报</button></div>
+      <small id="posterStatus" role="status"></small>
+    </article>
+  </section>
+  <script src="records.js"></script>
+  <script src="campaign.js"></script>
+  <script src="weapons.js"></script>
+  <script src="battle.js"></script>
+  <script src="impact.js"></script>
+  <script src="crews.js"></script>
+  <script src="supply.js"></script>
+  <script src="paint.js"></script>
+  <script src="powers.js"></script>
+  <script src="geometry.js"></script>
+  <script src="viewmodel.js"></script>
+  <script src="forge.js"></script>
+  <script src="samples.js"></script>
+  <script src="sound.js"></script>
+  <script src="game.js"></script>
+  <script src="locker.js"></script>
+  <script src="report.js"></script>
+  <script src="progress.js"></script>
+</body>
+</html>
