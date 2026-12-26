@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>火箭回收 · 发布素材</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07204b;font-family:"PingFang SC",sans-serif}
+article{position:relative;isolation:isolate;overflow:hidden;background:#06367f url(../../web/coast.jpg) center/100% 100% no-repeat}
+#cover{width:900px;height:1200px;color:white}
+#icon{width:512px;height:512px;background-size:152% auto;background-position:51% 47%}
+.logo{position:absolute;inset:0 0 auto;text-align:center;transform:skew(-10deg);font-size:167px;line-height:1.08;top:77px;letter-spacing:6px;font-weight:1000;-webkit-text-stroke:6px #fff;filter:drop-shadow(0 9px #2363be) drop-shadow(0 10px 5px #051c4f)}
+.logo span{color:#ffbd43;-webkit-text-stroke-color:#ffbd43}
+.sub{position:absolute;top:302px;width:100%;text-align:center;font-size:40px;font-weight:700;letter-spacing:7px;text-shadow:0 3px 10px #002673}
+.sub:before,.sub:after{content:"";display:inline-block;width:84px;height:3px;background:linear-gradient(90deg,transparent,#c8ebff);margin:0 26px 13px}
+.sub:after{transform:rotate(180deg)}
+.landing{position:absolute;left:10%;width:80%;top:76%;filter:drop-shadow(0 15px 12px #001236)}
+.vehicle{position:absolute;left:50%;height:40%;top:35%;width:0;transform:rotate(-8deg)}
+.vehicle img{position:absolute;top:0;left:-120px;height:100%;filter:drop-shadow(5px 7px 8px #071e534d)}
+#icon .vehicle{height:82%;top:5%;transform:rotate(18deg)}
+#icon .vehicle img{left:-105px;filter:drop-shadow(-3px 3px 8px #00194c88)}
+.jet{position:absolute;top:91%;height:31%;left:-32px;width:64px;filter:drop-shadow(0 0 9px #ffec58) drop-shadow(0 0 26px #ff6a07)}
+.jet:before,.jet:after{content:"";position:absolute;inset:0;background:linear-gradient(#2ba6ff,#ffe788 21%,#ff8816 43%,#ff5810 78%,transparent);clip-path:polygon(23% 0,77% 0,100% 29%,82% 50%,73% 45%,51% 100%,20% 53%,15% 67%,0 27%)}
+.jet:after{background:linear-gradient(#a0ecff,#fff 20%,#fffdba 71%,#ff9023);inset:0 11px 23%}
+.wash{position:absolute;top:81%;width:55%;height:6%;left:22%;background:radial-gradient(ellipse,#fff8d5 0%,#ffe5a566 31%,#d5ebff33 54%,transparent 71%);filter:blur(9px)}
+#icon .jet{width:82px;left:-41px;top:89%}
+#icon:before{content:"";position:absolute;inset:18%;border:4px solid #fff5c4ae;transform:rotate(-16deg) scale(1.45,.4);border-radius:50%;box-shadow:0 0 18px #fef4b544}
+</style>
+<article id="cover">
+ <div class="logo">火箭<span>回收</span></div>
+ <div class="sub">单指操控 · 20 关挑战</div>
+ <img class="landing" src="../../web/pad.png" alt="">
+ <div class="wash"></div>
+ <div class="vehicle"><div class="jet"></div><img alt="" src="../../web/rocket.png"></div>
+</article>
+<article id="icon">
+ <div class="vehicle"><div class="jet"></div><img alt="" src="../../web/rocket.png"></div>
+</article>
+</html>
