@@ -1,0 +1,20 @@
+{
+  "appName": "山行",
+  "slogan": "一指爬十关，挑战零跌落",
+  "version": "1.0.3",
+  "categories": [
+    "casual_game"
+  ],
+  "authorizations": [
+    "apiCloudStore"
+  ],
+  "advancedAbilities": [
+    "apiCloudStore"
+  ],
+  "paySetting": {
+    "payMode": 0
+  },
+  "rewardAbility": {
+    "rewardEnabled": false
+  }
+}

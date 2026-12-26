@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "cli": {
+    "entry": "/private/tmp/shanxing-cli.QdsIhj/npm/bin/redapp",
+    "version": "1.0.7",
+    "tag": "latest",
+    "verifiedAt": "2026-12-23T04:34:53.557Z"
+  },
+  "context": {
+    "env": "prod",
+    "source": "thirdAgent",
+    "apiBase": "https://edith.xiaohongshu.com",
+    "account": "od22fdd2514438fa5d390c3d4e6a9"
+  },
+  "intent": {
+    "target": "new",
+    "version": "1.0.0",
+    "authorizedActions": [
+      "prepare",
+      "upload",
+      "preview"
+    ],
+    "authorizationSummary": "上传《山行》并生成手机预览二维码，暂不送审"
+  },
+  "files": [
+    {
+      "role": "pkg",
+      "path": "../../mountain-hike.zip",
+      "bytes": 5258590,
+      "sha256": "043d1ade82d9d61dc724615110622cd41c81c3debde42c64822bad70fe494630",
+      "md5": "81afed10bacb810d715a04de8a61376b",
+      "status": "uploaded",
+      "fileId": "red_app/uottRTfZ6dpxiR-alRihQbkxMMjZeJGg86YM-pf39kAUKIk.zip",
+      "uploadedAt": "2026-12-23T04:35:16.949Z"
+    },
+    {
+      "role": "icon",
+      "path": "icon.jpg",
+      "bytes": 116707,
+      "sha256": "c69315e12ffc58fab1cff24d0bcd3f88ce13a70acb09837241c96d4265a44e35",
+      "md5": "52c2106209f019f91d072647cb45b3da",
+      "status": "uploaded",
+      "fileId": "red_skill_tool_image/cAEbII-e9_vsUO_qNi2VLZN3xYHT9RmJPCkfHizPxLvJtWU.jpg",
+      "uploadedAt": "2026-12-23T04:35:24.333Z"
+    },
+    {
+      "role": "cover",
+      "path": "cover.jpg",
+      "bytes": 273467,
+      "sha256": "d08fdb83a59209eec65026f8279f4f2a26e81e200f9480ddf6f1f80cb89d64ab",
+      "md5": "5723c485df7eda510663e4c536bb3eed",
+      "status": "uploaded",
+      "fileId": "red_skill_tool_image/7MCLCcIfx8JVFy3EfiV3mpAcWBR4dNay8sXXpcNpplAvfog.jpg",
+      "uploadedAt": "2026-12-23T04:35:29.376Z"
+    }
+  ],
+  "previewReview": {
+    "status": "awaiting_feedback",
+    "pkgSha256": "043d1ade82d9d61dc724615110622cd41c81c3debde42c64822bad70fe494630",
+    "previewPayloadSha256": "1d116da1f74cb9b75ce9e69c7f319a9e37aaa1482e3542d8531ce2806d57e375",
+    "previewUrl": "xhsdiscover://miniTool/6b2b4fa28eb436001529c289_develop?xhsMpScreenMode=full",
+    "qrCodePath": "/Users/hao/github/xiaohongshu-miniapps/mountain-hike/docs/release/preview-qr.png",
+    "confirmedAt": null,
+    "appId": "6b2b4fa28eb436001529c289"
+  },
+  "operations": [
+    {
+      "role": "pkg",
+      "command": "upload",
+      "path": "../../mountain-hike.zip",
+      "sha256": "043d1ade82d9d61dc724615110622cd41c81c3debde42c64822bad70fe494630",
+      "planHash": "a797d3749446435b165dc3118cbdc790880d89fb45d768b7c92dd9e867a10e74",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T04:35:11.071Z",
+      "finishedAt": "2026-12-23T04:35:16.949Z",
+      "fileId": "red_app/uottRTfZ6dpxiR-alRihQbkxMMjZeJGg86YM-pf39kAUKIk.zip"
+    },
+    {
+      "role": "icon",
+      "command": "upload",
+      "path": "icon.jpg",
+      "sha256": "c69315e12ffc58fab1cff24d0bcd3f88ce13a70acb09837241c96d4265a44e35",
+      "planHash": "c07e6ed73b485cd2481582ca4a89c073ee152eb974db60a59a8145cf031e3bdc",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T04:35:20.495Z",
+      "finishedAt": "2026-12-23T04:35:24.333Z",
+      "fileId": "red_skill_tool_image/cAEbII-e9_vsUO_qNi2VLZN3xYHT9RmJPCkfHizPxLvJtWU.jpg"
+    },
+    {
+      "role": "cover",
+      "command": "upload",
+      "path": "cover.jpg",
+      "sha256": "d08fdb83a59209eec65026f8279f4f2a26e81e200f9480ddf6f1f80cb89d64ab",
+      "planHash": "5d578254e629eb228f619c862fd8e799524964a17a952c9692334ff25a554388",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T04:35:24.968Z",
+      "finishedAt": "2026-12-23T04:35:29.376Z",
+      "fileId": "red_skill_tool_image/7MCLCcIfx8JVFy3EfiV3mpAcWBR4dNay8sXXpcNpplAvfog.jpg"
+    },
+    {
+      "role": "preview",
+      "command": "preview",
+      "path": "preview.json",
+      "sha256": "1d116da1f74cb9b75ce9e69c7f319a9e37aaa1482e3542d8531ce2806d57e375",
+      "planHash": "4e4ba99aaa145957e5ecb41b6fec80e87fb5cfa36d6dd911d0979048945c02a2",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T04:35:41.865Z",
+      "finishedAt": "2026-12-23T04:35:47.348Z",
+      "appId": "6b2b4fa28eb436001529c289"
+    }
+  ],
+  "updatedAt": "2026-12-23T04:35:59.171Z",
+  "lastResult": {
+    "status": "ok",
+    "role": "preview",
+    "code": null
+  }
+}

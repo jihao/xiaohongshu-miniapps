@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>松风岭 · 十关地形图</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143d34;--quiet:#586a5e;--line:#183e392b;--rust:#ad4224;--serif:"Songti SC",STSong,"Noto Serif CJK SC",serif}
+body{margin:0;background:#f7f4ea;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #3483c9;outline-offset:2px}
+button:hover,a:hover{color:var(--rust)}
+header,nav,.row,.tools,.brand,#switch{display:flex;align-items:center;gap:14px}
+header,nav,.row{justify-content:space-between}
+header{height:72px;padding:0 3vw;border-bottom:1px solid var(--line)}
+.brand{font:700 25px var(--serif);letter-spacing:2px}
+.brand svg{width:39px;color:var(--rust)}
+.brand small{font:14px system-ui;color:var(--quiet);margin-left:2px;letter-spacing:1px}
+#switch{background:#e8e8dc;border-radius:28px;padding:3px;gap:0}
+#switch button{padding:6px 17px;border-radius:24px;font-size:14px}
+#switch [aria-pressed=true]{background:var(--ink);color:#fff}
+#overview{margin-right:12px}
+main{display:grid;grid-template-columns:186px minmax(0,1fr);max-width:1560px;margin:auto;padding:20px 3vw 26px;gap:3vw}
+#chapters{display:grid;grid-template-rows:repeat(10,minmax(49px,1fr));height:clamp(535px,calc(100svh - 118px),950px);gap:5px}
+#chapters button{display:flex;align-items:center;gap:13px;text-align:left;padding:4px 8px;border-radius:6px;transition:background .09s}
+#chapters img{width:60px;height:clamp(41px,calc(10svh - 27px),68px);object-fit:cover;border-radius:4px}
+#chapters span{display:flex;flex-direction:column;font:700 17px var(--serif);letter-spacing:1px}
+#chapters small{font:12px/1.6 Georgia;letter-spacing:1px;color:var(--quiet)}
+#chapters [aria-current=true]{background:var(--ink);color:white}
+#chapters [aria-current=true] small{color:#e4d7ac}
+#chapters button:not([aria-current=true]):hover{background:#eeeadb}
+section{align-self:center;min-width:0;display:flex;gap:clamp(24px,4vw,72px);align-items:center;justify-content:center}
+#art{width:min(100%,max(358px,calc((100svh - 118px)*2 / 3)),640px);flex:0 1 auto;min-width:0}
+#frame{display:block;width:100%;position:relative;border-radius:5px;overflow:hidden;cursor:zoom-in;aspect-ratio:2/3;background:#e3e8dc}
+#painting,.layer{display:block;position:absolute;width:100%;height:100%;inset:0}
+.layer{pointer-events:none}
+#enlarge{display:grid;place-items:center;width:35px;height:35px;position:absolute;right:10px;bottom:10px;border-radius:50%;background:#102f2bc9;color:#fff}
+#enlarge svg{width:19px}
+article{width:clamp(250px,24vw,375px);flex:none}
+#meta,.row{color:var(--quiet);font-size:13px;letter-spacing:1px}
+#meta{color:var(--rust);font-weight:600;letter-spacing:2px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(32px,3vw,47px)/1.5 var(--serif);letter-spacing:3px;color:var(--ink)}
+#distance{font:16px Georgia,var(--serif);white-space:nowrap}
+h2{font-size:18px;margin:18px 0 6px}
+p{line-height:1.85;color:#41554b}
+figure{margin:24px 0 0;width:min(100%,26vh)}
+figcaption{margin-top:6px;font-size:12px;color:var(--quiet)}
+canvas{display:block;width:100%;border-radius:4px}
+nav{border-top:1px solid var(--line);margin-top:22px;padding-top:17px;gap:8px}
+nav button{padding:9px 16px;border-radius:24px;border:1px solid var(--line);font-size:14px}
+#next{color:white;background:var(--ink)}
+#save{font-size:13px;border-bottom:1px solid currentColor}
+#legend{font-size:13px;color:var(--quiet);margin-top:12px}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#29846a;margin:0 5px 0 0}
+#legend span+span:before{background:#d46232;margin-left:18px}
+.wide{flex-direction:column;gap:18px}
+.wide #art,.wide article{width:min(100%,max(660px,calc(200svh - 732px)),1200px)}
+.wide #frame{aspect-ratio:2}
+.wide article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:28px}
+.wide figure{width:clamp(160px,15vw,220px);margin:0;grid-column:2;grid-row:1/3}
+.wide nav{margin-top:12px;padding-top:10px}
+.wide h2{margin:6px 0 2px}
+dialog{background:#0a201e;border:none;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+#scroller{overflow:auto;width:100%;height:100%;cursor:grab;overscroll-behavior:contain;display:flex}
+#detail{position:relative;flex:none;margin:auto}
+#detail img{display:block;width:100%}
+#close{position:fixed;z-index:2;top:16px;right:16px;background:#12332dea;color:white;border:1px solid #fff8;border-radius:30px;padding:8px 18px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1000px){
+ main{grid-template-columns:142px minmax(0,1fr);gap:2vw;padding-inline:2vw}
+ #chapters button{gap:8px;padding:4px}
+ #chapters img{width:48px}
+ #chapters span{font-size:15px}
+}
+@media(max-width:780px){
+ header{height:58px;padding:0 12px;gap:5px}
+ .brand,.tools{gap:6px}
+ .brand{font-size:19px}
+ .brand small{display:none}
+ .brand svg{width:27px}
+ #overview{font-size:13px;margin-right:6px}
+ #switch button{padding:6px 11px;font-size:13px}
+ main{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding:12px 14px 24px;max-width:620px}
+ #chapters{width:100%;display:flex;overflow-x:auto;height:auto;gap:7px;scrollbar-width:none}
+ #chapters button{flex-direction:column;flex:none;gap:4px;padding:4px 4px 7px}
+ #chapters img{width:66px;height:46px}
+ #chapters span{font:13px system-ui;letter-spacing:0}
+ #chapters small{display:none}
+ section,.wide{width:100%;flex-direction:column;gap:14px}
+ #art{width:min(100%,max(270px,40svh))}
+ article,.wide article{width:100%;display:block;position:relative}
+ figure,.wide figure{display:none}
+ #meta{font-size:12px}
+ h1{font-size:28px;line-height:1.45}
+ h2,.wide h2{font-size:15px;margin:4px 0}
+ p{font-size:14px;line-height:1.6}
+ nav,.wide nav{margin-top:12px;padding-top:10px}
+ #enlarge{width:30px;height:30px;right:6px;bottom:6px}
+ .wide #art{width:100%}
+}
+@media(max-width:350px){.brand svg{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M1 27 12 9l5 8L25 3l14 24H1Zm10 0 6-10m3-5 5 3 4-5"/><circle cx="6" cy="5" r="3" fill="currentColor" stroke="none"/></svg>松风岭<small>十关地形图</small></div>
+<div class="tools">
+<a href="atlas.html" id="overview">全山总览 ↗</a>
+<div id="switch" role="group" aria-label="标注图层">
+<button aria-pressed="true" id="plain">原画</button><button aria-pressed="false" id="marks">地形</button>
+</div></div>
+</header>
+<main>
+<aside id="chapters" aria-label="十关地图"></aside>
+<section>
+<div id="art">
+<button id="frame" aria-label="放大查看地图">
+<img id="painting" alt="">
+<span id="enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></span>
+</button>
+</div>
+<article>
+<div aria-live="polite">
+<div id="meta"></div>
+<div class="row"><h1></h1><div id="distance"></div></div>
+<h2></h2><p></p>
+<div id="legend" hidden><span>落脚面</span><span>危险区</span>　·　设计示意</div>
+</div>
+<figure><canvas></canvas><figcaption>原始分镜</figcaption></figure>
+<nav aria-label="翻阅地图"><button id="prev">← 上一关</button><a id="save" download>保存原图</a><button id="next">下一关 →</button></nav>
+</article>
+</section>
+</main>
+<dialog aria-label="地图细节">
+<button id="close">收起　×</button>
+<div id="scroller"><div id="detail"><img alt="" draggable="false"></div></div>
+</dialog>
+<img id="four" hidden src="woods.png" alt=""><img id="six" hidden src="crossings.png" alt="">
+<script src="landforms.js"></script>
+<script>
+const $=s=>document.querySelector(s)
+const id=i=>String(i+1).padStart(2,'0')
+const url=i=>'maps/'+id(i)+'.png'
+let index=0,marked=false
+const buttons=landforms.map((land,i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<img alt="" src="'+url(i)+'"><span><small>'+id(i)+'</small>'+land.name+'</span>'
+ button.onclick=()=>go(i)
+ $('#chapters').append(button)
+ return button
+})
+function sketch(){
+ const [source,n]=['f0','s0','s1','f1','f2','s2','s3','f3','s4','s5'][index]
+ const img=$(source==='s'?'#six':'#four')
+ if(!img.naturalWidth)return
+ const cols=source==='s'?3:2
+ const w=img.naturalWidth/cols,h=img.naturalHeight/2,canvas=$('canvas')
+ canvas.width=w-8;canvas.height=h-8
+ canvas.getContext('2d').drawImage(img,(n%cols)*w+4,Math.floor(n/cols)*h+4,w-8,h-8,0,0,w-8,h-8)
+ canvas.setAttribute('aria-label',landforms[index].name+'原始分镜')
+}
+function overlay(){
+ document.querySelectorAll('.layer').forEach(node=>node.remove())
+ $('#marks').setAttribute('aria-pressed',String(marked))
+ $('#plain').setAttribute('aria-pressed',String(!marked))
+ $('#legend').hidden=!marked
+ if(!marked)return
+ const land=landforms[index], [w,h]=land.wide?[540,270]:[360,540]
+ const label=([x,y,,offset=-31],text,color)=>{
+   const width=14*text.length+16
+   const tx=Math.max(width/2+3,Math.min(w-width/2-3,x)),ty=y+offset
+   return '<path d="M'+x+' '+y+'V'+ty+'" stroke="#fff" stroke-width="1.6"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'" stroke="white"/>'+
+    '<rect x="'+(tx-width/2)+'" y="'+(ty-12)+'" width="'+width+'" height="24" rx="12" fill="'+color+'" stroke="#fff9"/>'+
+    '<text x="'+tx+'" y="'+(ty+5)+'" font-weight="600" font-size="14" fill="white" text-anchor="middle">'+text+'</text>'
+ }
+ const shapes='<svg class="layer" aria-hidden="true" viewBox="0 0 '+w+' '+h+'">'+
+  '<rect width="100%" height="100%" fill="#001c2544"/>'+
+  '<g fill="#43d4a477" stroke="#ceffda" stroke-width="1.3" stroke-linejoin="round"><path d="'+land.floor+'"/>'+
+  (land.stones||[]).map(([x,y,a,b])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'"/>').join('')+'</g>'+
+  '<path d="'+land.risk+'" fill="#ed59297d" stroke="#ffcf81" stroke-width="1.5"/>'+
+  (land.jump?'<path d="'+land.jump+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 3"/>':'')+
+  label(land.start,'入','#133d35')+label(land.finish,index===9?'顶':'出','#133d35')+
+  label(land.focus,land.focus[2],'#a43818')+'</svg>'
+ $('#frame').insertAdjacentHTML('beforeend',shapes)
+ $('#detail').insertAdjacentHTML('beforeend',shapes)
+}
+function go(n){
+ index=(n+landforms.length)%landforms.length
+ const land=landforms[index]
+ const from=index?landforms[index-1].end:0
+ buttons.forEach((button,i)=>button.setAttribute('aria-current',String(index===i)))
+ const menu=$('#chapters'),button=buttons[index]
+ menu.scrollLeft+=button.getBoundingClientRect().left-menu.getBoundingClientRect().left-(menu.clientWidth-button.offsetWidth)/2
+ $('section').classList.toggle('wide',!!land.wide)
+ $('#painting').src=url(index)
+ $('#painting').alt=land.name+'独立地图'
+ $('#save').href=url(index)
+ $('#save').download=id(index)+'-'+land.name+'.png'
+ $('#overview').href='atlas.html#'+id(index)
+ $('#meta').textContent='第 '+id(index)+' 关　/　'+land.view
+ $('h1').textContent=land.name
+ $('h2').textContent=land.move
+ $('#distance').textContent=from+' – '+land.end+' 米'
+ $('p').textContent=land.note
+ $('#prev').textContent=index?'← 上一关':'← 峰顶'
+ $('#next').textContent=index===9?'回山脚 →':'下一关 →'
+ sketch()
+ overlay()
+ if($('dialog').open)zoom()
+}
+function zoom(){
+ const detail=$('#detail'),img=$('#detail img'),win=$('#scroller')
+ const land=landforms[index]
+ img.src=url(index)
+ img.alt=land.name+'放大图'
+ detail.style.width=Math.max(land.wide?innerHeight*1.5:innerHeight*.93,$('#frame').clientWidth*1.6)+'px'
+ detail.style.aspectRatio=land.wide?'2':'2/3'
+ if(!$('dialog').open)$('dialog').showModal()
+ win.scrollLeft=(win.scrollWidth-win.clientWidth)/2
+ win.scrollTop=(win.scrollHeight-win.clientHeight)/2
+}
+const scroller=$('#scroller')
+let drag
+scroller.onpointerdown=e=>{
+ if(e.pointerType!=='mouse')return
+ scroller.setPointerCapture(e.pointerId)
+ drag=[e.clientX+scroller.scrollLeft,e.clientY+scroller.scrollTop]
+}
+scroller.onpointermove=e=>{
+ if(!drag||e.pointerType!=='mouse')return
+ scroller.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)
+}
+scroller.onlostpointercapture=()=>{drag=null}
+$('#frame').onclick=zoom
+$('#close').onclick=()=>$('dialog').close()
+$('#prev').onclick=()=>go(index-1)
+$('#next').onclick=()=>go(index+1)
+$('#marks').onclick=()=>{marked=true;overlay()}
+$('#plain').onclick=()=>{marked=false;overlay()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  go(index+(e.key==='ArrowLeft'?-1:1))
+ }
+})
+$('#four').onload=$('#six').onload=sketch
+go(Math.min(10,Math.max(1,parseInt(location.hash.slice(1),10)||1))-1)
+</script>
+</body>
+</html>

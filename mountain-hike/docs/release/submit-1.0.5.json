@@ -1,0 +1,25 @@
+{
+  "appId": "6b2b5a15f739ae001509e87e",
+  "appName": "山行",
+  "slogan": "一指爬十关，挑战零跌落",
+  "version": "1.0.5",
+  "categories": [
+    "casual_game"
+  ],
+  "authorizations": [
+    "apiCloudStore"
+  ],
+  "advancedAbilities": [
+    "apiCloudStore"
+  ],
+  "paySetting": {
+    "payMode": 0
+  },
+  "rewardAbility": {
+    "rewardEnabled": false
+  },
+  "pkgFileId": "red_app/Pu7Ev7_xLWrHQOJQRVh6mW5CHziZTDWWk-kxBjw9w8Ne22M.zip",
+  "iconFileId": "red_skill_tool_image/cAEbII-e9_vsUO_qNi2VLZN3xYHT9RmJPCkfHizPxLvJtWU.jpg",
+  "coverFileId": "red_skill_tool_image/7MCLCcIfx8JVFy3EfiV3mpAcWBR4dNay8sXXpcNpplAvfog.jpg",
+  "md5": "190830a9e578b1bf2e06ec1cca49f401"
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "cli": {
+    "entry": "/private/tmp/shanxing-cli.QdsIhj/npm/bin/redapp",
+    "version": "1.0.7",
+    "tag": "latest",
+    "verifiedAt": "2026-12-23T04:58:11.898Z"
+  },
+  "context": {
+    "env": "prod",
+    "source": "thirdAgent",
+    "apiBase": "https://edith.xiaohongshu.com",
+    "account": "od22fdd2514438fa5d390c3d4e6a9"
+  },
+  "intent": {
+    "target": "new",
+    "version": "1.0.2",
+    "authorizedActions": [
+      "prepare",
+      "upload",
+      "preview"
+    ],
+    "authorizationSummary": "继续红枫渡性能优化及手机预览，沿用上一版的上传和预览范围，不送审"
+  },
+  "files": [
+    {
+      "role": "pkg",
+      "path": "../../mountain-hike.zip",
+      "bytes": 5260339,
+      "sha256": "3a350a8a158410f7ee4bc8b22fb721e561cd66ceb77a0222de1b078323d785a2",
+      "md5": "c114cdd4f936c493e34f1e3cba432c09",
+      "status": "uploaded",
+      "fileId": "red_app/ndeIeiXcjXACYrsJ8HUSQDyRA8EyCjfkasfbpaim4yLZJ2U.zip",
+      "uploadedAt": "2026-12-23T04:58:38.053Z"
+    },
+    {
+      "role": "icon",
+      "path": "icon.jpg",
+      "bytes": 116707,
+      "sha256": "c69315e12ffc58fab1cff24d0bcd3f88ce13a70acb09837241c96d4265a44e35",
+      "md5": "52c2106209f019f91d072647cb45b3da",
+      "status": "uploaded",
+      "fileId": "red_skill_tool_image/cAEbII-e9_vsUO_qNi2VLZN3xYHT9RmJPCkfHizPxLvJtWU.jpg",
+      "uploadedAt": "2026-12-23T04:35:24.333Z"
+    },
+    {
+      "role": "cover",
+      "path": "cover.jpg",
+      "bytes": 273467,
+      "sha256": "d08fdb83a59209eec65026f8279f4f2a26e81e200f9480ddf6f1f80cb89d64ab",
+      "md5": "5723c485df7eda510663e4c536bb3eed",
+      "status": "uploaded",
+      "fileId": "red_skill_tool_image/7MCLCcIfx8JVFy3EfiV3mpAcWBR4dNay8sXXpcNpplAvfog.jpg",
+      "uploadedAt": "2026-12-23T04:35:29.376Z"
+    }
+  ],
+  "previewReview": {
+    "status": "awaiting_feedback",
+    "pkgSha256": "3a350a8a158410f7ee4bc8b22fb721e561cd66ceb77a0222de1b078323d785a2",
+    "previewPayloadSha256": "f8aee9d24109ca740e7dae1f80d9dbf10dc0b90a10e2e59784e934d262c44f62",
+    "previewUrl": "xhsdiscover://miniTool/6b2b55138eb436001529c2c7_develop?xhsMpScreenMode=full",
+    "qrCodePath": "/Users/hao/github/xiaohongshu-miniapps/mountain-hike/docs/release/preview-qr-1.0.2.png",
+    "confirmedAt": null,
+    "appId": "6b2b55138eb436001529c2c7"
+  },
+  "operations": [
+    {
+      "role": "pkg",
+      "command": "upload",
+      "path": "../../mountain-hike.zip",
+      "sha256": "3a350a8a158410f7ee4bc8b22fb721e561cd66ceb77a0222de1b078323d785a2",
+      "planHash": "3e463d7f8cb72388277ec2a3bc5322f48293076ed0778f3405e90c1a656949ba",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T04:58:32.856Z",
+      "finishedAt": "2026-12-23T04:58:38.053Z",
+      "fileId": "red_app/ndeIeiXcjXACYrsJ8HUSQDyRA8EyCjfkasfbpaim4yLZJ2U.zip"
+    },
+    {
+      "role": "preview",
+      "command": "preview",
+      "path": "preview-1.0.2.json",
+      "sha256": "f8aee9d24109ca740e7dae1f80d9dbf10dc0b90a10e2e59784e934d262c44f62",
+      "planHash": "5ca3d252b0341dff45ada39995c35f1c9e0cff6d371ec376760c2ee55a0a5e1f",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T04:58:55.048Z",
+      "finishedAt": "2026-12-23T04:59:00.029Z",
+      "appId": "6b2b55138eb436001529c2c7"
+    }
+  ],
+  "updatedAt": "2026-12-23T04:59:15.086Z",
+  "lastResult": {
+    "status": "ok",
+    "role": "preview",
+    "code": null
+  }
+}

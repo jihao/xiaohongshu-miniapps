@@ -1,0 +1,99 @@
+.icon{display:inline-block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.front aside,.finished aside,.front header,.front footer,.finished header,.finished footer{display:none}
+@media(min-width:751px) and (min-height:611px){
+ .front,.finished{background:linear-gradient(#ffe9c9bf,#122e2c99),url(10.jpg) center 9% /cover fixed}
+ .front main,.finished main{backdrop-filter:blur(12px)}
+}
+#home{position:absolute;inset:0;left:0;right:0;bottom:0;top:0;z-index:1;color:#183b2a;background:#ffe2c2;overflow:hidden}
+#home .coverArt{position:absolute;height:100%;width:100%;object-fit:cover;object-position:54% 55%}
+#home:after{content:"";position:absolute;bottom:0;left:0;right:0;height:32%;background:linear-gradient(transparent,#0d211b80 46%,#0a241df7)}
+#homeSound{position:absolute;right:12px;top:calc(8px + var(--top));width:42px;height:42px;z-index:2;color:#294635}
+#homeSound[aria-pressed=false]:after{content:"";position:absolute;height:2px;width:26px;top:20px;left:9px;background:currentColor;transform:rotate(-48deg);box-shadow:0 -2px #ffe4cb}
+.brand{position:absolute;top:calc(var(--top) + 4.7%);width:100%;text-align:center;font:700 14px "Songti SC",STSong,serif}
+.brand h1{position:relative;width:54%;margin:auto}
+.brand img{display:block;width:100%;max-height:13.5vh;object-fit:contain}
+.brand i{position:absolute;right:-5%;top:37%;background:#b63720;color:#fff1cf;padding:3px 1px;line-height:1.1;font:bold 12px/1.1 "Songti SC",serif;width:18px;outline:1px solid #b63720;border-radius:3px;border:1px solid #ffce98;transform:rotate(6deg)}
+.brand div{display:flex;align-items:center;justify-content:center;margin-top:5px;letter-spacing:1.5px;text-shadow:0 1px 3px #ffeed3}
+.brand div:before,.brand div:after{content:"";width:29px;height:1px;background:#83603c;margin:0 10px}
+.footpath{position:absolute;z-index:1;left:0;width:100%;bottom:calc(3% + var(--bottom));text-align:center;color:#fffae1}
+#savedTrip{font-size:13px;font-weight:bold;text-shadow:0 2px 4px #102d25;line-height:1.5;margin-bottom:6px}
+.go{display:inline-flex;align-items:center;justify-content:center;width:64%;max-width:272px;height:58px;border:2px solid #713a18;border-radius:40px;background:linear-gradient(#fff5ca,#ffc458);color:#422b16;box-shadow:0 3px 0 #a75920,0 5px 0 #613a21,0 9px 15px #122c2170,inset 0 0 0 3px #fff1b4;font-size:21px;font-weight:800;letter-spacing:3px}
+.go .icon{width:26px;height:26px;margin-right:11px}
+.go:active{transform:translateY(3px)}
+.footpath nav{width:85%;display:flex;align-items:center;margin:24px auto 0;justify-content:space-around}
+.footpath nav button{display:flex;align-items:center;font-size:14px;padding:10px 4px;text-shadow:0 2px 4px #10251c;font-weight:600}
+.footpath nav .icon{width:20px;height:20px;margin-right:6px;color:#ffdf89}
+#book{z-index:2}
+#menuHome{font-weight:600;color:#87452d;padding:8px 8px 8px 0}
+/* The same ticket and action order apply in practice and on the main hike. */
+#end{padding:calc(var(--top) + 16px) 0 calc(var(--bottom) + 16px);overflow:auto;justify-content:flex-start;color:#193f34;background:linear-gradient(#071f1aac,#06211ed9)}
+.receipt{flex:none;position:relative;width:89%;max-width:384px;margin:auto;padding:0 6% 12px;border-radius:20px;background:#fff6e3;overflow:hidden;box-shadow:0 12px 36px #04181754}
+#end:not(.won) .receipt:before{content:"";display:block;height:92px;margin:0 -9% 4px;background:linear-gradient(transparent 46%,#fff6e3),url(crest.jpg) center 24%/cover}
+#end:not(.won) .victory{display:none}
+#stamp{color:#965027;font:700 13px/1.6 system-ui;letter-spacing:1.5px}
+#end h2{font-size:32px;margin:6px 0;letter-spacing:2px}
+#end p{font-size:14px;color:#526654;margin:0 auto 18px}
+#finalStats{display:flex;align-items:center;border-top:1px dashed #b3956e87;border-bottom:1px dashed #b3956e87;margin:0 0 20px;padding:15px 0;font-variant-numeric:tabular-nums}
+#finalStats span{flex:1;font-size:12px;color:#526654}
+#finalStats span:first-child{flex:1.4}
+#finalStats span+span{border-left:1px solid #94876150}
+#finalStats b{color:#193f34;display:block;font:bold 23px/1.3 Georgia,serif;margin-bottom:3px}
+.endActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px}
+.endActions button{display:flex;align-items:center;justify-content:center;min-height:45px;width:100%;padding:7px 4px;border-radius:24px;font-size:14px;font-weight:650;line-height:1.4;background:#f6ecd5;border:1px solid #c8bda1}
+.endActions .icon{flex:none;width:18px;height:18px;margin-right:6px}
+#end:not(.won) #retry,.won #report{grid-column:1/-1;min-height:51px;background:#ae3a20;border:1px solid #9b311c;box-shadow:inset 0 1px #fbb58052,0 2px 0 #813420;color:#fff9ed;font-size:16px;font-weight:700;margin-bottom:3px}
+#back,#toHome{grid-column:1/-1;background:none;border:0;color:#536e5e;font-weight:500}
+#notice{display:block;margin-top:6px;font-size:13px}
+#notice:empty{display:none}
+#end.won{background:#ffe1c8;padding:0}
+.won .victory{position:relative;width:100%;flex:1;min-height:220px}
+.victory img{position:absolute;left:0;top:0;width:100%;height:104%;object-fit:cover;object-position:center 48%}
+.victoryTitle{position:absolute;top:calc(var(--top) + 9%);width:100%;font:bold 42px/1.25 "Songti SC",STSong,serif;transform:rotate(-4deg);letter-spacing:2px;text-shadow:0 2px #fff2c2}
+.won .receipt{background:#fff4d9;padding:15px 6% calc(10px + var(--bottom));margin:0;width:100%;max-width:none;border-radius:0;overflow:visible;box-shadow:none}
+.won .receipt:before{content:'';left:0;right:0;height:17px;position:absolute;top:-16px;background:radial-gradient(ellipse 15px 10px at 50% 100%,#fff4d9 96%,transparent 100%) center/26px 100% repeat-x}
+#end.won h2{font-size:25px;margin:4px 0}
+#end.won p{margin-bottom:11px}
+.won #finalStats{border-bottom:none;padding:9px 0 0;margin-bottom:14px}
+.won #report{grid-row:1}
+.won #submit:not([hidden]){grid-column:2;grid-row:2}
+.won .endActions{grid-row-gap:6px}
+@media(max-width:365px){
+ #stamp{font-size:12px;letter-spacing:1px}
+ #finalStats b{font-size:20px}
+ .endActions button{font-size:13px}
+}
+@media(max-height:680px){
+ #end:not(.won) .receipt:before{height:62px}
+ #end h2{font-size:26px}
+ #end p{margin-bottom:10px}
+ #finalStats{padding:10px 0;margin-bottom:12px}
+ .endActions{grid-row-gap:6px}
+}
+#switchLine{padding:9px 20px;color:#ffdf98;font-weight:bold}
+#post{color:white;background:#ba3922}
+#shareSheet .actions{flex-shrink:0}
+#shareSheet .actions button{font-size:13px;padding:11px 13px}
+#shareHint{margin:0 0 12px}
+#card{min-height:0}
+@media(max-height:680px){
+ .go{height:49px;font-size:18px}
+ .footpath nav{margin-top:12px}
+ .footpath{bottom:calc(1.4% + var(--bottom))}
+ .brand{top:calc(2% + var(--top))}
+ #home .coverArt{object-fit:fill}
+ .victoryTitle{font-size:32px;top:calc(var(--top) + 5%)}
+ .won .receipt{padding:7px 4% calc(7px + var(--bottom))}
+ .won #finalStats{margin-bottom:10px;padding-top:6px}
+ #end.won h2{font-size:21px;margin:4px}
+}
+@media(max-aspect-ratio:49/100){#home .coverArt{object-position:58% center}}
+@supports (top:max(1px,2px)){
+ .brand{top:max(4.7%,var(--top))}
+ .victoryTitle{top:max(9%,calc(6px + var(--top)))}
+}
+@media (max-height:600px){
+ #shareSheet{padding:calc(var(--top) + 6px) 14px calc(var(--bottom) + 6px)}
+ #shareSheet .bar{margin-bottom:5px}
+ #shareSheet .actions button{padding:9px 11px}
+ #shareHint{font-size:12px}
+}

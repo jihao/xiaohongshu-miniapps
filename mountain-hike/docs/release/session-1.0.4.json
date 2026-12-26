@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "cli": {
+    "entry": "/private/tmp/shanxing-cli.QdsIhj/npm/bin/redapp",
+    "version": "1.0.7",
+    "tag": "latest",
+    "verifiedAt": "2026-12-23T05:20:17.106Z"
+  },
+  "context": {
+    "env": "prod",
+    "source": "thirdAgent",
+    "apiBase": "https://edith.xiaohongshu.com",
+    "account": "od22fdd2514438fa5d390c3d4e6a9"
+  },
+  "intent": {
+    "target": "new",
+    "version": "1.0.4",
+    "authorizedActions": [
+      "prepare",
+      "upload",
+      "preview",
+      "submit"
+    ],
+    "authorizationSummary": "用户收到 1.0.4 手机预览码后明确指示“提交审核”，按该版本首次送审。"
+  },
+  "files": [
+    {
+      "role": "pkg",
+      "path": "../../mountain-hike.zip",
+      "bytes": 5260168,
+      "sha256": "0867e1a3aa09fd9cb6e8d8e8985944c2c8a683e32fdcd651825ef8c1c85f7cba",
+      "md5": "030f581f3a25a9a2818cabd33796268c",
+      "status": "uploaded",
+      "fileId": "red_app/LzmqOXm8RPZUvZPhWFKmhkc4zpQ2Udxxd2JkKQlpOC066aw.zip",
+      "uploadedAt": "2026-12-23T05:15:46.859Z"
+    },
+    {
+      "role": "icon",
+      "path": "icon.jpg",
+      "bytes": 116707,
+      "sha256": "c69315e12ffc58fab1cff24d0bcd3f88ce13a70acb09837241c96d4265a44e35",
+      "md5": "52c2106209f019f91d072647cb45b3da",
+      "status": "uploaded",
+      "fileId": "red_skill_tool_image/cAEbII-e9_vsUO_qNi2VLZN3xYHT9RmJPCkfHizPxLvJtWU.jpg",
+      "uploadedAt": "2026-12-23T04:35:24.333Z"
+    },
+    {
+      "role": "cover",
+      "path": "cover.jpg",
+      "bytes": 273467,
+      "sha256": "d08fdb83a59209eec65026f8279f4f2a26e81e200f9480ddf6f1f80cb89d64ab",
+      "md5": "5723c485df7eda510663e4c536bb3eed",
+      "status": "uploaded",
+      "fileId": "red_skill_tool_image/7MCLCcIfx8JVFy3EfiV3mpAcWBR4dNay8sXXpcNpplAvfog.jpg",
+      "uploadedAt": "2026-12-23T04:35:29.376Z"
+    }
+  ],
+  "previewReview": {
+    "status": "approved_for_submission",
+    "pkgSha256": "0867e1a3aa09fd9cb6e8d8e8985944c2c8a683e32fdcd651825ef8c1c85f7cba",
+    "previewPayloadSha256": "e9d4054c78c530ed110bee900bbacacce7f9ce3d79f06a85a591d40646ea914c",
+    "previewUrl": "xhsdiscover://miniTool/6b2b5910fae1a5001513c918_develop?xhsMpScreenMode=full",
+    "qrCodePath": "/Users/hao/github/xiaohongshu-miniapps/mountain-hike/docs/release/preview-qr-1.0.4.png",
+    "confirmedAt": "2026-12-23T05:20:17.106Z",
+    "appId": "6b2b5910fae1a5001513c918",
+    "submitPayloadSha256": "89ae9c01d0f01e9c52d468b4fd3d58324a640092b440b108d27e8615e5b4c50c",
+    "confirmation": "收到本版预览码后用户明确回复“提交审核”。未单独报告真机测试结果。"
+  },
+  "operations": [
+    {
+      "role": "pkg",
+      "command": "upload",
+      "path": "../../mountain-hike.zip",
+      "sha256": "0867e1a3aa09fd9cb6e8d8e8985944c2c8a683e32fdcd651825ef8c1c85f7cba",
+      "planHash": "676376956791bd01e79ab50b78c00a8ea910a1475df2ec3cef1b1d1bc0a182c9",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T05:15:40.770Z",
+      "finishedAt": "2026-12-23T05:15:46.859Z",
+      "fileId": "red_app/LzmqOXm8RPZUvZPhWFKmhkc4zpQ2Udxxd2JkKQlpOC066aw.zip"
+    },
+    {
+      "role": "preview",
+      "command": "preview",
+      "path": "preview-1.0.4.json",
+      "sha256": "e9d4054c78c530ed110bee900bbacacce7f9ce3d79f06a85a591d40646ea914c",
+      "planHash": "230ee4202299a9e5bc606d1b79cc0947e347cc38cbc329f2cfae122d299307b0",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T05:15:56.330Z",
+      "finishedAt": "2026-12-23T05:16:00.925Z",
+      "appId": "6b2b5910fae1a5001513c918"
+    },
+    {
+      "role": "submit",
+      "command": "submit",
+      "path": "submit-1.0.4.json",
+      "sha256": "89ae9c01d0f01e9c52d468b4fd3d58324a640092b440b108d27e8615e5b4c50c",
+      "planHash": "453b8cfe6413ad8aa0087860d8bb20b7455bdcc5680d3f44cb34ee3d24996e38",
+      "status": "succeeded",
+      "startedAt": "2026-12-23T05:20:17.106Z",
+      "finishedAt": "2026-12-23T05:20:22.410Z",
+      "appId": "6b2b5a15f739ae001509e87e"
+    }
+  ],
+  "updatedAt": "2026-12-23T05:20:55.488Z",
+  "lastResult": {
+    "status": "submitted",
+    "role": "submit",
+    "code": null,
+    "appId": "6b2b5a15f739ae001509e87e"
+  },
+  "submission": {
+    "appId": "6b2b5a15f739ae001509e87e",
+    "version": "1.0.4",
+    "status": 1,
+    "statusText": "审核中",
+    "checkedAt": "2026-12-23T05:20:55.488Z",
+    "statusResult": {
+      "appId": "6b2b5a15f739ae001509e87e",
+      "appName": "山行",
+      "description": "一指爬十关，挑战零跌落",
+      "rewardAbility": {
+        "rewardEnabled": false,
+        "rewardMessage": ""
+      },
+      "version": "1.0.4",
+      "status": 1,
+      "rejectReason": "",
+      "payAbility": {
+        "price": "0",
+        "saleStatus": 1,
+        "priceFen": 0,
+        "payMode": 0
+      },
+      "advancedAbilities": [
+        "apiCloudStore"
+      ],
+      "statusText": "审核中"
+    },
+    "listStatus": "审核中",
+    "history": {
+      "status": "error",
+      "code": "API_REJECTED",
+      "message": "小工具不存在"
+    }
+  }
+}

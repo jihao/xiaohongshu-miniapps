@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>山行</title>
+<link href="style.css" rel="stylesheet">
+<link href="screens.css" rel="stylesheet">
+</head>
+<body class="front">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="peak" viewBox="0 0 24 24"><path d="M2 20 10 5l5 9 3-5 5 11H2ZM7 11l3 1 2-2M10 5V1l6 1-6 2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 6-4 8-6 8s-6-2-6-8ZM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m-5 4v5m-5 0h10"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M4 17Q4 7 14 7V2l8 8-8 7v-5Q7 12 4 17Z"/><path d="M3 8H2v13h17v-2"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+</defs></svg>
+<main>
+<section id="game" aria-label="山行 · 单指登山">
+<canvas id="terrain" class="scene" aria-hidden="true"></canvas>
+<canvas id="lighting" class="scene" aria-hidden="true"></canvas>
+<canvas id="paint"></canvas>
+<section id="home" aria-label="山行首页">
+<img class="coverArt" id="coverArt" src="crest.jpg" alt="">
+<button id="homeSound" aria-label="声音" aria-pressed="true"><svg class="icon"><use href="#volume"/></svg></button>
+<div class="brand">
+<h1><img src="logo.png" alt="山行"><i>松风岭</i></h1>
+<div>十 道 山 关　·　320 米</div>
+</div>
+<div class="footpath">
+<div id="savedTrip"></div>
+<button class="go" id="start"><svg class="icon"><use href="#peak"/></svg><span>开始登山</span></button>
+<nav><button id="homeScores"><svg class="icon"><use href="#cup"/></svg>排行榜</button>
+<button id="chooseStage"><svg class="icon"><use href="#map"/></svg>选关练习</button>
+<button id="homeShare"><svg class="icon"><use href="#share"/></svg>分享</button></nav>
+</div>
+</section>
+<header>
+<div class="bar"><button id="pause" aria-label="打开山行手册"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span id="name"></span></button>
+<div><span id="distance">0</span> / 320 米</div></div>
+<div id="track"><i></i></div>
+<div class="bar stats"><span>用时 <b id="clock">00:00</b></span><span>跌落 <b id="falls">0</b> 次</span></div>
+</header>
+<footer><b id="hint"></b><div id="guide"></div></footer>
+<div class="shade" id="end" hidden>
+<div class="victory"><img id="summitArt" src="summit.jpg" alt=""><div class="victoryTitle">我登顶啦！</div></div>
+<div class="receipt">
+<div id="stamp">山行</div>
+<h2 id="result"></h2><p id="reason"></p>
+<div id="finalStats"></div>
+<div class="endActions">
+<button id="retry"><svg class="icon"><use href="#again"/></svg><span>从歇脚点再出发</span></button>
+<button id="report"><svg class="icon"><use href="#share"/></svg><span>分享战绩</span></button>
+<button id="results"><svg class="icon"><use href="#cup"/></svg><span>登顶榜</span></button>
+<button id="submit" hidden><svg class="icon"><use href="#cup"/></svg>提交用时并看榜</button>
+<button id="toHome"><svg class="icon"><use href="#return"/></svg>回首页</button>
+<button id="back" hidden><svg class="icon"><use href="#return"/></svg>回到全程挑战</button>
+</div>
+<small id="notice" role="status"></small>
+</div></div>
+<div class="shade" id="book" hidden>
+<div class="panel">
+<div class="bar"><h2>山行手册</h2><button id="resume">继续走 ×</button></div>
+<p>内圈调重心，外圈迈步。沿白点找路，箭头表示推杆方向。绿圈可踩，黄圈减速，红圈收步。过溪和跳断口时推杆瞄准。绿线可跳，黄圈表示落点偏窄。松手跳一次，收回内圈取消。</p>
+<div class="actions tools"><button id="sound" aria-pressed="true">声音 开</button><button id="scores">登顶榜</button><button id="invite">邀请好友</button></div>
+<label class="assist"><input type="checkbox" id="markers" checked>显示行走与跳跃辅助</label>
+<div class="bar"><b>选一关练习</b><button id="inspect">看本关全图 ↗</button></div><div id="list"></div>
+
+<button id="menuHome">返回首页</button>
+<button id="leave" hidden>回到全程挑战</button>
+<small id="shareNote" role="status"></small><small id="memory">练习保留本次全程进度</small>
+</div></div>
+<div id="board" class="shade" hidden>
+<section class="panel">
+<div class="bar"><h2>登顶榜</h2><button id="closeBoard">返回 ×</button></div>
+<p>全程 320 米，用时越短排名越高。练习不计入。</p>
+<div id="best"></div>
+<div id="tabs" class="actions" hidden><button data-period="all">总榜</button><button data-period="week">本周</button><button data-period="day">今日</button></div>
+<p id="mine" role="status"></p><ol id="ranking"></ol>
+</section></div>
+<div id="shareSheet" class="shade" hidden>
+<div class="bar"><b>山行 · 好友挑战书</b><button id="closeSheet">返回 ×</button></div>
+<canvas id="card" width="900" height="1200"></canvas>
+<button id="switchLine">换句挑战词 ↻</button><p id="shareHint" role="status"></p>
+<div class="actions"><button id="sendCard">邀请好友</button><button id="sendImage">分享图片</button><button id="post" hidden>发小红书</button></div>
+</div>
+<div id="overview" class="shade" hidden>
+<div class="bar"><b id="title"></b><button id="fold">收起全图　×</button></div>
+<div id="survey"><img id="relief" alt="本关完整地形"><svg id="outline" aria-hidden="true"></svg></div>
+<div class="key"><i></i>当前位置　◆ 出口<span id="jumpKey">　● 起跳点</span></div><button id="zoomMap">放大查看</button>
+</div>
+</section>
+<aside>
+<div class="overline">松 风 岭 十 景　 /　320 米</div>
+<h1>山行</h1>
+<button id="mini" aria-label="放大本关地图"><img id="chart" alt="当前整关地图"><i id="here"></i><i id="there"></i></button>
+<div class="bar"><h2 id="page"></h2><span id="count"></span></div>
+<p id="brief"></p>
+<div class="rule"></div>
+<p><b>单指行走</b>　画面任意处按下拖动。轻推调重心，推出内圈走路，推远迈大步。白点标出路线，箭头表示推杆方向。</p>
+<p><b>稳住脚步</b>　打滑时向反方向压重心。黄圈减速，红圈收步。石梁起风时松手。断口前调整方向和力度，预测线变绿后松手跳。</p>
+<button id="train">打开山行手册，选关练习　↗</button>
+</aside>
+</main>
+<script src="relief.js"></script>
+<script src="mountain.js"></script>
+<script src="movement.js"></script>
+<script src="hiker.js"></script>
+<script src="cues.js"></script>
+<script src="sound.js"></script>
+<script src="poster.js"></script>
+<script src="race.js"></script>
+<script src="weather.js"></script>
+<script src="trail.js"></script>
+</body>
+</html>
