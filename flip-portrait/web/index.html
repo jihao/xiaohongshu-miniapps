@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#889bb7">
+<title>美女摇一摇</title>
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<main aria-label="美女摇一摇">
+  <figure aria-label="从上到下分别左右滑动，切换发型、脸型、身形、服装">
+    <canvas id="portrait" role="img" width="750" height="1000"></canvas>
+    <div id="zones"></div>
+    <div id="celebration" aria-hidden="true"></div>
+    <output id="rank" aria-label="造型评级" hidden>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2=".85">
+          <stop stop-color="#fff"/><stop offset=".46"/><stop offset="1"/>
+        </linearGradient></defs>
+        <path d="M9 7H3q0 10 9 10M23 7h6q0 10-9 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path fill="url(#metal)" d="M7 4h18c0 9-1.8 15-7.5 16v3q0 2 3 2h1a2 2 0 0 1 2 2v1H8v-1a2 2 0 0 1 2-2h1q3 0 3-2v-3C8.8 19 7 13 7 4Z"/>
+        <path class="engraving" d="m16 7 1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5Z"/>
+      </svg>
+      <b></b>
+    </output>
+    <output id="status" aria-live="polite">正在准备造型…</output>
+  </figure>
+  <footer>
+    <button id="mix" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="rotate(18 12 12)"><rect x="7" y="3" width="10" height="18" rx="2.3"/><path d="M11 18h2"/></g>
+        <path d="M5.8 4.5 3.9 10M2.6 4 1.3 7.7M18.2 19.5l1.9-5.5M21.4 20l1.3-3.7"/>
+      </svg>摇一摇
+    </button>
+    <button id="save" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>保存
+    </button>
+    <button id="note" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M16.5 4.5l3 3M8 16l1-4 9-9a2.1 2.1 0 0 1 3 3l-9 9z"/></svg>发笔记
+    </button>
+  </footer>
+  <aside id="draft" role="dialog" aria-modal="true" aria-labelledby="draftHeading" hidden>
+    <section>
+      <header>
+        <h2 id="draftHeading">分享这套造型</h2>
+        <button id="dismiss" aria-label="关闭笔记预览">×</button>
+      </header>
+      <div class="note-lead">
+        <button id="previewPoster" aria-label="放大分享海报" aria-expanded="false">
+          <canvas id="poster" width="1" height="1" role="img" aria-label="笔记配图"></canvas>
+        </button>
+        <div>
+          <input id="headline" aria-label="笔记标题" maxlength="20" placeholder="添加标题">
+          <button id="rewrite">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></svg>换一版
+          </button>
+        </div>
+      </div>
+      <textarea id="copy" aria-label="笔记正文" maxlength="1000" placeholder="写下你的搭配灵感"></textarea>
+      <p id="noteHint" role="status"></p>
+      <button id="continueNote">去小红书编辑</button>
+    </section>
+  </aside>
+  <aside id="photo" role="dialog" aria-modal="true" aria-label="保存人像" hidden>
+    <img alt="当前造型">
+    <p></p>
+    <button id="close" type="button">返回</button>
+  </aside>
+</main>
+<audio id="shakeSound" preload="auto" src="./shake.wav" hidden></audio>
+<audio id="rewardSound" preload="auto" src="./reward.wav" hidden></audio>
+<audio id="guestSound" preload="auto" src="./guest.wav" hidden></audio>
+<script src="./portrait.js"></script>
+<script src="./notes.js"></script>
+<script src="./reveal.js"></script>
+<script src="./poster.js"></script>
+<script src="./studio.js"></script>
+</body>
+</html>

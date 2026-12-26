@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<base href="../web/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>美女摇一摇 · 脸型筛选</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5fa;color:#172943;font:15px system-ui,sans-serif}
+header,main,footer div{max-width:1120px;margin:auto}
+header{padding:27px 16px 19px;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-weight:630;font-size:23px}
+p{font-size:13px;color:#54657e;margin:5px 0 0}
+button{font:inherit;cursor:pointer;color:inherit;border:none;border-radius:24px;padding:10px 15px;background:#e2e8f2}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #3486fa;outline-offset:2px}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px 128px}
+main button{position:relative;padding:0;overflow:hidden;border-radius:12px;width:calc((100% - 24px)/4)}
+canvas{width:100%;display:block}
+b{position:absolute;left:5%;bottom:5%;padding:4px 10px;font:650 clamp(15px,2vw,23px) system-ui;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:white;background:#14243dd9;border-radius:10px}
+[aria-pressed=true]{background:#1959aa;color:white}
+main [aria-pressed=true]:after{content:"";position:absolute;inset:0;border-radius:inherit;border:4px solid #347eec}
+main [aria-pressed=true]:before{content:"✓";position:absolute;top:9px;right:9px;border-radius:50%;color:white;background:#1959aa;font-size:20px;width:29px;height:29px}
+footer{position:fixed;bottom:0;left:0;right:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -1px 18px #17294314}
+footer div{display:flex;align-items:center;gap:10px}
+output{flex:1;min-width:0;max-height:72px;overflow:auto;line-height:1.55;user-select:all;overflow-wrap:anywhere}
+#copy{color:white;background:#182e4c}
+@media(max-width:680px){main{gap:6px;padding:0 8px 135px}main button{width:calc((100% - 6px)/2)}footer{font-size:13px}h1{font-size:20px}button{padding:9px 12px}}
+</style>
+<header><div><h1>脸型筛选</h1><p>点击头像选中，再点一次取消</p></div><button id="filter" aria-pressed="false" disabled>只看已选</button></header>
+<main></main>
+<footer><div><output>正在准备头像…</output><button id="reset" disabled>清空</button><button id="copy" disabled>复制编号</button></div></footer>
+<script src="./portrait.js"></script>
+<script>
+const grid=document.querySelector('main'),info=document.querySelector('output')
+const filter=document.querySelector('#filter'),copy=document.querySelector('#copy'),reset=document.querySelector('#reset')
+const selected=new Set()
+let filtered=false
+const ids=()=>Array.from(selected).sort().join('、')
+function update(){
+  if(!selected.size)filtered=false
+  filter.disabled=copy.disabled=reset.disabled=!selected.size
+  copy.textContent='复制编号'
+  filter.setAttribute('aria-pressed',String(filtered))
+  filter.textContent=filtered?'查看全部':'只看已选'
+  info.textContent=selected.size?ids():'共 '+grid.children.length+' 张'
+  for(const button of grid.children){
+    const active=selected.has(button.value)
+    button.setAttribute('aria-pressed',String(active))
+    button.hidden=filtered && !active
+  }
+}
+filter.onclick=()=>{filtered=!filtered;update()}
+reset.onclick=()=>{selected.clear();update()}
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(ids());copy.textContent='已复制'}
+  catch(_){
+    const range=document.createRange()
+    range.selectNodeContents(info)
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    copy.textContent=document.execCommand('copy')?'已复制':'请手动复制'
+  }
+}
+Studio.load().then(()=>{
+  Studio.names[1].forEach((name,i)=>{
+    const button=document.createElement('button'),label=document.createElement('b')
+    const id=String(i+1).padStart(2,'0')
+    label.textContent=button.value=id
+    button.setAttribute('aria-label',id+' 号')
+    const portrait=document.createElement('canvas')
+    portrait.width=420;portrait.height=1200
+    Studio.draw(portrait,[2,i,2,32])
+    const crop=document.createElement('canvas')
+    crop.width=420;crop.height=500
+    crop.getContext('2d').drawImage(portrait,0,-70)
+    button.append(crop,label)
+    button.onclick=()=>{
+      if(selected.has(id))selected.delete(id)
+      else selected.add(id)
+      update()
+    }
+    grid.appendChild(button)
+  })
+  update()
+}).catch(()=>info.textContent='头像加载失败，请重新打开')
+</script>
+</html>
