@@ -1,6 +1,6 @@
 # 10　这次换我举手
 
-[返回系列目录](../README.md)　·　团队署名篇　·　[上一期](09-budget.md)　·　[回看第一期](../01-meetings/edition/preview.png)
+[返回系列目录](../README.md)　·　团队署名篇　·　[上一期](09-budget.md)　·　[回看第一期](../成品文档/01-meetings/preview.png)
 
 **小红书标题**　客户问谁干的，我先举了手。然后她掏出一支笔
 

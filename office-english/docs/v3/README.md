@@ -1,6 +1,6 @@
 # 职场英语潜台词 · 07–10
 
-[返回系列目录](../../README.md)　·　[回看第一期](../../01-meetings/edition/preview.png)
+[返回系列目录](../../README.md)　·　[回看第一期](../../成品文档/01-meetings/preview.png)
 
 [往下看 11–20 期](11-20.md)　·　[21–30 期](21-30.md)　·　[20 组职场对话](at-work.md)
 

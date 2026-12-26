@@ -1,14 +1,15 @@
 """Assemble the revised edition. Run inside office-english with python3 tools/edition.py prepare|build|pack FIRST LAST."""
 import sys,json,subprocess,re
-from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
-from build import build,files,ROOT
-OUT=ROOT/'edition-v3'
+from build import ROOT, OUT, NOTE, build, package, stories
+
 def bilingual(line):
     return re.split(r' (?=[\u4e00-\u9fff「])',line,maxsplit=1)
 def parse(n):
     num=f'{n:02}'
-    p,=sorted((ROOT/'docs/v3').glob(num+'-[a-z]*.md'))
+    plans = list((ROOT / 'docs/v3').glob(num + '-[a-z]*.md'))
+    if len(plans) != 1:
+        raise ValueError(f'EP{num} 需要一份 docs/v3/{num}-*.md 策划稿才能执行 prepare')
+    p = plans[0]
     lines=p.read_text().splitlines()
     def after(prefix):
         return next(l for l in lines if l.startswith(prefix)).split('　',1)[1]
@@ -53,36 +54,37 @@ def prepare(n):
     story=folder/'story.json'
     if story.exists():d['crops']=json.loads(story.read_text()).get('crops',[])
     story.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
-    note=[d['headline'],d['lead'],d['lesson'].replace('*',''),'换到工位上，'+d['office']+'。\n'+'\n'.join(' '.join(x) for x in d['example']),d['question'],'#职场英语潜台词 #职场英语 #英语口语 #打工人日常 #六猫办公室']
-    (folder/'note.md').write_text('\n\n'.join(note)+'\n')
+    # Published copy is edited by hand, independently of the column.
+    note = folder / NOTE
+    if not note.exists():
+        panel, meaning, reply, gloss = d['response']
+        phrase = d['frames'][panel - 1][2].replace('|', ' ')
+        paragraphs = [
+            f"职场英语潜台词 EP{d['no']}｜{d['title']}",
+            d['lead'], f"🐱 {phrase} {meaning}", f"可以这样接\n{reply}\n{gloss}",
+            '💬 ' + d['question'].replace('*', ''),
+            '#职场英语潜台词 #职场英语 #英语口语 #打工人日常 #六猫办公室',
+        ]
+        note.write_text('\n\n'.join(paragraphs) + '\n', encoding='utf-8')
     return folder
 
-def package(folders,kind):
-    suffix=folders[0].name[:2]+'-'+folders[-1].name[:2]
-    archive=OUT/f'office-english-{kind}-{suffix}.zip'
-    with ZipFile(archive,'w',compression=ZIP_DEFLATED,compresslevel=3) as z:
-        for folder in folders:
-            comic,word,pdf=files(folder)
-            slug=word.stem
-            with ZipFile(word) as doc:
-                assert doc.read('word/media/image1.png')==comic.read_bytes()
-            if kind=='pdf': z.write(pdf,pdf.name)
-            if kind=='complete':
-                for p in [comic,word,pdf,folder/'note.md',*(folder/'slides'/f'{i:02}.png' for i in range(1,7))]:
-                    z.write(p,slug+'/'+(p.name if p!=comic else slug+'.png'))
-    with ZipFile(archive) as z:
-        assert len(set(z.namelist()))==len(folders)*(1 if kind=='pdf' else 10) and z.testzip() is None
-    print(archive)
 
-if __name__=='__main__':
-    op,start,stop=sys.argv[1:]
-    numbers=range(int(start),int(stop)+1)
-    folders=[]
-    for n in numbers:
-        folder=prepare(n) if op=='prepare' else next(OUT.glob(f'{n:02}-*'))
-        folders.append(folder)
-        if op=='build':
-            build(folder)
-            subprocess.run(['node',ROOT/'tools/slides.cjs',folder],check=True)
-    if op=='pack':
-        for kind in ('complete','pdf'):package(folders,kind)
+if __name__ == '__main__':
+    if len(sys.argv) != 4 or sys.argv[1] not in ('prepare', 'build', 'pack'):
+        sys.exit('python3 tools/edition.py prepare|build|pack FIRST LAST')
+    op = sys.argv[1]
+    first, last = map(int, sys.argv[2:])
+    if op == 'prepare':
+        if not 1 <= first <= last <= 99:
+            sys.exit('Expected a range from 1 to 99')
+        for n in range(first, last + 1):
+            prepare(n)
+    else:
+        folders = stories(first, last)
+        if op == 'build':
+            for folder in folders:
+                build(folder)
+                subprocess.run(['node', ROOT / 'tools/slides.cjs', folder], check=True)
+        else:
+            for kind in ('complete', 'pdf'):
+                package(folders, kind)

@@ -1,18 +1,92 @@
 # 职场英语潜台词
 
-## 第 07–30 期新版成品
+[成品文档](./成品文档/) 收录第 01–30 期。点击下表的标题查看六图预览，点击「文案」打开可直接复制的小红书发布稿。
 
-[逐期预览与下载](./edition-v3/README.md)　·　[六格漫画合订本 · 24 页](./edition-v3/comics-07-30.pdf)　·　[图文专栏合订本 · 96 页](./edition-v3/columns-07-30.pdf)
+## 发布小红书
 
-每期有 6 张 1080 × 1440 竖图、一张 1800 × 2400 六格合图、可编辑 Word 专栏、配套 PDF 和小红书文稿。发布时按 01 至 06 顺序选图。第 2 页把加哥的玩笑和英语常规含义拆开讲，再示范怎么回应。第 3 页是三轮双人对话，第 4 页有练习、参考回答和下班彩蛋。
+1. 在单期目录打开 `note.txt`。首行是标题，例如「职场英语潜台词 EP01｜他居然举手了」，空行后是正文、互动问题和话题标签。
+2. 从 `slides/` 按 `01.png` 到 `06.png` 的顺序选择六张 1080 × 1440 竖图。`preview.png` 用于选图，`comic.png` 是 1800 × 2400 六格合图。
+3. 发布前核对期号和首图。第 01 期使用 [01-meetings](./成品文档/01-meetings/) 顶层的正式版，第 07–10 期按下表选用与当前标题一致的 Word 和 PDF。
 
-[全部成品](./edition-v3/office-english-complete-07-30.zip)　·　[144 张竖图](./edition-v3/office-english-slides-07-30.zip)　·　[24 份 Word](./edition-v3/office-english-word-07-30.zip)　·　[24 份 PDF](./edition-v3/office-english-pdf-07-30.zip)
+### 第 01–10 期 · 办公室日常
 
-| 系列 | 单期目录 | 完整包 | 按期跳转 |
+| 期数 | 标题与预览 | 小红书发布 | 漫画与专栏 |
 | --- | --- | --- | --- |
-| 办公室日常 | [07–10 期](./edition-v3/index-07-10.md) | [四期完整包](./edition-v3/office-english-complete-07-10.zip) | [漫画](./edition-v3/comics-07-10.pdf) · [专栏](./edition-v3/columns-07-10.pdf) |
-| 苹果快闪店 | [11–20 期](./edition-v3/index-11-20.md) | [十期完整包](./edition-v3/office-english-complete-11-20.zip) | [漫画](./edition-v3/comics-11-20.pdf) · [专栏](./edition-v3/columns-11-20.pdf) |
-| 第一次带新人出差 | [21–30 期](./edition-v3/index-21-30.md) | [十期完整包](./edition-v3/office-english-complete-21-30.zip) | [漫画](./edition-v3/comics-21-30.pdf) · [专栏](./edition-v3/columns-21-30.pdf) |
+| 01 开会篇 | [他居然举手了](./成品文档/01-meetings/preview.png) | [文案](./成品文档/01-meetings/note.txt) · [竖图](./成品文档/01-meetings/slides/) | [合图](./成品文档/01-meetings/comic.png) · [Word](./成品文档/01-meetings/EP01-他居然举手了.docx) · [PDF](./成品文档/01-meetings/EP01-他居然举手了.pdf) |
+| 02 临时加活篇 | [我把锅盖带来了](./成品文档/02-favors/preview.png) | [文案](./成品文档/02-favors/note.txt) · [竖图](./成品文档/02-favors/slides/) | [合图](./成品文档/02-favors/comic.png) · [Word](./成品文档/02-favors/EP02-我把锅盖带来了.docx) · [PDF](./成品文档/02-favors/EP02-我把锅盖带来了.pdf) |
+| 03 邮件催办篇 | [附件也下班了](./成品文档/03-reminder/preview.png) | [文案](./成品文档/03-reminder/note.txt) · [竖图](./成品文档/03-reminder/slides/) | [合图](./成品文档/03-reminder/comic.png) · [Word](./成品文档/03-reminder/EP03-附件也下班了.docx) · [PDF](./成品文档/03-reminder/EP03-附件也下班了.pdf) |
+| 04 甲方改稿篇 | [还是第一版好](./成品文档/04-revisions/preview.png) | [文案](./成品文档/04-revisions/note.txt) · [竖图](./成品文档/04-revisions/slides/) | [合图](./成品文档/04-revisions/comic.png) · [Word](./成品文档/04-revisions/EP04-还是第一版好.docx) · [PDF](./成品文档/04-revisions/EP04-还是第一版好.pdf) |
+| 05 招聘面试篇 | [爸，车借我开开](./成品文档/05-interview/preview.png) | [文案](./成品文档/05-interview/note.txt) · [竖图](./成品文档/05-interview/slides/) | [合图](./成品文档/05-interview/comic.png) · [Word](./成品文档/05-interview/EP05-爸，车借我开开.docx) · [PDF](./成品文档/05-interview/EP05-爸，车借我开开.pdf) |
+| 06 视频会议篇 | [这句倒是听清了](./成品文档/06-mute/preview.png) | [文案](./成品文档/06-mute/note.txt) · [竖图](./成品文档/06-mute/slides/) | [合图](./成品文档/06-mute/comic.png) · [Word](./成品文档/06-mute/EP06-这句倒是听清了.docx) · [PDF](./成品文档/06-mute/EP06-这句倒是听清了.pdf) |
+| 07 交期篇 | [周一早上要，关我周日什么事？](./成品文档/07-deadline/preview.png) | [文案](./成品文档/07-deadline/note.txt) · [竖图](./成品文档/07-deadline/slides/) | [合图](./成品文档/07-deadline/comic.png) · [Word](./成品文档/07-deadline/EP07-周一早上要，关我周日什么事？.docx) · [PDF](./成品文档/07-deadline/EP07-周一早上要，关我周日什么事？.pdf) |
+| 08 年假篇 | [这片海能办公吗？](./成品文档/08-vacation/preview.png) | [文案](./成品文档/08-vacation/note.txt) · [竖图](./成品文档/08-vacation/slides/) | [合图](./成品文档/08-vacation/comic.png) · [Word](./成品文档/08-vacation/EP08-这片海能办公吗？.docx) · [PDF](./成品文档/08-vacation/EP08-这片海能办公吗？.pdf) |
+| 09 客户预算篇 | [先把你夸便宜点](./成品文档/09-budget/preview.png) | [文案](./成品文档/09-budget/note.txt) · [竖图](./成品文档/09-budget/slides/) | [合图](./成品文档/09-budget/comic.png) · [Word](./成品文档/09-budget/EP09-先把你夸便宜点.docx) · [PDF](./成品文档/09-budget/EP09-先把你夸便宜点.pdf) |
+| 10 团队署名篇 | [刚才那个团队，就他一个](./成品文档/10-credit/preview.png) | [文案](./成品文档/10-credit/note.txt) · [竖图](./成品文档/10-credit/slides/) | [合图](./成品文档/10-credit/comic.png) · [Word](./成品文档/10-credit/EP10-刚才那个团队，就他一个.docx) · [PDF](./成品文档/10-credit/EP10-刚才那个团队，就他一个.pdf) |
+
+### 第 11–20 期 · 苹果快闪店
+
+| 期数 | 标题与预览 | 小红书发布 | 漫画与专栏 |
+| --- | --- | --- | --- |
+| 11 内部消息篇 | [保密工作做得好，成功瞒住了本人](./成品文档/11-secret/preview.png) | [文案](./成品文档/11-secret/note.txt) · [竖图](./成品文档/11-secret/slides/) | [合图](./成品文档/11-secret/comic.png) · [Word](./成品文档/11-secret/EP11-保密工作做得好，成功瞒住了本人.docx) · [PDF](./成品文档/11-secret/EP11-保密工作做得好，成功瞒住了本人.pdf) |
+| 12 现场分工篇 | [我们一起上，我上了三次](./成品文档/12-roles/preview.png) | [文案](./成品文档/12-roles/note.txt) · [竖图](./成品文档/12-roles/slides/) | [合图](./成品文档/12-roles/comic.png) · [Word](./成品文档/12-roles/EP12-我们一起上，我上了三次.docx) · [PDF](./成品文档/12-roles/EP12-我们一起上，我上了三次.pdf) |
+| 13 采购下单篇 | [这笔钱省得有点占地方](./成品文档/13-order/preview.png) | [文案](./成品文档/13-order/note.txt) · [竖图](./成品文档/13-order/slides/) | [合图](./成品文档/13-order/comic.png) · [Word](./成品文档/13-order/EP13-这笔钱省得有点占地方.docx) · [PDF](./成品文档/13-order/EP13-这笔钱省得有点占地方.pdf) |
+| 14 试装验收篇 | [试装通过，项目经理没通过](./成品文档/14-fit/preview.png) | [文案](./成品文档/14-fit/note.txt) · [竖图](./成品文档/14-fit/slides/) | [合图](./成品文档/14-fit/comic.png) · [Word](./成品文档/14-fit/EP14-试装通过，项目经理没通过.docx) · [PDF](./成品文档/14-fit/EP14-试装通过，项目经理没通过.pdf) |
+| 15 设备报障篇 | [打印机没坏，它越级汇报](./成品文档/15-printer/preview.png) | [文案](./成品文档/15-printer/note.txt) · [竖图](./成品文档/15-printer/slides/) | [合图](./成品文档/15-printer/comic.png) · [Word](./成品文档/15-printer/EP15-打印机没坏，它越级汇报.docx) · [PDF](./成品文档/15-printer/EP15-打印机没坏，它越级汇报.pdf) |
+| 16 展馆接待篇 | [客户到了，我还在带她绕](./成品文档/16-directions/preview.png) | [文案](./成品文档/16-directions/note.txt) · [竖图](./成品文档/16-directions/slides/) | [合图](./成品文档/16-directions/comic.png) · [Word](./成品文档/16-directions/EP16-客户到了，我还在带她绕.docx) · [PDF](./成品文档/16-directions/EP16-客户到了，我还在带她绕.pdf) |
+| 17 试喝反馈篇 | [我问果汁，她夸杯子](./成品文档/17-feedback/preview.png) | [文案](./成品文档/17-feedback/note.txt) · [竖图](./成品文档/17-feedback/slides/) | [合图](./成品文档/17-feedback/comic.png) · [Word](./成品文档/17-feedback/EP17-我问果汁，她夸杯子.docx) · [PDF](./成品文档/17-feedback/EP17-我问果汁，她夸杯子.pdf) |
+| 18 垫付报销篇 | [我说我先付，没说我请](./成品文档/18-expenses/preview.png) | [文案](./成品文档/18-expenses/note.txt) · [竖图](./成品文档/18-expenses/slides/) | [合图](./成品文档/18-expenses/comic.png) · [Word](./成品文档/18-expenses/EP18-我说我先付，没说我请.docx) · [PDF](./成品文档/18-expenses/EP18-我说我先付，没说我请.pdf) |
+| 19 数据复盘篇 | [销量翻倍，多卖一只](./成品文档/19-sales/preview.png) | [文案](./成品文档/19-sales/note.txt) · [竖图](./成品文档/19-sales/slides/) | [合图](./成品文档/19-sales/comic.png) · [Word](./成品文档/19-sales/EP19-销量翻倍，多卖一只.docx) · [PDF](./成品文档/19-sales/EP19-销量翻倍，多卖一只.pdf) |
+| 20 收摊篇 | [你可真会挑时候](./成品文档/20-timing/preview.png) | [文案](./成品文档/20-timing/note.txt) · [竖图](./成品文档/20-timing/slides/) | [合图](./成品文档/20-timing/comic.png) · [Word](./成品文档/20-timing/EP20-你可真会挑时候.docx) · [PDF](./成品文档/20-timing/EP20-你可真会挑时候.pdf) |
+
+### 第 21–30 期 · 第一次带新人出差
+
+| 期数 | 标题与预览 | 小红书发布 | 漫画与专栏 |
+| --- | --- | --- | --- |
+| 21 商务邀约篇 | [谁给「改天」排了班？](./成品文档/21-sometime/preview.png) | [文案](./成品文档/21-sometime/note.txt) · [竖图](./成品文档/21-sometime/slides/) | [合图](./成品文档/21-sometime/comic.png) · [Word](./成品文档/21-sometime/EP21-谁给「改天」排了班？.docx) · [PDF](./成品文档/21-sometime/EP21-谁给「改天」排了班？.pdf) |
+| 22 差旅订票篇 | [我给公司省了负二十](./成品文档/22-fares/preview.png) | [文案](./成品文档/22-fares/note.txt) · [竖图](./成品文档/22-fares/slides/) | [合图](./成品文档/22-fares/comic.png) · [Word](./成品文档/22-fares/EP22-我给公司省了负二十.docx) · [PDF](./成品文档/22-fares/EP22-我给公司省了负二十.pdf) |
+| 23 行李准备篇 | [订书机也带了个实习生](./成品文档/23-packing/preview.png) | [文案](./成品文档/23-packing/note.txt) · [竖图](./成品文档/23-packing/slides/) | [合图](./成品文档/23-packing/comic.png) · [Word](./成品文档/23-packing/EP23-订书机也带了个实习生.docx) · [PDF](./成品文档/23-packing/EP23-订书机也带了个实习生.pdf) |
+| 24 行程同步篇 | [同事说五分钟到，来的是他的车](./成品文档/24-arrival/preview.png) | [文案](./成品文档/24-arrival/note.txt) · [竖图](./成品文档/24-arrival/slides/) | [合图](./成品文档/24-arrival/comic.png) · [Word](./成品文档/24-arrival/EP24-同事说五分钟到，来的是他的车.docx) · [PDF](./成品文档/24-arrival/EP24-同事说五分钟到，来的是他的车.pdf) |
+| 25 酒店入住篇 | [订了双人房，为什么床是单数？](./成品文档/25-hotel/preview.png) | [文案](./成品文档/25-hotel/note.txt) · [竖图](./成品文档/25-hotel/slides/) | [合图](./成品文档/25-hotel/comic.png) · [Word](./成品文档/25-hotel/EP25-订了双人房，为什么床是单数？.docx) · [PDF](./成品文档/25-hotel/EP25-订了双人房，为什么床是单数？.pdf) |
+| 26 电梯介绍篇 | [我的开场白比楼高](./成品文档/26-pitch/preview.png) | [文案](./成品文档/26-pitch/note.txt) · [竖图](./成品文档/26-pitch/slides/) | [合图](./成品文档/26-pitch/comic.png) · [Word](./成品文档/26-pitch/EP26-我的开场白比楼高.docx) · [PDF](./成品文档/26-pitch/EP26-我的开场白比楼高.pdf) |
+| 27 电话礼仪篇 | [老板一开免提就报天气](./成品文档/27-speaker/preview.png) | [文案](./成品文档/27-speaker/note.txt) · [竖图](./成品文档/27-speaker/slides/) | [合图](./成品文档/27-speaker/comic.png) · [Word](./成品文档/27-speaker/EP27-老板一开免提就报天气.docx) · [PDF](./成品文档/27-speaker/EP27-老板一开免提就报天气.pdf) |
+| 28 演示问答篇 | [演示很成功，成功复现了问题](./成品文档/28-demo/preview.png) | [文案](./成品文档/28-demo/note.txt) · [竖图](./成品文档/28-demo/slides/) | [合图](./成品文档/28-demo/comic.png) · [Word](./成品文档/28-demo/EP28-演示很成功，成功复现了问题.docx) · [PDF](./成品文档/28-demo/EP28-演示很成功，成功复现了问题.pdf) |
+| 29 试用跟进篇 | [客户点了头，我点了蛋糕](./成品文档/29-pilot/preview.png) | [文案](./成品文档/29-pilot/note.txt) · [竖图](./成品文档/29-pilot/slides/) | [合图](./成品文档/29-pilot/comic.png) · [Word](./成品文档/29-pilot/EP29-客户点了头，我点了蛋糕.docx) · [PDF](./成品文档/29-pilot/EP29-客户点了头，我点了蛋糕.pdf) |
+| 30 团队合影篇 | [八十张合影，没拍到全体](./成品文档/30-photo/preview.png) | [文案](./成品文档/30-photo/note.txt) · [竖图](./成品文档/30-photo/slides/) | [合图](./成品文档/30-photo/comic.png) · [Word](./成品文档/30-photo/EP30-八十张合影，没拍到全体.docx) · [PDF](./成品文档/30-photo/EP30-八十张合影，没拍到全体.pdf) |
+
+## 改稿、排版与打包
+
+在 `office-english/` 目录运行以下命令。单期示例使用 [第 01 期](./成品文档/01-meetings/)，批量命令中的两个数字是起止期号，包含首尾。
+
+### 修改单期
+
+- 只改发布文案时，直接编辑 `note.txt`，用 UTF-8 纯文本保存。修改标题时同步核对 `story.json` 和文案首行。
+- 重排漫画和专栏时，修改 `story.json` 中的对白、心声、旁白、专栏正文和裁切坐标。英文用 `|` 指定换行，中文用一对 `*` 标出黄线。`art.png` 是无字原画。
+- 重排会覆盖对应的同名成品。手改过的 Word 请先另存。排版与打包均保留现有 `note.txt`。
+
+| 操作 | 命令 |
+| --- | --- |
+| 仅重排六张竖图与预览 | `node tools/slides.cjs 成品文档/01-meetings` |
+| 重排六格合图、Word 和 PDF | `python3 tools/build.py 成品文档/01-meetings` |
+| 从现有脚本和原画重排第 07–10 期全部图文 | `python3 tools/edition.py build 7 10` |
+| 从策划稿重新生成第 07 期脚本 | `python3 tools/edition.py prepare 7 7` |
+
+`prepare` 只适用于有 [第三稿策划](./docs/v3/) 的第 07–30 期。它会用策划稿和 [专栏补充资料](./tools/column-extras.json) 重写 `story.json`，保留已有裁切坐标。仅当 `note.txt` 缺失时补一份发布草稿。第 01–06 期直接维护各期的 `story.json`。
+
+### 批量导出
+
+输出都在 [成品文档](./成品文档/) 根目录。ZIP 仅在本地生成，Git 会忽略这些压缩包。
+
+| 操作 | 命令 |
+| --- | --- |
+| 直接打包全部 30 期，每期含六张竖图、合图、Word、PDF 和 `note.txt` | `python3 tools/build.py --all 1 30` |
+| 仅打包合图、Word 和 PDF | `python3 tools/build.py --zip 1 6` |
+| **重新生成**竖图和预览，再打包竖图 | `python3 tools/build.py --slides 1 6` |
+| 从现有成品导出完整包和 PDF 单行本包 | `python3 tools/edition.py pack 7 10` |
+| 生成逐期索引、两份带书签的合订 PDF，以及完整、Word、PDF 和竖图四种压缩包 | `python3 tools/collect-edition.py 1 30` |
+
+`build.py` 的三个打包选项省略期号时默认处理第 01–06 期。全系列合订索引写入 `成品文档/README.md`，其他范围写入对应的 `index-起期-止期.md`。例如 `python3 tools/collect-edition.py 11 20` 生成 `index-11-20.md`。
+
+直接用 `build.py --all` 或 `--zip` 打包已有成品只需 Python 3。重排图片需要 Node.js、`sharp`、`@napi-rs/canvas` 和 macOS 字体 Arial Black、Hiragino Sans GB、Menlo。生成专栏还需 `python-docx` 和 LibreOffice 的 `soffice` 命令。生成合订本需 `pypdf` 和 `Pillow`。
 
 ## 六猫办公室 · 人物设定 V1 已确认
 
@@ -28,7 +102,7 @@
 
 [快闪店收摊](./docs/v3/20-timing.md)后，裘总邀加哥和小狸去海边分店，演示新版苹果纪念杯。小狸第一次出差，行李里连订书机都带了备份。等到真的站上台，他和客户偏偏把两只杯盖转到了同一颗星星。
 
-点标题可看各期六张竖图分镜、四页专栏提纲、三轮双人对话、情景练习及参考回答。每期另有小红书标题、下班彩蛋和评论区提问。[本组成品](./edition-v3/index-21-30.md)已按新版策划制作。
+点标题可看各期六张竖图分镜、四页专栏提纲、三轮双人对话、情景练习及参考回答。每期另有小红书标题、下班彩蛋和评论区提问。
 
 | 期数 | 分镜与专栏策划 | 首图英文 | 本期练习 |
 | --- | --- | --- | --- |
@@ -51,7 +125,7 @@
 
 [新版 60 句速读](./docs/v3/11-20.md)　·　[20 组职场对话](./docs/v3/at-work.md)　·　[逐期审稿记录与初稿](./docs/v3/review-11-30.md)
 
-[第 10 期](./docs/v3/10-credit.md)的蓝领带苹果从贴纸变成了吉祥物。第 11–15 期写开店前的准备，第 16–20 期从周五迎客写到收摊。每期可单独阅读。点标题可查看六张竖图分镜、四页专栏提纲、三轮双人对话、情景练习和评论区提问。[本组成品](./edition-v3/index-11-20.md)已按新版策划制作。
+[第 10 期](./docs/v3/10-credit.md)的蓝领带苹果从贴纸变成了吉祥物。第 11–15 期写开店前的准备，第 16–20 期从周五迎客写到收摊。每期可单独阅读。点标题可查看六张竖图分镜、四页专栏提纲、三轮双人对话、情景练习和评论区提问。
 
 | 期数 | 分镜与专栏策划 | 首图英文 | 本期练习 |
 | --- | --- | --- | --- |
@@ -72,7 +146,7 @@
 
 ## 第 07–10 期策划三稿
 
-[一页读完 24 组英文和潜台词](./docs/v3/README.md)　·　点下表标题看六张分镜、四页专栏提纲、三轮对话和练习。[新版成品](./edition-v3/index-07-10.md)采用三稿，下方保留初稿成品以便对照。
+[一页读完 24 组英文和潜台词](./docs/v3/README.md)　·　点下表标题看六张分镜、四页专栏提纲、三轮对话和练习。当前成品采用三稿，初稿专栏见下方归档。
 
 | 期数 | 分镜与专栏 | 说出口的英文 | 加哥听到的潜台词 | 上一版 |
 | --- | --- | --- | --- | --- |
@@ -81,76 +155,17 @@
 | 09 客户预算篇 | [先把你夸便宜点](./docs/v3/09-budget.md) | We love your work. | 先把你夸便宜点。 | [二稿](./docs/rewrite/09-budget.md) |
 | 10 团队署名篇 | [刚才那个团队，就他一个](./docs/v3/10-credit.md) | It was a team effort. | 法不责众。 | [二稿](./docs/rewrite/10-credit.md) |
 
-## 第 07–10 期旧版成品归档
+## 历史素材与策划
 
-[四期完整包](./office-english-complete-07-10.zip)　·　[仅下载 24 张竖图](./office-english-slides-07-10.zip)
+第 01 期保留了[正式版副本](./成品文档/01-meetings/edition/)、[早期单图](./成品文档/01-meetings/images/)、[旧版排版源文件](./成品文档/01-meetings/layout.html)和[早期插画](./成品文档/01-meetings/cats.png)。批量脚本只读取各期目录顶层的 `story.json`。
 
-完整包按期分文件夹。每期按 `01.png` 至 `06.png` 的顺序选图，标题和正文见 `note.md`。另附六格合图、四页 Word 专栏和配套 PDF。第 08 期使用示例邮箱，套用自动回复时请换成实际联系人。所有内容仅保存在本地。
+第 07–10 期目录里还留有初稿专栏，可与现版对照。
 
-| 期数 | 故事与脚本 | 多图版 | 图文专栏 |
-| --- | --- | --- | --- |
-| 07 交期篇 | [刚接活就逾期了](./docs/07-deadline.md) | [六图预览](./07-deadline/preview.png) · [单图](./07-deadline/slides/) · [文稿](./07-deadline/note.md) | [合图](./07-deadline/comic.png) · [Word](./07-deadline/EP07-刚接活就逾期了.docx) · [PDF](./07-deadline/EP07-刚接活就逾期了.pdf) |
-| 08 年假交接篇 | [我休假，电脑坐班](./docs/08-vacation.md) | [六图预览](./08-vacation/preview.png) · [单图](./08-vacation/slides/) · [文稿](./08-vacation/note.md) | [合图](./08-vacation/comic.png) · [Word](./08-vacation/EP08-我休假，电脑坐班.docx) · [PDF](./08-vacation/EP08-我休假，电脑坐班.pdf) |
-| 09 客户预算篇 | [蓝姐让我问的](./docs/09-budget.md) | [六图预览](./09-budget/preview.png) · [单图](./09-budget/slides/) · [文稿](./09-budget/note.md) | [合图](./09-budget/comic.png) · [Word](./09-budget/EP09-蓝姐让我问的.docx) · [PDF](./09-budget/EP09-蓝姐让我问的.pdf) |
-| 10 团队署名篇 | [这次换我举手](./docs/10-credit.md) | [六图预览](./10-credit/preview.png) · [单图](./10-credit/slides/) · [文稿](./10-credit/note.md) | [合图](./10-credit/comic.png) · [Word](./10-credit/EP10-这次换我举手.docx) · [PDF](./10-credit/EP10-这次换我举手.pdf) |
-
-## 第 01–06 期多图版
-
-[下载六期 36 张单图](./office-english-slides-01-06.zip)。每期按 `01.png` 到 `06.png` 顺序滑读，每张 1080 × 1440 像素。英文是角色说出口的话，中文是加哥的内心戏，黄色笔迹标出笑点。每张底部有时间、旁白和页码。预览图只用于选图，压缩包内仅含独立竖图。
-
-| 期数 | 故事 | 排版 | 竖图 |
-| --- | --- | --- | --- |
-| 01 开会篇 | 他居然举手了 | [六图预览](./01-meetings/edition/preview.png) | [第 1 张](./01-meetings/edition/slides/01.png) · [全部单图](./01-meetings/edition/slides/) |
-| 02 临时加活篇 | 我把锅盖带来了 | [六图预览](./02-favors/preview.png) | [第 1 张](./02-favors/slides/01.png) · [全部单图](./02-favors/slides/) |
-| 03 邮件催办篇 | 附件也下班了 | [六图预览](./03-reminder/preview.png) | [第 1 张](./03-reminder/slides/01.png) · [全部单图](./03-reminder/slides/) |
-| 04 甲方改稿篇 | 还是第一版好 | [六图预览](./04-revisions/preview.png) | [第 1 张](./04-revisions/slides/01.png) · [全部单图](./04-revisions/slides/) |
-| 05 招聘面试篇 | 爸，车借我开开 | [六图预览](./05-interview/preview.png) | [第 1 张](./05-interview/slides/01.png) · [全部单图](./05-interview/slides/) |
-| 06 视频会议篇 | 这句倒是听清了 | [六图预览](./06-mute/preview.png) | [第 1 张](./06-mute/slides/01.png) · [全部单图](./06-mute/slides/) |
-
-![第一期多图版预览](./01-meetings/edition/preview.png)
-
-## 图文专栏与原宫格版
-
-[六期专栏和原宫格压缩包](./office-english-01-06.zip) 里每期有一张 1800 × 2400 的六格漫画、一篇四页 Word 图文专栏和配套 PDF。英文对白用亮蓝色，黑字是加哥的内心戏，黄线标出笑点。第二页有字面意思和用法，第三页可以分角色练习，第四页有新场景、参考回答和下班彩蛋。部分英文小标题可点击查阅剑桥词典或语法说明。
-
-| 期数 | 故事 | 这期练什么 | 成品 |
-| --- | --- | --- | --- |
-| 01 开会篇 | 他居然举手了 | 礼貌插话、提议改用邮件、结束会议 | [漫画](./01-meetings/edition/comic.png) · [Word](./01-meetings/edition/EP01-他居然举手了.docx) · [PDF](./01-meetings/edition/EP01-他居然举手了.pdf) |
-| 02 临时加活篇 | 我把锅盖带来了 | 问清范围，区分 by 和 until | [漫画](./02-favors/comic.png) · [Word](./02-favors/EP02-我把锅盖带来了.docx) · [PDF](./02-favors/EP02-我把锅盖带来了.pdf) |
-| 03 邮件催办篇 | 附件也下班了 | 跟进进度、补发附件、商量新时间 | [漫画](./03-reminder/comic.png) · [Word](./03-reminder/EP03-附件也下班了.docx) · [PDF](./03-reminder/EP03-附件也下班了.pdf) |
-| 04 甲方改稿篇 | 还是第一版好 | 追问设计反馈、确认版本和送印许可 | [漫画](./04-revisions/comic.png) · [Word](./04-revisions/EP04-还是第一版好.docx) · [PDF](./04-revisions/EP04-还是第一版好.pdf) |
-| 05 招聘面试篇 | 爸，车借我开开 | 追问团队协作，区分 borrow 和 lend | [漫画](./05-interview/comic.png) · [Word](./05-interview/EP05-爸，车借我开开.docx) · [PDF](./05-interview/EP05-爸，车借我开开.pdf) |
-| 06 视频会议篇 | 这句倒是听清了 | 提醒开麦、试音、请对方重复关键数字 | [漫画](./06-mute/comic.png) · [Word](./06-mute/EP06-这句倒是听清了.docx) · [PDF](./06-mute/EP06-这句倒是听清了.pdf) |
-
-## 后续改稿
-
-每期目录中的 `art.png` 是 AI 生成的六格原画，`story.json` 保存对白、旁白、专栏正文和插图裁切坐标。第一期正式版放在 [01-meetings/edition](./01-meetings/edition/)。每格依次写时间、说话人、英文、心声、旁白。用 `|` 指定英文换行，用一对 `*` 标出中文要画黄线的词。Word 正文可直接编辑，封面漫画是整张插图。重排会覆盖该期的同名成品，手改 Word 后请先另存。
-
-多图版使用 [单图排版脚本](./tools/slides.cjs)。在本目录运行 `node tools/slides.cjs 01-meetings/edition` 可单独重排第一期的六张竖图和预览图。运行 `python3 tools/build.py --slides` 可重排第 01–06 期并生成 36 张单图的压缩包，保留现有 Word、PDF 和宫格。
-
-第 07–30 期新版的重排命令见[新版成品目录](./edition-v3/README.md#排版源文件)。下列命令只作用于第 07–10 期旧版。更新 `story.json` 后，先用第一条命令按目录重排有改动的专栏，再生成竖图和完整包。最后一条命令只打包已有成品。
-
-```sh
-python3 tools/build.py 07-deadline
-python3 tools/build.py --slides 7 10
-python3 tools/build.py --all 7 10
-```
-
-以下命令用于重排第一期原宫格与专栏，再打包前六期专栏。排版使用 macOS 的 Arial Black、Hiragino Sans GB 和 Menlo，依赖 Node.js 的 sharp、@napi-rs/canvas，Python 的 python-docx 和 LibreOffice 的 soffice 命令。
-
-```sh
-python3 tools/build.py 01-meetings/edition
-python3 tools/build.py --zip
-```
+| 期数 | 初稿与脚本 | 初稿专栏 |
+| --- | --- | --- |
+| 07 交期篇 | [刚接活就逾期了](./docs/07-deadline.md) | [Word](./成品文档/07-deadline/EP07-刚接活就逾期了.docx) · [PDF](./成品文档/07-deadline/EP07-刚接活就逾期了.pdf) |
+| 08 年假交接篇 | [我休假，电脑坐班](./docs/08-vacation.md) | [Word](./成品文档/08-vacation/EP08-我休假，电脑坐班.docx) · [PDF](./成品文档/08-vacation/EP08-我休假，电脑坐班.pdf) |
+| 09 客户预算篇 | [蓝姐让我问的](./docs/09-budget.md) | [Word](./成品文档/09-budget/EP09-蓝姐让我问的.docx) · [PDF](./成品文档/09-budget/EP09-蓝姐让我问的.pdf) |
+| 10 团队署名篇 | [这次换我举手](./docs/10-credit.md) | [Word](./成品文档/10-credit/EP10-这次换我举手.docx) · [PDF](./成品文档/10-credit/EP10-这次换我举手.pdf) |
 
 [原始选题](./docs/2026-12-25-english-subtext.md) · [短句库第 41–50 批](./docs/2026-12-25-english-subtext-shorts.md#工位求生)
-
-## 第 01 期旧版六张单图
-
-[标题与正文](./01-meetings/note.md) · [六图预览](./01-meetings/preview.png) · [原图目录](./01-meetings/images/) · [本地草稿包](./01-meetings.zip)
-
-![打工猫的周五会议，从 17:59 到 18:46](./01-meetings/preview.png)
-
-首图直接用 [01](./01-meetings/images/01.png)，接着是 [02](./01-meetings/images/02.png)、[03](./01-meetings/images/03.png)、[04](./01-meetings/images/04.png)、[05](./01-meetings/images/05.png)、[06](./01-meetings/images/06.png)。每张都是 1080 × 1440 的竖图。标题用文稿首行，正文从「周五」开始。草稿保存在本地，未上传或发布。
-
-[旧版排版源文件](./01-meetings/layout.html) 与 [原创插画图集](./01-meetings/cats.png) 放在一起即可离线预览。调整台词时编辑源文件中的 `copy`，另存新版图片后再更新草稿包。插画由 AI 生成。

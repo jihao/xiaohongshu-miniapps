@@ -1,4 +1,4 @@
-// Each page follows the 540 x 720 print layout of 01-meetings/layout.html at 2x.
+// Each page follows the 540 x 720 print layout of 成品文档/01-meetings/layout.html at 2x.
 const fs = require('node:fs');
 const path = require('node:path');
 const {createCanvas, loadImage} = require('@napi-rs/canvas');
