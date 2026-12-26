@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>散场前，礼物还没送完</title>
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="collection.css" />
+    <link rel="stylesheet" href="chapters.css" />
+  </head>
+  <body>
+    <main id="game">
+      <header>
+        <button class="round" data-op="album" aria-label="手帐" id="album"></button>
+        <div id="heading">
+          <h1>散场<span>互赠局</span></h1>
+          <div id="level"></div>
+        </div>
+        <button id="wardrobe" data-op="collection" aria-label="徽章图鉴和我的痛包"></button>
+      </header>
+      <button id="goal" data-op="rules" aria-label="查看规则与设置"></button>
+      <div id="strap"></div>
+      <section id="desk" aria-label="四位朋友的信封"><div id="friends"></div></section>
+      <section id="dock" aria-label="徽章盘">
+        <div id="status">
+          <span id="count"></span><button id="message" aria-live="polite"></button
+          ><button data-op="reset" id="reset" aria-label="重置"></button>
+        </div>
+        <div id="tray"></div>
+        <div id="actions">
+          <button data-op="undo" id="undo"></button><button data-op="hint" id="hint"></button
+          ><button data-op="send" id="send">按这张单送出</button>
+        </div>
+      </section>
+      <div id="overlay" hidden><section role="dialog" aria-modal="true" id="sheet"></section></div>
+      <section id="studio" hidden role="dialog" aria-modal="true" aria-label="我的收藏" tabindex="-1"></section>
+      <div id="toast" role="status" hidden></div>
+    </main>
+    <script src="game.js"></script>
+    <script src="platform.js"></script>
+    <script src="collection.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

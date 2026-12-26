@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>散场互赠局 · 本地调试</title>
+    <base href="./web/" />
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="collection.css" />
+    <link rel="stylesheet" href="chapters.css" />
+    <link rel="stylesheet" href="../debug.css" />
+  </head>
+  <body>
+    <dialog id="debugPanel" aria-labelledby="debugTitle">
+      <div class="debugHead">
+        <strong id="debugTitle">选择调试关卡</strong>
+        <button id="dismiss" aria-label="关闭选关">×</button>
+      </div>
+      <div class="debugModes">
+        <button id="unlocked" aria-describedby="modeHint">全部解锁</button>
+        <button id="firstWin" aria-describedby="modeHint">模拟首通</button>
+      </div>
+      <p id="modeHint" aria-live="polite"></p>
+      <div id="debugLevels"></div>
+      <small>选关后从空盘开始 · 不影响正式存档</small>
+    </dialog>
+    <main id="game">
+      <header>
+        <button class="round" data-op="album" aria-label="手帐" id="album"></button>
+        <button id="chooseLevel" aria-haspopup="dialog">
+          <span>调试 · <b id="debugStatus"></b>　选关 ▾</span>
+          <span id="level"></span>
+        </button>
+        <button id="wardrobe" data-op="collection" aria-label="徽章图鉴和我的痛包"></button>
+      </header>
+      <button id="goal" data-op="rules" aria-label="查看规则与设置"></button>
+      <div id="strap"></div>
+      <section id="desk" aria-label="四位朋友的信封"><div id="friends"></div></section>
+      <section id="dock" aria-label="徽章盘">
+        <div id="status">
+          <span id="count"></span><button id="message" aria-live="polite"></button
+          ><button data-op="reset" id="reset" aria-label="重置"></button>
+        </div>
+        <div id="tray"></div>
+        <div id="actions">
+          <button data-op="undo" id="undo"></button><button data-op="hint" id="hint"></button
+          ><button data-op="send" id="send">按这张单送出</button>
+        </div>
+      </section>
+      <div id="overlay" hidden><section role="dialog" aria-modal="true" id="sheet"></section></div>
+      <section id="studio" hidden role="dialog" aria-modal="true" aria-label="我的收藏" tabindex="-1"></section>
+      <div id="toast" role="status" hidden></div>
+    </main>
+    <script src="game.js"></script>
+    <script src="../debug.js"></script>
+    <script src="collection.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

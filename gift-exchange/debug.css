@@ -1,0 +1,151 @@
+.debugHead,
+#debugLevels button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#chooseLevel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+#chooseLevel > span:first-child {
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #163452;
+  box-shadow: 0 2px 0 #0d2336;
+}
+#debugStatus {
+  color: #83e6cf;
+}
+#chooseLevel #level {
+  white-space: nowrap;
+  font-size: clamp(11px, 3.5vw, 15px);
+  padding-left: 5px;
+  padding-right: 5px;
+}
+#debugPanel {
+  width: min(408px, 94vw);
+  max-width: none;
+  max-height: 94%;
+  padding: 10px 16px 16px;
+  background: #fff6df;
+  color: #4c311f;
+  border: 3px solid #fffdf5;
+  border-radius: 25px;
+  box-shadow: 0 6px 0 #c99763, 0 12px 36px #09162566;
+  overscroll-behavior: contain;
+}
+#debugPanel::backdrop {
+  background: #0b1e35ac;
+}
+.debugHead strong {
+  font-size: 20px;
+}
+#debugPanel button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+#dismiss {
+  font-size: 26px;
+  width: 44px;
+  margin-right: -8px;
+}
+.debugModes {
+  display: flex;
+  background: #f3e4c8;
+  padding: 4px;
+  border-radius: 16px;
+}
+.debugModes button {
+  flex: 1;
+  border-radius: 12px;
+}
+.debugModes [aria-pressed='true'] {
+  background: #176c70;
+  color: white;
+  box-shadow: 0 2px 0 #11494c;
+}
+#modeHint,
+#debugPanel > small {
+  display: block;
+  font-size: 12px;
+  color: #815d41;
+  text-align: center;
+  margin: 12px 0 0;
+}
+#debugLevels {
+  margin-top: 12px;
+  border-radius: 14px;
+  background: #fffdf7;
+  padding: 0 10px;
+}
+#debugLevels button {
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  border-bottom: 1px dashed #e9dbc0;
+  font-size: 14px;
+}
+#debugLevels button:last-child {
+  border: 0;
+}
+#debugLevels b {
+  border-radius: 9px;
+  background: #4768a6;
+  color: white;
+  width: 32px;
+  line-height: 28px;
+  text-align: center;
+  margin-right: 10px;
+}
+#debugLevels [data-chapter='1'] b {
+  background: #ae4964;
+}
+#debugLevels [data-chapter='2'] b {
+  background: #15756a;
+}
+#debugLevels [data-chapter='3'] b {
+  background: #745098;
+}
+#debugLevels small {
+  margin-left: auto;
+  color: #79543c;
+  font-size: 12px;
+}
+#debugLevels small::after {
+  content: '  ›';
+}
+#debugLevels button:hover {
+  background: #f8f0d8;
+}
+@media (max-height: 740px) {
+  #debugLevels button {
+    min-height: 44px;
+  }
+  #debugPanel {
+    padding: 4px 12px 10px;
+  }
+  #modeHint,
+  #debugPanel > small,
+  #debugLevels {
+    margin-top: 6px;
+  }
+}
+@media (max-height: 630px) {
+  #debugPanel {
+    max-height: 96%;
+  }
+  #debugPanel > small {
+    display: none;
+  }
+  #debugLevels button {
+    min-height: 39px;
+  }
+  #modeHint {
+    font-size: 11px;
+  }
+}
