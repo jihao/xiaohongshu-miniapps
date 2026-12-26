@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>雾灯酒店 · 单图案卷</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffcf4;color:#141721;font-family:"PingFang SC",sans-serif}
+article{padding:10px 11px 14px;width:1120px}
+h1{font-size:78px;line-height:1.25;margin:0;text-align:center;transform:skew(-6deg);font-weight:900;-webkit-text-stroke:3px;letter-spacing:3px}
+h1 em{color:#d62227;font-style:normal}
+p{font-size:38px;line-height:1.35;font-weight:650;margin:2px 0 13px;text-align:center}
+section{border-radius:17px;overflow:hidden;border:6px solid #161820}
+section+section{margin-top:10px}
+.scene,.lineup{position:relative;overflow:hidden}
+img{display:block;position:absolute;left:0;width:100%}
+.scene img{top:0}
+.lineup img{bottom:0}
+footer{display:flex;justify-content:space-around;background:#fff8e9;padding:14px 0;border-top:5px solid #161820}
+b{font:900 52px/65px Arial;text-align:center;width:75px;height:75px;border-radius:50%;border:5px solid #11121a;color:#11121a;background:#ffdf43;-webkit-text-stroke:2px}
+b:nth-child(2){background:#51e1f5}
+b:nth-child(3){background:#91eb70}
+b:nth-child(4){background:#ff9870}
+.dial{position:absolute;left:7.95%;top:15.6%;width:22.1%;height:31.2%;transform:scaleX(-1)}
+.dial span{position:absolute;bottom:50%;left:50%;width:6px;border-radius:6px;transform-origin:50% 100%;background:#152e36}
+.dial .dot{height:19px;width:19px;border-radius:50%;background:#c79643;border:4px solid #172631;transform:translate(-50%,50%)}
+.stamp{position:absolute;bottom:25.2%;transform:translate(-50%,50%);font:bold 45px/1 monospace;letter-spacing:1px;color:#472a19}
+</style>
+<article>
+<h1></h1>
+<p></p>
+<section><div class="scene"><img alt=""></div></section>
+<section><div class="lineup"><img alt=""></div><footer><b>A</b><b>B</b><b>C</b><b>D</b></footer></section>
+</article>
+<script src="../game/cases.js"></script>
+<script>
+const id = location.hash.slice(1);
+const item = cases[Number(id)-1];
+document.querySelector('h1').innerHTML=item.title.replace('|','<em>')+'</em>？';
+document.querySelector('p').textContent=item.question;
+const [scene,lineup]=document.images;
+scene.onload=()=>{
+  const height=scene.naturalHeight*scene.width/scene.naturalWidth;
+  const cut=Math.round(height*(item.split || 0.5));
+  scene.parentElement.style.height=(cut-3)+'px';
+  lineup.parentElement.style.height=(Math.floor(height)-cut-3)+'px';
+  if (item.originalNumber===22) {
+    // Wall clock printed in the mirror, with 12 indices instead of numbers.
+    const face = document.createElement('div');
+    face.className='dial';
+    function hand(angle,height,width) {
+      const mark=document.createElement('span');
+      mark.style.cssText='transform:translateX(-50%) rotate('+angle+'deg);height:'+height+'%;width:'+width+'px';
+      face.appendChild(mark);
+      return mark;
+    }
+    for(let i=0;i<12;i++){
+      const mark=hand(i*30,45,i%3===0?10:6);
+      mark.style.background='linear-gradient(#15313b 15%,transparent 15%)';
+    }
+    hand(155,26,13);
+    hand(60,37,8);
+    const pin=document.createElement('span');
+    pin.className='dot';
+    face.appendChild(pin);
+    scene.parentElement.appendChild(face);
+    [13.2,38.7,63.3,90].forEach((percent,i)=>{
+      const tag=document.createElement('div');
+      tag.className='stamp';
+      tag.style.left=percent+'%';
+      tag.textContent=item.people[i];
+      lineup.parentElement.appendChild(tag);
+    });
+  }
+  document.body.dataset.ready='true';
+};
+scene.src=lineup.src='scenes/'+(item.originalNumber || id)+'.png';
+</script>
+</html>
