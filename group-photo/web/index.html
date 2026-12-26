@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>这张能发吗？ · 周末小聚照</title>
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <main>
+    <h1><img src="./art/logo.webp" alt="这张能发吗？"></h1>
+    <div id="status">
+      <strong id="progress" role="status">已通关 0 / 15</strong>
+      <div id="meter" aria-hidden="true"></div>
+      <span>持续更新中</span>
+    </div>
+    <div id="play">
+      <header>
+        <button id="kittyBook" type="button" aria-label="橘子写真集">写真</button>
+        <h2>第 1 关 · 周末小聚照</h2>
+        <button id="choose" type="button" aria-label="打开相册选关">选关</button>
+      </header>
+      <section class="print" aria-label="合照拼接区">
+        <div id="photo"></div>
+        <div id="controls"></div>
+        <p class="caption">三个人，一只猫，刚刚好的周末。</p>
+      </section>
+      <p id="hint">上下滑动照片，切换每个人的原片</p>
+      <div id="goals" aria-live="polite"></div>
+      <div id="reply" role="status" hidden>
+        <span id="avatar"></span>
+        <div><strong></strong><p></p></div>
+      </div>
+      <button id="reward" type="button" hidden>
+        <img alt=""><span></span><b>查看 ›</b>
+      </button>
+      <footer>
+        <button id="send" type="button">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 12 29 3q2-1 1 2L20 30q-.7 1.5-2-.3l-6-8-5 4 1-8-6-4q-2-1 0-2M9 16l2 2L25 7z"/></svg>
+          <span>发到闺蜜群</span>
+        </button>
+        <button id="reset" type="button" aria-label="重新开始">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14a11.4 11.4 0 1 1 1.8 9M5 14l-3-6M5 14l7-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+    </div>
+    <section id="album" hidden aria-label="相册">
+      <nav aria-label="相册分类">
+        <button type="button" id="puzzles">合照选关</button>
+        <button type="button" id="portraits">橘子写真集</button>
+      </nav>
+      <p id="albumHint"></p>
+      <div id="prints"></div>
+      <div id="pages">
+        <button type="button" aria-label="上一页">‹</button>
+        <span></span>
+        <button type="button" aria-label="下一页">›</button>
+      </div>
+      <p id="memory" hidden>刷新或关闭页面后，进度会清空</p>
+      <footer><button id="back" type="button">返回合照</button></footer>
+    </section>
+    <section id="studio" hidden aria-label="写真预览">
+      <h2></h2>
+      <div id="preview">
+        <canvas width="1080" height="1440" aria-label="橘子写真"></canvas>
+        <img hidden alt="橘子写真">
+      </div>
+      <p id="message" role="status"></p>
+      <div class="tools">
+        <button type="button" id="return">返回</button>
+        <button type="button" id="more"></button>
+        <button type="button" id="save">保存图片</button>
+      </div>
+    </section>
+  </main>
+  <script src="./level.js"></script>
+  <script src="./scenes.js"></script>
+  <script src="./game.js"></script>
+  <script src="./album.js"></script>
+  <script src="./studio.js"></script>
+</body>
+</html>

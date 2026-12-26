@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>这张能发吗？ · 发布素材</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{color:#492516;font-family:"PingFang SC",sans-serif;font-weight:800;background:#f4e1ce}
+section{position:relative;width:1080px;height:1440px;overflow:hidden;text-align:center;background-color:#fff0da;background-image:linear-gradient(#fac89b70 2px,transparent 2px),linear-gradient(90deg,#fac89b70 2px,transparent 2px);background-size:36px 36px}
+#icon{width:512px;height:512px;background-size:58px 58px}
+#camera{position:absolute;inset:40px 14px;overflow:hidden;mix-blend-mode:multiply;filter:contrast(1.2) brightness(1.07)}
+#camera img{height:100%;position:absolute;left:-5px}
+.logo{display:block;margin:50px auto 0;width:955px;mix-blend-mode:multiply;filter:brightness(1.09) contrast(1.18)}
+.print{position:absolute;top:303px;left:56px;right:56px;background:#fffdfa;padding:24px 24px 32px;box-shadow:0 11px 27px #64311742;border-radius:13px;transform:rotate(-1.4deg)}
+.print:before{content:"";position:absolute;top:-26px;left:37%;width:254px;height:63px;transform:rotate(-6deg);background:repeating-linear-gradient(140deg,#ffda73 0,#ffda73 20px,#ffeaa6 20px,#ffeaa6 40px);opacity:.93;z-index:2}
+.pic{position:relative;height:810px;background:url(../../web/art/cats.webp) 50% 43%/cover;border-radius:5px}
+.pic:before,.pic:after{content:"";position:absolute;top:0;height:100%;border-left:5px dashed #ffffffde;left:33.33%;filter:drop-shadow(0 0 3px #783525)}
+.pic:after{left:66.66%}
+.footer{display:flex;justify-content:space-around;align-items:center;margin-top:30px;font-size:40px;line-height:63px}
+.footer span{display:flex;align-items:center}
+.footer i{font:800 34px/54px Arial;color:white;background:#259780;border-radius:50px;min-width:54px;margin-left:13px;font-style:normal}
+.footer span:last-child i{background:#ee5342;padding:0 15px}
+h1{position:absolute;top:1290px;left:0;right:0;letter-spacing:1px;font-size:68px;line-height:1.4}
+em{font-style:normal;color:#d94630;background:linear-gradient(transparent 76%,#ffda7c 76%,#ffda7c 96%, transparent 96%)}
+h2{font-size:79px;letter-spacing:1px;margin-top:77px;line-height:1.4}
+h3{font-size:43px;margin:16px auto 48px;font-weight:600}
+.scenes{display:grid;grid-template-columns:repeat(2,435px);gap:38px 54px;justify-content:center;margin-top:52px}
+figure{background:white;padding:16px;box-shadow:0 9px 23px #64311745;transform:rotate(-2deg);font-size:37px;line-height:66px}
+figure:nth-child(even){transform:rotate(2deg)}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#prizes{background-color:#fff3df}
+#prizes .scenes{grid-template-columns:repeat(2,435px);gap:38px 54px}
+#prizes figure{font-size:37px}
+</style>
+<section id="icon"><div id="camera"><img src="../../web/art/logo.webp"></div></section>
+<section id="cover"><img class="logo" src="../../web/art/logo.webp">
+<div class="print"><div class="pic"></div><div class="footer"><span>全员睁眼<i>✓</i></span><span>比心成功<i>✓</i></span><span>只有一只猫<i>3/1</i></span></div></div>
+<h1>等等，我家只养了<em>一只猫</em>！</h1></section>
+<section id="levels"><h2>谁又<em>闭眼</em>了？</h2><h3>上下滑动每个人的原片，拼好 15 张闺蜜合照</h3>
+<div class="scenes"><figure><img src="../../web/art/grad.webp">毕业纪念照</figure><figure><img src="../../web/art/s7b.webp">向日葵花田</figure><figure><img src="../../web/art/s11.webp">星光音乐节</figure><figure><img src="../../web/art/s15.webp">跨年烟花夜</figure></div></section>
+<section id="prizes"><h2>通关，领<em>橘子写真</em>！</h2><h3>每关一张，集齐五张就能做一张拼贴</h3>
+<div class="scenes"><figure><img>周末赖床</figure><figure><img>今天毕业</figure><figure><img>生日愿望</figure><figure><img>小小花童</figure></div></section>
+<script>const portraitArt=[]</script><script src="../../web/art/roll0.js"></script>
+<script>document.querySelectorAll('#prizes img').forEach((e,i)=>e.src=portraitArt[i])</script></html>
