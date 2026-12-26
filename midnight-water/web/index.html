@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>别吵醒她</title>
+    <link rel="stylesheet" href="./game.css" />
+  </head>
+  <body>
+    <main id="game">
+      <header>
+        <button class="round" id="sound" aria-label="音效"></button>
+        <div class="title">
+          <h1>别吵醒她</h1>
+          <button id="album" aria-label="查看星星与徽章"></button>
+        </div>
+        <button class="round" id="rules" aria-label="怎么玩">?</button>
+      </header>
+      <section id="room" aria-label="夜间宿舍">
+        <div id="hud">
+          <button id="levels" aria-label="选择关卡"><i id="gridIcon"></i><span id="chapter"></span></button>
+          <span id="counter"><i class="feet"></i><b id="count">0</b><span id="limit"></span></span>
+        </div>
+        <div id="scene" aria-hidden="true">
+          <div id="sleep">Z<small>z</small></div>
+          <div id="stars"></div>
+          <div class="reaction roommate"></div>
+          <div class="reaction cat-startled"></div>
+          <div id="creak">嘎吱！</div>
+          <div id="meow">喵！</div>
+        </div>
+        <div id="board" aria-label="房间地图">
+          <div id="tiles"></div>
+          <div id="trail"></div>
+          <div id="actor" aria-hidden="true"><i class="art girl"></i></div>
+        </div>
+      </section>
+      <div id="caption" role="status" aria-live="polite"></div>
+      <div id="panel">
+        <div id="tools">
+          <button id="rug">
+            <i class="art roll"></i><span>地毯 <b id="left"></b></span>
+          </button>
+          <button id="undo"><i></i>撤销</button>
+          <button id="reset"><i></i>重来</button>
+          <button id="hint"><i class="art bulb"></i>提示</button>
+        </div>
+        <button id="go"></button>
+      </div>
+    </main>
+    <div id="overlay" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <script src="./engine.js"></script>
+    <script src="./levels.js"></script>
+    <script src="./rewards.js"></script>
+    <script src="./platform.js"></script>
+    <script src="./poster-art.js"></script>
+    <script src="./poster.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
