@@ -1,0 +1,177 @@
+{
+  "edition": 3,
+  "no": "29",
+  "title": "客户点了头，我点了蛋糕",
+  "topic": "试用跟进篇",
+  "frames": [
+    [
+      "14:30",
+      "裘总",
+      "Sounds good.",
+      "俩单词，*够写篇喜报*。",
+      "上一句，问的是要不要试试。"
+    ],
+    [
+      "14:31",
+      "加哥",
+      "We got the order!",
+      "奶油字写*大点*。",
+      "喜报写到「再创佳绩」。"
+    ],
+    [
+      "14:32",
+      "小狸",
+      "Did we?",
+      "请*圈出原文依据*。",
+      "我重读了一遍听力原文。"
+    ],
+    [
+      "14:33",
+      "小狸",
+      "Just to confirm…",
+      "师父，*先别切*。",
+      "他问，今天只定试用，对吗？"
+    ],
+    [
+      "14:34",
+      "裘总",
+      "Let’s try them|for a week.",
+      "杯子先上班，*合同再等等*。",
+      "杯子借走了。钱还在客户那儿。"
+    ],
+    [
+      "14:35",
+      "加哥",
+      "I’ll follow up|next Tuesday.",
+      "喜报改成*闹钟*。",
+      "这块奖他拦住我的手。"
+    ]
+  ],
+  "pairs": [
+    [
+      "确认用途",
+      "小狸",
+      "Will your team try both cups?",
+      "两只杯子都给团队试用吗？",
+      "裘总",
+      "Yes, we’ll use them in the staff kitchen.",
+      "对，放在员工茶水间用。"
+    ],
+    [
+      "确认反馈",
+      "小狸",
+      "What would you like us to check?",
+      "您希望我们跟进哪一点？",
+      "裘总",
+      "Ask whether people still mix them up.",
+      "问问大家还会不会拿混。"
+    ],
+    [
+      "约回访",
+      "小狸",
+      "May I call you next Tuesday afternoon?",
+      "下周二下午我能打给您吗？",
+      "裘总",
+      "Yes. We’ll discuss the order then.",
+      "可以，到时再谈订单。"
+    ]
+  ],
+  "directions": [
+    "裘总点头。加哥脑袋上浮起一只三层奶油蛋糕，顶上插着小旗。",
+    "加哥背对裘总，压低声音对小狸比了个胜利手势。手机还停在喜报草稿。",
+    "小狸把薄荷绿本子摊在发送键上。每句对白都打了勾，订单栏空着。蛋糕顶层歪了。",
+    "小狸把本子转向裘总，指着试用一栏。蛋糕上的刀悬在半空。",
+    "裘总把两只样杯放入分店托盘，在周历上从周二指到下周二。蛋糕瞬间扁成两小块。",
+    "加哥把草稿存好，建了一条日历提醒。两个盘子各有一块真蛋糕，他把带草莓的那块推给小狸。"
+  ],
+  "headline": "客户说 Sounds good，新人一问，三层庆功蛋糕只剩两块",
+  "lead": "演示结束，小狸提议把两只样杯留在分店试一周。裘总点了个头，加哥已经在给庆功蛋糕选字体。",
+  "feature": "客户点头，点的是哪句话？",
+  "lesson": "把 *Sounds good.* 前面那句换成 *How about a call on Friday?*，她同意的是周五通话。换成 *Shall we leave two samples for a week?*，她同意的是试用。问过采购数量、收到明确订购答复，才好报订单。*Just to confirm…* 是把双方说定的事复述一遍，给对方机会纠正。加哥后来逢人就教，听力题要多听一句，往前听。",
+  "dialogueTitle": "把试用安排记完整",
+  "intro": "让小狸记下试用地点、反馈问题和回访时间。每答一项，就在本子里勾掉一项。",
+  "task": "给橘总发一条简短的进展消息。客户同意借两只样杯试用一周，采购尚未决定，你下周二跟进。",
+  "answer": "The client agreed to a one-week trial with two sample cups. No order yet. I’ll follow up next Tuesday.",
+  "gloss": "客户同意用两只样杯试用一周。目前还没下单，我下周二跟进。",
+  "end": "橘总回了句 Sounds good. 小狸盯着我的蛋糕问「这次他同意报销了吗？」我说「我先自己付。」",
+  "question": "你收到过哪句让人高兴了半天，又不敢写进周报的回复？",
+  "office": "会后确认先试点还是全面推广",
+  "example": [
+    [
+      "Just to confirm, are we going ahead with the rollout?",
+      "确认一下，我们准备全面推广了吗？"
+    ],
+    [
+      "Just the pilot for now. We’ll decide after we review the feedback.",
+      "先试点。看过反馈再定。"
+    ]
+  ],
+  "practice": "试用还没下单，怎么报进度？",
+  "tip": "现在写周报，小狸负责把形容词删掉。我负责在删完以后想办法凑够一行。",
+  "tools": [
+    [
+      "They agreed to a trial.",
+      "他们同意试用。把同意的具体事项接在 agreed to 后。"
+    ],
+    [
+      "I’ll follow up on Tuesday.",
+      "我会周二跟进。说 next Tuesday 时，通常省掉 on。"
+    ]
+  ],
+  "spot": [
+    1,
+    2
+  ],
+  "middle": [
+    3,
+    4
+  ],
+  "final": [
+    5,
+    6
+  ],
+  "response": [
+    1,
+    "听起来不错。",
+    "Great. Shall I leave the two samples here for a week?",
+    "好。那我把两只样杯留在这里一周，可以吗？"
+  ],
+  "crops": [
+    [
+      0,
+      0,
+      591,
+      416
+    ],
+    [
+      629,
+      15,
+      1250,
+      416
+    ],
+    [
+      22,
+      417,
+      591,
+      836
+    ],
+    [
+      618,
+      417,
+      1254,
+      834
+    ],
+    [
+      0,
+      851,
+      610,
+      1254
+    ],
+    [
+      611,
+      846,
+      1251,
+      1254
+    ]
+  ]
+}

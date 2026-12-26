@@ -1,0 +1,177 @@
+{
+  "edition": 3,
+  "no": "25",
+  "title": "订了双人房，为什么床是单数？",
+  "topic": "酒店入住篇",
+  "frames": [
+    [
+      "12:10",
+      "加哥",
+      "I booked a double.",
+      "两个人头，*审核通过*。",
+      "人头数对了。我就往下滑了。"
+    ],
+    [
+      "12:12",
+      "小狸",
+      "Which bed is mine?",
+      "新人先挑，*我大方*。",
+      "看见两只枕头，我更放心了。"
+    ],
+    [
+      "12:13",
+      "小狸",
+      "There’s only one.",
+      "那你先挑个*枕头*。",
+      "第一次觉得同事关系太近了。"
+    ],
+    [
+      "12:14",
+      "加哥",
+      "Could we switch|to a twin room?",
+      "同事之间，*留条过道*。",
+      "我把「两张」说得特别用力。"
+    ],
+    [
+      "12:15",
+      "前台",
+      "Two separate beds?",
+      "对，*各做各的梦*。",
+      "不加钱。两位同时松了口气。"
+    ],
+    [
+      "12:18",
+      "小狸",
+      "The samples|come first.",
+      "床分开了，*我被分出去了*。",
+      "样品有卧铺。我站票。"
+    ]
+  ],
+  "pairs": [
+    [
+      "说明现状",
+      "加哥",
+      "We booked a room for two, but it has one bed.",
+      "我们订了双人入住的房间，里面只有一张床。",
+      "前台",
+      "Would you prefer separate beds?",
+      "两位想要分开的床吗？"
+    ],
+    [
+      "提出请求",
+      "加哥",
+      "Yes. Do you have a twin room available?",
+      "对，还有双床房吗？",
+      "前台",
+      "We have one on the same floor.",
+      "同一层还有一间。"
+    ],
+    [
+      "核对费用",
+      "加哥",
+      "Is there an extra charge?",
+      "需要补差价吗？",
+      "前台",
+      "No, the rate is the same.",
+      "不用，房价一样。"
+    ]
+  ],
+  "directions": [
+    "加哥给小狸看订单上并排的两个住客图标，一根爪指挡住了床型。",
+    "门开一条缝，房间里两只枕头露出来。加哥大方地挥手。",
+    "镜头拉远，两只枕头摆在同一张大床上。两猫同时把行李提了起来。",
+    "加哥拨前台电话，在便签上画两张分开的床。小狸认真补上八条腿。",
+    "电话旁弹出两张独立小床的图示，两猫同时点头。",
+    "新房里小狸坐在窗边的单人床上。加哥那张床正中，两只苹果杯在软套里并排躺好，一杯一枕。"
+  ],
+  "headline": "我订了双人房。前台说两位，没说两张",
+  "lead": "周一中午到了酒店。加哥在确认单上数了两个人头，小狸在房间里也数出两只枕头。两位项目组成员的验收流程都少了一步。",
+  "feature": "双人入住和两张床怎么分别确认？",
+  "lesson": "酒店房型里，*a double room* 常指一张双人床的房间，*a twin room* 常指有两张单人床的房间。不同房源的叫法会有差异。要分床睡，直接确认 *Does the room have two separate beds?*，再核对房费。",
+  "dialogueTitle": "开口换房，不漏问差价",
+  "intro": "房型名称听不准就直接数床。换房前再把差价问清。",
+  "task": "两位同事各住一间房，每人一晚。请发消息向酒店确认房间数、入住人数和早餐。",
+  "answer": "Could you confirm we have two rooms for one night, with one guest in each room? Is breakfast included?",
+  "gloss": "能确认一下我们订了两间房，各住一人，住一晚吗？房费含早餐吗？",
+  "end": "我把样杯挪到书桌上。小狸拿出本子。「两位，明早需要叫醒服务吗？」他在问杯子。",
+  "question": "你订酒店时，踩过哪个名字看起来特别靠谱的坑？",
+  "office": "跟行政同事确认预订",
+  "example": [
+    [
+      "Just to confirm, are we sharing a room?",
+      "确认一下，我们是合住一间吗？"
+    ],
+    [
+      "No, you each have your own room.",
+      "不，你们一人一间。"
+    ]
+  ],
+  "practice": "双人房、双床房还是两间房？",
+  "tip": "以前我看订单先看海景。现在先看床，再看海。",
+  "tools": [
+    [
+      "Could you confirm the booking?",
+      "能帮我确认预订吗？后面补房间数、晚数和人数。"
+    ],
+    [
+      "Is breakfast included?",
+      "房费含早餐吗？也可以把 breakfast 换成 parking。"
+    ]
+  ],
+  "spot": [
+    1,
+    2
+  ],
+  "middle": [
+    3,
+    4
+  ],
+  "final": [
+    5,
+    6
+  ],
+  "response": [
+    3,
+    "只有一张。",
+    "Let me call the front desk and ask about a twin room.",
+    "我给前台打个电话，问问还有没有双床房。"
+  ],
+  "crops": [
+    [
+      1,
+      17,
+      604,
+      417
+    ],
+    [
+      623,
+      0,
+      1245,
+      417
+    ],
+    [
+      4,
+      435,
+      618,
+      841
+    ],
+    [
+      624,
+      428,
+      1247,
+      841
+    ],
+    [
+      3,
+      852,
+      596,
+      1254
+    ],
+    [
+      604,
+      857,
+      1254,
+      1254
+    ]
+  ]
+}

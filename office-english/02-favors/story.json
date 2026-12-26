@@ -1,0 +1,162 @@
+{
+  "title": "我把锅盖带来了",
+  "topic": "临时加活篇",
+  "links": {
+    "sec": "https://dictionary.cambridge.org/dictionary/english/sec?topic=short-in-time",
+    "until": "https://dictionary.cambridge.org/grammar/british-grammar/until"
+  },
+  "crops": [
+    [
+      0,
+      0,
+      615,
+      419
+    ],
+    [
+      615,
+      0,
+      1254,
+      419
+    ],
+    [
+      0,
+      420,
+      612,
+      839
+    ],
+    [
+      613,
+      420,
+      1254,
+      839
+    ],
+    [
+      0,
+      840,
+      612,
+      1254
+    ],
+    [
+      613,
+      840,
+      1254,
+      1254
+    ]
+  ],
+  "frames": [
+    [
+      "17:50",
+      "大白",
+      "Got a sec?",
+      "有空*背个锅*吗？",
+      "奶茶先到，活儿随后就到。"
+    ],
+    [
+      "17:51",
+      "大白",
+      "Just a tiny favor.",
+      "多小？*几点*能走？",
+      "他比了比两根手指的距离。"
+    ],
+    [
+      "17:52",
+      "大白",
+      "Could you check|this report?",
+      "你管这叫*一份*？",
+      "他比的原来是纸的厚度。"
+    ],
+    [
+      "17:53",
+      "加哥",
+      "Just this chart?",
+      "我先*划块地*。",
+      "大白点头。就这一张图。"
+    ],
+    [
+      "17:54",
+      "大白",
+      "Bring your laptop!",
+      "还得*自备工具*？",
+      "我回工位拿了两样东西。"
+    ],
+    [
+      "17:56",
+      "加哥",
+      "I’m ready.",
+      "锅你背，*盖我带*。",
+      "电脑带了，头也护住了。"
+    ]
+  ],
+  "feature": "一秒钟，够接下多少活？",
+  "lead": "大白问我有没有一秒钟。我说有。他花了一秒把报告放到我桌上。这才知道，我们俩对「一秒钟」的理解完全一致。",
+  "notes": [
+    [
+      "Got a sec?",
+      "有空聊两句吗？",
+      "sec 是 second 的口语缩写。熟人打招呼时可以把 Have you got a sec? 说短一点。回答 Sure, what’s up? 是请他往下说，还没答应接活。",
+      "sec"
+    ],
+    [
+      "Just a tiny favor.",
+      "就帮个小忙。",
+      "忙有多小，最好让对方用动词说明白。check the figures 是核对数字，rewrite the report 是重写报告。两件事之间差着一顿晚饭。"
+    ],
+    [
+      "Just this chart?",
+      "只看这张图，对吗？",
+      "把 just 放在你想圈定的范围前。要再稳一点，就把动作也问出来。Do you just need me to check the totals?（只要我核对合计数吗？）"
+    ]
+  ],
+  "swap": "接不了整份报告时，可以说 I can check the chart, but I can’t review the whole report today.（图表我能核，整份报告今天看不完。）",
+  "dialogueTitle": "让「小忙」有个边界",
+  "intro": "大白是运营，加哥是项目经理。两人都赶着下班。一个人负责把需求说具体，另一个人在答应前问清任务和时间。",
+  "pairs": [
+    [
+      "先听对方需要什么",
+      "大白",
+      "Got a sec? I need a second pair of eyes.",
+      "有空吗？想找个人帮我再看一眼。",
+      "加哥",
+      "Sure. What should I look at?",
+      "行啊。要我看什么？"
+    ],
+    [
+      "说清要核哪一项",
+      "大白",
+      "Could you check the totals on page three?",
+      "能帮我核一下第三页的合计数吗？",
+      "加哥",
+      "Just the totals? When do you need them?",
+      "只核合计数？你什么时候要？"
+    ],
+    [
+      "给一个可兑现的时间",
+      "大白",
+      "By ten tomorrow morning.",
+      "明早十点前。",
+      "加哥",
+      "I can do that. I’ll check them first thing tomorrow.",
+      "没问题。我明早一上班就核。"
+    ]
+  ],
+  "tip": "a second pair of eyes 指再找个人帮忙检查。听见 second 先别掏秒表，这次说的是第二个人。",
+  "practice": "六点前交，还是干到六点？",
+  "tools": [
+    [
+      "I’ll send it by six.",
+      "最晚六点发。by 给出截止时间，五点四十发过去也算准时。加哥五点四十交完，五点四十一就能点菜了。",
+      "until"
+    ],
+    [
+      "I can help until six.",
+      "我能帮到六点。until 说的是帮忙这件事可以持续到什么时候。六点一到，加哥就得走，剩下的工作要另作安排。",
+      "until"
+    ]
+  ],
+  "task": "五点半，运营想请你看整份方案。你只有半小时，最多能看第一页，六点前可以把意见发回去。试着用两句话回复。",
+  "answer": "I can help until six, but I only have time for the first page. I’ll send you my comments by six.",
+  "gloss": "我能帮到六点，但时间只够看第一页。六点前我会把意见发给你。",
+  "extra": "不好判断工作量，就先问 How long do you think it’ll take?（你估计要多久？）对方回答 Just a sec 时，请翻回第二页。",
+  "end": "大白端来两份热饭。「你还带了个锅盖？」我盖住其中一份。「给你保温，省得你再去帮别人一秒钟。」",
+  "no": "02"
+}

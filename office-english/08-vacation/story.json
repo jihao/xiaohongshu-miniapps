@@ -1,0 +1,177 @@
+{
+  "edition": 3,
+  "no": "08",
+  "title": "这片海能办公吗？",
+  "topic": "年假篇",
+  "frames": [
+    [
+      "09:00",
+      "橘总",
+      "Sorry to|bother you.",
+      "假我批的，*借我用用*。",
+      "年假最后一天。道歉先到了。"
+    ],
+    [
+      "09:01",
+      "橘总",
+      "How’s the Wi-Fi?",
+      "这片海*能办公吗*？",
+      "我犯了个错。我说满格。"
+    ],
+    [
+      "09:03",
+      "橘总",
+      "Where’s the|latest version?",
+      "下海前*捞个附件*。",
+      "最后在「旧版」里找到了。"
+    ],
+    [
+      "09:30",
+      "橘总",
+      "Can you hop on|for a minute?",
+      "请*浮出水面*参会。",
+      "我吸了一口气，准备讲一分钟。"
+    ],
+    [
+      "09:31",
+      "橘总",
+      "Since you’re here…",
+      "来都来了，*你主持吧*。",
+      "我说能听见。没说能干一天。"
+    ],
+    [
+      "17:59",
+      "橘总",
+      "Enjoy the rest|of your vacation!",
+      "剩下那点，*省着休*。",
+      "六点收船。我挑了只脚下海。"
+    ]
+  ],
+  "pairs": [
+    [
+      "探口风",
+      "橘总",
+      "How’s the Wi-Fi?",
+      "信号怎么样？",
+      "加哥",
+      "It’s fine, but I’m about to get on a boat. What do you need?",
+      "信号不错，但我马上要上船了。您需要什么？"
+    ],
+    [
+      "给位置",
+      "橘总",
+      "We can’t find the latest deck.",
+      "找不到最新版演示稿。",
+      "加哥",
+      "It’s in the shared folder under “Client Review.”",
+      "在共享文件夹的「客户评审」下面。"
+    ],
+    [
+      "给联系人",
+      "橘总",
+      "Could you join the call?",
+      "你能入会吗？",
+      "加哥",
+      "I can’t join today. Lan has the slides and can walk you through them.",
+      "今天我参加不了。蓝姐有那份材料，可以带大家过一遍。"
+    ]
+  ],
+  "directions": [
+    "加哥刚把手机塞进透明防水袋，橘总的大头像就在袋里亮了。蓝领带被救生衣挤出一个尖。",
+    "加哥站在栈桥尽头，举高手机，无线网图标满格。镜头另一边的橘总满意地拉开会议室门。",
+    "加哥一脚踏上船，另一脚勾回黑公文包。文件夹里一排同卵双胞胎，个个都叫终稿。",
+    "一根呼吸管孤零零露在船边。铃声一响，加哥连鱼带水弹出来，潜水镜还扣着。",
+    "手机里，橘总把主持人的小皇冠拖给加哥。加哥拽正蓝领带，身后的鱼在浮标旁排成一排。",
+    "夕阳下，加哥郑重地把脚蹼伸进水里。船上大白已拎着两杯奶茶，另一爪拉起返航的绳梯。"
+  ],
+  "headline": "年假最后一天，老板问我海边有没有 Wi-Fi。我居然说有",
+  "lead": "加哥报了个海上浮潜团。大白负责拍海龟，加哥负责拍珊瑚。回来一看，大白拍了八十张加哥。",
+  "feature": "我回答了网速，他听见了出勤",
+  "lesson": "同船的大白问 *How’s the Wi-Fi?*，他想发九张海景。橘总刚说完 *Sorry to bother you.*，身后坐了一屋子人，加哥才明白他在试探自己能不能上线。*Hop on* 在这里指加入通话。听到 *Since you’re here…* 要留神后半句，从「你已经来了」到「顺手再做一件」只隔了一个逗号。加哥的救生衣能让他浮上来，没法替他挂电话。",
+  "dialogueTitle": "满格，也可以没空",
+  "intro": "这次加哥先问需要什么。交接文件、代为参会、回来跟进，分别说清。",
+  "task": "你主动接了五分钟电话。刚帮忙找到文件，对面就说 *Since you’re here, could you stay for the demo?* 船要开了，怎么退出又不让大家等你？",
+  "answer": "I have to go now. Please go ahead without me and send me any questions. I’ll follow up when I’m back tomorrow.",
+  "gloss": "我现在得走了。大家先继续，有问题发给我就好。我明天回来跟进。",
+  "end": "回程船上，橘总又问了一次信号。加哥盯着满格的手机，回了一段语音。「橘……总……我……这……」大白在旁边负责用嘴吹风。",
+  "question": "老板问 *How’s the Wi-Fi?*，如果能替加哥重回一次，你会发哪三个字？",
+  "practice": "礼貌地退出临时会议",
+  "tip": "我答应了五分钟，就该在第四分钟开口。等我说完一圈再见，船都靠岸了。",
+  "tools": [
+    [
+      "I have to drop off now.",
+      "我现在得退出通话了。多人线上会议里很常用。"
+    ],
+    [
+      "Please go ahead without me.",
+      "大家继续，不用等我。离会前把后续安排说清。"
+    ]
+  ],
+  "spot": [
+    1,
+    2
+  ],
+  "middle": [
+    3,
+    4
+  ],
+  "final": [
+    5,
+    6
+  ],
+  "office": "同事出门前临时被拉进会议",
+  "example": [
+    [
+      "Do you have a minute to join the call?",
+      "现在能进来开一会儿吗？"
+    ],
+    [
+      "I’ve got five minutes. What do you need from me?",
+      "我有五分钟。需要我帮什么忙？"
+    ]
+  ],
+  "response": [
+    4,
+    "能上线一会儿吗？",
+    "I’m away from my desk. Could you text me the question?",
+    "我现在不在电脑旁。能把问题发给我吗？"
+  ],
+  "crops": [
+    [
+      7,
+      3,
+      584,
+      415
+    ],
+    [
+      617,
+      47,
+      1243,
+      406
+    ],
+    [
+      4,
+      421,
+      588,
+      835
+    ],
+    [
+      613,
+      419,
+      1244,
+      834
+    ],
+    [
+      0,
+      856,
+      588,
+      1241
+    ],
+    [
+      610,
+      851,
+      1243,
+      1254
+    ]
+  ]
+}

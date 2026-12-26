@@ -1,0 +1,170 @@
+{
+  "title": "附件也下班了",
+  "topic": "邮件催办篇",
+  "links": {
+    "attach": "https://dictionary.cambridge.org/dictionary/english/attachment?a=business-english",
+    "remind": "https://dictionary.cambridge.org/dictionary/english/reminder",
+    "mind": "https://dictionary.cambridge.org/grammar/british-grammar/mind"
+  },
+  "crops": [
+    [
+      0,
+      0,
+      604,
+      410
+    ],
+    [
+      620,
+      0,
+      1254,
+      410
+    ],
+    [
+      0,
+      412,
+      614,
+      840
+    ],
+    [
+      618,
+      412,
+      1254,
+      840
+    ],
+    [
+      0,
+      841,
+      563,
+      1254
+    ],
+    [
+      563,
+      841,
+      1254,
+      1254
+    ]
+  ],
+  "frames": [
+    [
+      "09:00",
+      "加哥",
+      "Just a gentle|reminder.",
+      "这是我*仅剩的温柔*。",
+      "还特意加了个爱心。"
+    ],
+    [
+      "11:30",
+      "加哥",
+      "Any updates?",
+      "午饭前*能回吗*？",
+      "刷新键快秃了。"
+    ],
+    [
+      "14:55",
+      "加哥",
+      "I need this|by three.",
+      "还剩*五分钟*！",
+      "键盘先收到了我的情绪。"
+    ],
+    [
+      "14:56",
+      "蓝姐",
+      "What attachment?",
+      "她没*收到*？",
+      "蓝姐把邮件抖了两遍。"
+    ],
+    [
+      "14:57",
+      "加哥",
+      "My mistake.",
+      "我没*发*。",
+      "我催了她六小时的空气。"
+    ],
+    [
+      "14:58",
+      "加哥",
+      "It’s attached now.",
+      "这次我用*夹子*了。",
+      "蓝姐说，纸质版也行。"
+    ]
+  ],
+  "feature": "催了三次，忘了一件事",
+  "lead": "我发了三封邮件。第一封有爱心，第二封有问号，第三封有截止时间。蓝姐回了一封，只有两个词。我把「已发送」点开，果然，三封里一份附件都没有。",
+  "notes": [
+    [
+      "Just a gentle reminder.",
+      "温馨提醒一下。",
+      "reminder 是提醒。gentle 表示你希望语气温和，读者感受到什么还得看上下文。五分钟一封的「温馨提醒」，听起来像倒车雷达。",
+      "remind"
+    ],
+    [
+      "Any updates?",
+      "有新进展吗？",
+      "熟悉的同事知道你在问哪件事时，这句够用。邮件隔了好几天，补上对象更清楚。Any updates on the poster?（海报有进展吗？）"
+    ],
+    [
+      "What attachment?",
+      "你说的是哪个附件？",
+      "attachment 指随邮件发出的文件。这里蓝姐连一个都没看到。换成 I don’t see an attachment. 更平和，也给加哥留了点面子。",
+      "attach"
+    ]
+  ],
+  "swap": "想确认对方收到了文件，可以写 Could you let me know if the file came through?（能告诉我文件有没有传过去吗？）发之前先看看回形针图标。",
+  "dialogueTitle": "漏了附件，怎么救场？",
+  "intro": "同一封邮件，换个处理顺序。加哥先说明来意，蓝姐指出问题。把最后一组换成你手头的文件名和交付时间，再读一次。",
+  "pairs": [
+    [
+      "写明需要哪条反馈",
+      "加哥",
+      "Could you check the dates on the poster?",
+      "能帮我看一下海报上的日期吗？",
+      "蓝姐",
+      "Sure. I don’t see an attachment, though.",
+      "行，不过我没看到附件。"
+    ],
+    [
+      "认领失误，补发文件",
+      "加哥",
+      "Sorry, I forgot to attach it. Here’s the PDF.",
+      "抱歉，我忘了加附件。PDF 补在这封里了。",
+      "蓝姐",
+      "Got it. When do you need my feedback?",
+      "收到了。需要我什么时候给意见？"
+    ],
+    [
+      "给对方重新估时的机会",
+      "加哥",
+      "Would four still work for you?",
+      "四点前回复还来得及吗？",
+      "蓝姐",
+      "Yes. I’ll send you my notes by then.",
+      "行，我到时会把意见发给你。"
+    ]
+  ],
+  "tip": "文件压根没发出去，就别让对方再查垃圾箱了。补发时说一句 I’ve attached it this time.（这次我附上了。）说完再看一眼。",
+  "practice": "问进度，还是请人做件事？",
+  "tools": [
+    [
+      "Any updates on the draft?",
+      "问进度。对方回一句 Still working on it.（还在做。）就答到点上了。如果你需要的是文件，最好把动作也写进邮件。"
+    ],
+    [
+      "Would you mind sending me the draft?",
+      "请对方发初稿。mind 后面的动作要用 sending。对方回 Not at all. 是说「不介意」，也就是愿意帮忙。",
+      "mind"
+    ]
+  ],
+  "task": "你下午三点要开会，想请蓝姐两点前发最新版海报。如果还没定稿，发预览图也可以。怎样让她一眼看懂？",
+  "answer": "Could you send me the latest poster by 2 p.m. for my 3 p.m. meeting? A preview is fine if it’s still in progress.",
+  "gloss": "我三点开会，能在两点前发我最新版海报吗？如果还在做，预览图也行。",
+  "extra": "已经发过一次，想请对方再发一次，把 send 换成 resend 就好。Could you resend the file?（能把文件再发一次吗？）",
+  "end": "蓝姐交稿时多画了一张海报。上面只有一个巨大的回形针。现在它是我的电脑壁纸。",
+  "spot": [
+    1,
+    4
+  ],
+  "middle": [
+    5
+  ],
+  "no": "03"
+}

@@ -1,0 +1,835 @@
+{
+  "10": {
+    "practice": "接住表扬，把功劳说清",
+    "tip": "大白问我，刚才那两分钟能不能写在简历上。我说，能，写跨部门协作。",
+    "tools": [
+      [
+        "Thanks! I’ll pass that along.",
+        "谢谢！我会把您的话转告大家。"
+      ],
+      [
+        "… pulled the numbers together.",
+        "……把数据汇总好了。说出同事具体做了什么。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "office": "客户看完方案，想找到设计师",
+    "example": [
+      [
+        "Who should I thank for the illustrations?",
+        "这组插画我该谢谢谁？"
+      ],
+      [
+        "Li drew them. I’ll make sure he gets your message.",
+        "小狸画的。我一定把您的话带到。"
+      ]
+    ],
+    "response": [
+      1,
+      "这是谁想出来的？",
+      "Li came up with the tie. What do you think of it?",
+      "领带是小狸的点子。您觉得怎么样？"
+    ]
+  },
+  "11": {
+    "practice": "发照片前，先确认公开时间",
+    "tip": "我以为自己是保密对象。蓝姐点头，说整个团队就数我保密工作做得最好。",
+    "tools": [
+      [
+        "Keep this within the team.",
+        "请限团队内部传阅。用 within 划清知情范围。"
+      ],
+      [
+        "Please wait until after…",
+        "请等到……之后。接上具体事件，比只说「周五」更明确。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      2,
+      "我们很想听听你的意见。",
+      "Which parts are still open for discussion?",
+      "目前哪些部分还可以商量？"
+    ],
+    "captions": {
+      "2": "连领带都跟我一个色。"
+    }
+  },
+  "12": {
+    "practice": "我来演示，谁负责接待？",
+    "tip": "后来每次开会说到「大家」，我都等着记人名。没等到，就把笔递给说话那位。",
+    "tools": [
+      [
+        "I’ll take care of…",
+        "我来负责……。先把自己能做的部分说清。"
+      ],
+      [
+        "Could you handle…?",
+        "你能负责……吗？给对方留出答复的机会。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      3,
+      "既然你在做这件事……",
+      "I can help after my shift. Would that work?",
+      "我换班后可以帮忙。来得及吗？"
+    ]
+  },
+  "13": {
+    "practice": "买几包，最后收几张？",
+    "tip": "后来我只问大白一个问题，快递来了，要搬几趟？",
+    "tools": [
+      [
+        "They come in packs of six.",
+        "每包六张。six 在 of 后面，数的是每包里的东西。"
+      ],
+      [
+        "That gives us … in total.",
+        "这样总共能拿到……。把赠品一起算进到货量。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      3,
+      "这里面有什么附加条件？",
+      "You have to buy a full pack to get a second one free.",
+      "得买一整包，才能再免费拿一包。"
+    ]
+  },
+  "14": {
+    "practice": "道具进不去，怎么问通道？",
+    "tip": "我跟蓝姐解释，侧身也是有用的。至少这回卡住的是另一边。",
+    "tools": [
+      [
+        "How wide is the opening?",
+        "开口有多宽？要问门打开后能用的宽度。"
+      ],
+      [
+        "Is there another way in?",
+        "还有别的入口吗？如果需要更宽，直接说 wider。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      4,
+      "测试时能正常使用。",
+      "Did we test it in this room or in the studio?",
+      "我们是在这间屋子里测的，还是在工作室测的？"
+    ],
+    "captions": {
+      "4": "苹果宽九十，门宽八十。"
+    }
+  },
+  "15": {
+    "practice": "报障，别让对方从头猜",
+    "tip": "我把「没反应」改成「灯亮，不出纸」之后，小狸终于把手从电源键上拿开了。",
+    "tools": [
+      [
+        "It lights up, but it won’t…",
+        "它能亮，但就是不能……。先报告看得见的现象。"
+      ],
+      [
+        "I’ve already tried…",
+        "我已经试过……。接 restarting it，就能省下一轮重启。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      4,
+      "我这边用着没问题。",
+      "Could you check which printer received the job?",
+      "能看看是哪台打印机收到了任务吗？"
+    ]
+  },
+  "16": {
+    "practice": "用一个地标把人接到",
+    "tip": "这回我画了张地图。橘总看完，把八个苹果全涂掉了。",
+    "tools": [
+      [
+        "Face the clock.",
+        "面向大钟。先让对方有一个明确的朝向。"
+      ],
+      [
+        "I’ll meet you at the top.",
+        "我在上面接你。上文已经提到扶梯，就不用再报一遍地名。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "很显眼，一眼就能看见。",
+      "Is there a booth number I can look for?",
+      "有具体的展位号吗？我可以照着找。"
+    ]
+  },
+  "17": {
+    "practice": "同事夸完配色，怎么问内容？",
+    "tip": "我们让裘总投票选杯子，她选了苹果。果汁组一度以为自己赢回来了。",
+    "tools": [
+      [
+        "Which one is easier to read?",
+        "哪个更好读？把「好不好」换成可以比较的标准。"
+      ],
+      [
+        "What would you change?",
+        "你会改哪里？比再问一句「还有意见吗」更容易收获细节。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      2,
+      "我很喜欢这个杯子！",
+      "Thanks! Is the juice too sweet for you?",
+      "谢谢！您觉得果汁会不会太甜？"
+    ]
+  },
+  "18": {
+    "practice": "怎么说清先垫、再平分？",
+    "tip": "从那以后我只在茶壶旁边练 on me。现在大白一听我练口语就来排队。",
+    "tools": [
+      [
+        "I’ll pay for now.",
+        "我先付。for now 说的是暂时怎么安排。"
+      ],
+      [
+        "Can we split the fare?",
+        "我们能平分车费吗？如果人数多，可以再说清每人多少。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "这顿我请。",
+      "That’s very kind. Are you sure?",
+      "你太客气了。真的要请我们吗？"
+    ]
+  },
+  "19": {
+    "practice": "报名人数涨了多少？",
+    "tip": "老板说我的图做得不错。上面两个杯子，下面两只手，连坐标轴都省了。",
+    "tools": [
+      [
+        "It rose from … to …",
+        "从……涨到……。先说原数，再说新数。"
+      ],
+      [
+        "It increased by … percent.",
+        "增长了百分之……。用增加量除以起点，别拿终点当分母。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "销量翻了一番。",
+      "How many cups did we sell last hour?",
+      "上一个小时我们卖出了多少只杯子？"
+    ]
+  },
+  "20": {
+    "practice": "误会同事，怎么补一句？",
+    "tip": "我吃到第二口才发现，大白自己也没吃。那半只鸡腿递得有点晚。",
+    "tools": [
+      [
+        "Sorry I jumped to conclusions.",
+        "对不起，我太早下结论了。先认自己那一步猜错了。"
+      ],
+      [
+        "You got here just in time for…",
+        "你来得正好赶上……。点出对方具体帮上了什么忙。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      3,
+      "我们刚才挺需要人搭把手。",
+      "Sorry I wasn’t here. Can I help load the van?",
+      "抱歉，刚才我不在。我来帮忙装车好吗？"
+    ]
+  },
+  "21": {
+    "practice": "把「改天」约成一次见面",
+    "tip": "现在小狸不在场，我也不敢随便说改天了。他给我开了日历共享。",
+    "tools": [
+      [
+        "Would Thursday at ten work for you?",
+        "周四十点方便吗？给一个具体时间，对方也好另提时间。"
+      ],
+      [
+        "Shall I send you directions?",
+        "要我把路线发给您吗？directions 在这里说的是怎么走。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "有空来坐坐。",
+      "We’d love to. Would next week be a good time?",
+      "我们很乐意去。下周您方便吗？"
+    ],
+    "captions": {
+      "1": "这句后面一般是再见。"
+    },
+    "lead": "快散会了，裘总想请师徒俩去海边分店演示新杯子。加哥拿出练了十年的告别术。小狸刚学会用共享日历。"
+  },
+  "22": {
+    "practice": "同样住一晚，哪家更省？",
+    "tip": "我先把两条路都算到酒店门口。橘总补了一句，回来可也得算到公司门口。",
+    "tools": [
+      [
+        "Is that per room or per person?",
+        "这是每间房的价格，还是每个人的价格？"
+      ],
+      [
+        "How much is it altogether?",
+        "全算上是多少钱？比较前把接站、早餐等项目对齐。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "选更便宜的方案。",
+      "Shall I compare the total cost, including the taxi?",
+      "我把打车费一起算上，比较两种方案的总价好吗？"
+    ]
+  },
+  "23": {
+    "practice": "出发前，确认谁带什么",
+    "tip": "小狸特意问我，备用转盘放哪儿。我说，放在跟原件不一样的那个包里。",
+    "tools": [
+      [
+        "Can we borrow one on site?",
+        "现场可以借一个吗？one 指刚提到的那件东西。"
+      ],
+      [
+        "I’ll bring a spare in case…",
+        "我会带个备用的，以防……。后面说出担心的情况。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "轻装出行。",
+      "Sure. What can we borrow when we get there?",
+      "好。到了那边，哪些东西可以借？"
+    ],
+    "captions": {
+      "3": "大的板着脸。小的倒挺开心。"
+    }
+  },
+  "24": {
+    "practice": "迟到十分钟，怎么发消息？",
+    "tip": "车站有三个钟。我把钟也拍给他看了。那天之后，我发定位比发表情熟练。",
+    "tools": [
+      [
+        "I’m running ten minutes late.",
+        "我要晚十分钟。late 前面放预计迟到的时长。"
+      ],
+      [
+        "I should be there by…",
+        "我预计最迟……到。这里的 should 表示预期。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "我已经动身了。",
+      "Great. What time do you expect to reach the south entrance?",
+      "好。你预计几点到南门？"
+    ]
+  },
+  "25": {
+    "practice": "双人房、双床房还是两间房？",
+    "tip": "以前我看订单先看海景。现在先看床，再看海。",
+    "tools": [
+      [
+        "Could you confirm the booking?",
+        "能帮我确认预订吗？后面补房间数、晚数和人数。"
+      ],
+      [
+        "Is breakfast included?",
+        "房费含早餐吗？也可以把 breakfast 换成 parking。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      3,
+      "只有一张。",
+      "Let me call the front desk and ask about a twin room.",
+      "我给前台打个电话，问问还有没有双床房。"
+    ]
+  },
+  "26": {
+    "practice": "两句话介绍一件产品",
+    "tip": "小狸问我，刚才要是坐到二十楼呢？我说，那大家还能听听公司搬过几回家。",
+    "tools": [
+      [
+        "It’s easy to mix up…",
+        "……很容易弄混。先让听众认出自己的麻烦。"
+      ],
+      [
+        "… so you can spot it quickly.",
+        "……这样你就能一眼认出来。spot 在这里作动词。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      2,
+      "能简短说说吗？",
+      "Turn the dial to tell your cup apart from the others.",
+      "转一下杯盖上的转盘，就能认出自己的杯子。"
+    ]
+  },
+  "27": {
+    "practice": "不方便私聊，约个回电时间",
+    "tip": "后来我发现，老板一紧张就报天气，我一紧张就报公司成立年份。",
+    "tools": [
+      [
+        "I can’t speak privately right now.",
+        "我现在不方便私下谈。无需交代其他人的身份。"
+      ],
+      [
+        "Could I call you back in…?",
+        "我能在……之后回电吗？in ten minutes 是从现在起十分钟后。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "现在方便说话吗？",
+      "I’m with a client. Do you need to speak to me privately?",
+      "我正跟客户在一起。你需要跟我单独聊吗？"
+    ],
+    "captions": {
+      "3": "好好的加油词，临时撤稿了。"
+    }
+  },
+  "28": {
+    "practice": "只测了两款，能保证全部吗？",
+    "tip": "我差点替小狸说「没问题」。幸亏他拦得快，否则下一个问题就是我。",
+    "tools": [
+      [
+        "We’ve tested it on … so far.",
+        "目前我们只在……上测试过。so far 给出截至现在的范围。"
+      ],
+      [
+        "I can check whether…",
+        "我可以核实是否……。能承诺的是去核实，结果要等测过再说。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      5,
+      "每次都能奏效吗？",
+      "Not if we both choose the same symbol.",
+      "如果我们俩选了同一个图案，就分不出来。"
+    ]
+  },
+  "29": {
+    "practice": "试用还没下单，怎么报进度？",
+    "tip": "现在写周报，小狸负责把形容词删掉。我负责在删完以后想办法凑够一行。",
+    "tools": [
+      [
+        "They agreed to a trial.",
+        "他们同意试用。把同意的具体事项接在 agreed to 后。"
+      ],
+      [
+        "I’ll follow up on Tuesday.",
+        "我会周二跟进。说 next Tuesday 时，通常省掉 on。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "听起来不错。",
+      "Great. Shall I leave the two samples here for a week?",
+      "好。那我把两只样杯留在这里一周，可以吗？"
+    ]
+  },
+  "30": {
+    "practice": "能发群里，公开前再确认",
+    "tip": "合影发到群里，橘总问我怎么跑得一脸汗。我说这是当天唯一一次赶上镜头。",
+    "tools": [
+      [
+        "I’m happy for you to share it…",
+        "你可以把它分享到……。先把同意的范围说清。"
+      ],
+      [
+        "Please check with me before posting.",
+        "发布前请跟我确认。before 后面接动作时可以用动词的 -ing 形式。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "response": [
+      1,
+      "再拍一张好吗？",
+      "Sure. Let’s get everyone in this time.",
+      "好，这次把大家都拍进来吧。"
+    ]
+  },
+  "07": {
+    "practice": "确认草稿给谁看",
+    "tip": "后来我学会把「周一行吗」换成「周一几点用」。差两个字，差一场电影。",
+    "tools": [
+      [
+        "Who’s the draft for?",
+        "这份草稿是给谁看的？先确定读者，再决定要写到多细。"
+      ],
+      [
+        "I can have it ready by…",
+        "我能在……之前备好。给对方一个明确的交付时间。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "office": "老板说明早要数字",
+    "example": [
+      [
+        "When do you need the figures by?",
+        "最晚几点需要这些数字？"
+      ],
+      [
+        "By nine. An estimate is fine.",
+        "九点前。估个数就行。"
+      ]
+    ],
+    "response": [
+      3,
+      "周一一早。",
+      "Would nine on Monday work, or do you need it sooner?",
+      "周一九点可以吗，还是您更早就要用？"
+    ],
+    "captions": {
+      "4": "周六。草稿要上客户的八米大屏。",
+      "5": "周日。电影散场，批注进场。",
+      "6": "周一。唯一没回的就是这句。"
+    }
+  },
+  "08": {
+    "practice": "礼貌地退出临时会议",
+    "tip": "我答应了五分钟，就该在第四分钟开口。等我说完一圈再见，船都靠岸了。",
+    "tools": [
+      [
+        "I have to drop off now.",
+        "我现在得退出通话了。多人线上会议里很常用。"
+      ],
+      [
+        "Please go ahead without me.",
+        "大家继续，不用等我。离会前把后续安排说清。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "office": "同事出门前临时被拉进会议",
+    "example": [
+      [
+        "Do you have a minute to join the call?",
+        "现在能进来开一会儿吗？"
+      ],
+      [
+        "I’ve got five minutes. What do you need from me?",
+        "我有五分钟。需要我帮什么忙？"
+      ]
+    ],
+    "response": [
+      4,
+      "能上线一会儿吗？",
+      "I’m away from my desk. Could you text me the question?",
+      "我现在不在电脑旁。能把问题发给我吗？"
+    ]
+  },
+  "09": {
+    "practice": "预算不变，能换哪项工艺？",
+    "tip": "客户说要订一万份，我听见了掌声。蓝姐听见了一个 if。",
+    "tools": [
+      [
+        "We can stay within budget if…",
+        "如果……，我们就能把成本控制在预算内。"
+      ],
+      [
+        "Would that work for you?",
+        "这样您能接受吗？把选择权交还给客户。"
+      ]
+    ],
+    "spot": [
+      1,
+      2
+    ],
+    "middle": [
+      3,
+      4
+    ],
+    "final": [
+      5,
+      6
+    ],
+    "office": "供应商问能否调整交期",
+    "example": [
+      [
+        "Is there any wiggle room on the deadline?",
+        "交期还有商量的余地吗？"
+      ],
+      [
+        "We can give you two more days if that helps.",
+        "如果有帮助，我们可以多给两天。"
+      ]
+    ],
+    "response": [
+      3,
+      "还有商量的余地吗？",
+      "Do you have a target price in mind?",
+      "您有期望的价格吗？"
+    ]
+  }
+}

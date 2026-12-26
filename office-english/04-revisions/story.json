@@ -1,0 +1,168 @@
+{
+  "title": "还是第一版好",
+  "topic": "甲方改稿篇",
+  "links": {
+    "sign": "https://dictionary.cambridge.org/dictionary/english/sign-off-on",
+    "like": "https://dictionary.cambridge.org/grammar/british-grammar/like"
+  },
+  "crops": [
+    [
+      0,
+      0,
+      625,
+      430
+    ],
+    [
+      629,
+      0,
+      1254,
+      430
+    ],
+    [
+      0,
+      435,
+      627,
+      851
+    ],
+    [
+      629,
+      435,
+      1254,
+      851
+    ],
+    [
+      0,
+      861,
+      627,
+      1254
+    ],
+    [
+      629,
+      861,
+      1254,
+      1254
+    ]
+  ],
+  "frames": [
+    [
+      "10:00",
+      "裘总",
+      "Something’s|missing.",
+      "缺的是*下班时间*。",
+      "裘总说，苹果挺好的。"
+    ],
+    [
+      "10:01",
+      "裘总",
+      "Let’s take|another look.",
+      "包一放，*电插上*。",
+      "她坐下了，我找插座。"
+    ],
+    [
+      "10:05",
+      "蓝姐",
+      "Bigger or smaller?",
+      "好，改成*选择题*。",
+      "客户说，大小都行。"
+    ],
+    [
+      "16:30",
+      "加哥",
+      "How about these?",
+      "苹果开了*运动会*。",
+      "条纹队和彩虹队都来了。"
+    ],
+    [
+      "16:31",
+      "裘总",
+      "Let’s go with|the first one.",
+      "我就知道*它能赢*。",
+      "一号选手，原地夺冠。"
+    ],
+    [
+      "16:32",
+      "加哥",
+      "Approved!",
+      "把*初稿*改成终稿。",
+      "今天改得最快的，是文件名。"
+    ]
+  ],
+  "feature": "客户说差点意思，差在哪儿？",
+  "lead": "裘总进门，我看包。包挎着，聊两句。包一搁桌上，我就找电源。蓝姐不一样，她看苹果。苹果能分大小，能分颜色，唯独分不出「意思」有几斤。",
+  "notes": [
+    [
+      "Something’s missing.",
+      "好像缺了点什么。",
+      "这里的 ’s 是 is。对方可能说得出少了商标，也可能只是觉得画面不够醒目。可以先问 What would you like people to notice first?（您想让大家第一眼看到什么？）"
+    ],
+    [
+      "Bigger or smaller?",
+      "大一点，还是小一点？",
+      "双方都看着苹果，省掉主语也听得懂。电话里补全更稳妥。Would you like the apple to be bigger or smaller? 对方能直接选，也可以说大小没问题。"
+    ],
+    [
+      "Let’s go with the first one.",
+      "就选第一版吧。",
+      "在几个方案里做选择，go with 可以理解为「选用」。one 指刚比较过的方案。加哥的文件夹里有七个「第一版」，所以还得再核对一次。"
+    ]
+  ],
+  "swap": "把版本说清楚。Do you mean the red apple on a white background?（您指的是白底红苹果那张吗？）最好把缩略图也贴上。",
+  "dialogueTitle": "蓝姐怎样把改稿问明白",
+  "intro": "这次让蓝姐和裘总重来一遍。先确认读者要看见什么，再只改一个地方。两人轮读，看看能省掉几颗苹果。",
+  "pairs": [
+    [
+      "先问目标",
+      "蓝姐",
+      "What should stand out most?",
+      "最需要突出什么？",
+      "裘总",
+      "The apple. It’s hard to see on my phone.",
+      "苹果。我用手机看不太清。"
+    ],
+    [
+      "给两个具体选项",
+      "蓝姐",
+      "Should we enlarge it or simplify the background?",
+      "我们把苹果放大，还是把背景简化？",
+      "裘总",
+      "Let’s keep the size and try a plain background.",
+      "大小保留，试试纯色背景。"
+    ],
+    [
+      "明确哪一版通过了",
+      "蓝姐",
+      "Can we use the white version for the launch?",
+      "上线就用白底这版，可以吗？",
+      "裘总",
+      "Yes. Let’s go with that one.",
+      "可以，就用它。"
+    ]
+  ],
+  "tip": "plain 在这里说的是背景素净。蓝姐听到 plain background，关掉了十七个图层。我的充电器还没插进去。",
+  "practice": "喜欢这版，就能送印了吗？",
+  "tools": [
+    [
+      "I like this one.",
+      "我喜欢这版。客户可能只是表达偏好。先别急着把五千张海报送去印，问清楚还要不要改。",
+      "like"
+    ],
+    [
+      "Could you sign off on this version?",
+      "您可以正式确认这一版吗？sign off on 表示正式批准。写清版本号和用途，接到明确答复，后面就不用猜「这版」是哪版。",
+      "sign"
+    ]
+  ],
+  "task": "客户说喜欢 B 版，还想把标题放大。你准备今天发修改稿，并请她确认能否送印。用两句话把这两件事说清楚。",
+  "answer": "I’ll send version B with a larger headline today. Could you confirm it’s ready for print once you’ve reviewed it?",
+  "gloss": "我今天发标题放大的 B 版。您看过之后，能确认一下是否可以送印吗？",
+  "extra": "只想先听意见，可以问 What do you think of version B?（您觉得 B 版怎么样？）等到送印前，再问能否正式确认。",
+  "end": "裘总付款只用了十秒。蓝姐拍了张到账截图，文件名叫「第一版」。我问还会有第二版吗。她说「希望有」。",
+  "middle": [
+    3
+  ],
+  "spot": [
+    2,
+    4
+  ],
+  "no": "04"
+}

@@ -1,0 +1,159 @@
+{
+  "no": "01",
+  "title": "他居然举手了",
+  "topic": "开会篇",
+  "crops": [
+    [
+      0,
+      0,
+      617,
+      428
+    ],
+    [
+      619,
+      0,
+      1254,
+      428
+    ],
+    [
+      0,
+      446,
+      623,
+      829
+    ],
+    [
+      624,
+      446,
+      1254,
+      829
+    ],
+    [
+      0,
+      835,
+      620,
+      1254
+    ],
+    [
+      624,
+      835,
+      1254,
+      1254
+    ]
+  ],
+  "frames": [
+    [
+      "17:59",
+      "橘总",
+      "Any questions?",
+      "还有谁*不想下班*？",
+      "周五，手都搭门把上了。"
+    ],
+    [
+      "18:00",
+      "小狸",
+      "Just one quick|question.",
+      "我来*得罪一下*大家。",
+      "入职三天，全组都记住他了。"
+    ],
+    [
+      "18:12",
+      "小狸",
+      "A little|background first.",
+      "先从*盘古开天*讲起。",
+      "十二分钟了，没听见问号。"
+    ],
+    [
+      "18:44",
+      "加哥",
+      "Sorry, what’s|the question?",
+      "能*快进*到问号吗？",
+      "咖啡都续了三杯。"
+    ],
+    [
+      "18:45",
+      "小狸",
+      "Could we do this|by email next week?",
+      "下周*不用开会*了？",
+      "等等，刚才谁拦着他来着？"
+    ],
+    [
+      "18:46",
+      "橘总",
+      "Deal.|Let’s call it a day.",
+      "功臣，*请上车*！",
+      "车是我，包送到地铁口。"
+    ]
+  ],
+  "feature": "说好 quick，怎么讲了 46 分钟？",
+  "lead": "上学时听见 quick，我在卷子上选「快」。上班后听见 quick，我给家里发「别等我吃饭了」。偏偏这回，我得请举手的那位吃饭。",
+  "notes": [
+    [
+      "Just one quick question.",
+      "我就问一个小问题。",
+      "just 把请求说得轻一点，one 限定问题数量，quick 表示预计用时很短。小狸确实只问了一个问题。前面那四十四分钟，他管那叫铺垫。",
+      "just"
+    ],
+    [
+      "A little background first.",
+      "我先交代一下背景。",
+      "口语里可以把这句补全为 Let me give you a little background first. 背景只要够大家做决定就好。小狸可以先说 We only share updates in this meeting.（这会只用来同步进度。）"
+    ],
+    [
+      "Could we do this by email next week?",
+      "下周咱们能改用邮件沟通吗？",
+      "这里的 we 把提议说成全组可以一起做的事。要是刚才聊了三件事，把 this 换成 share our updates，大家立刻知道要取消哪场会。",
+      "could"
+    ]
+  ],
+  "dialogueTitle": "把这场会倒回 17:59",
+  "intro": "加哥偷偷把小狸的发言稿翻到最后一页。这一次，他们先问问题。两个人一组，轮流读加哥和小狸的台词。",
+  "pairs": [
+    [
+      "想插话，先打声招呼",
+      "加哥",
+      "Sorry to interrupt. What do we need to decide?",
+      "抱歉打断一下。咱们要定什么？",
+      "小狸",
+      "Do we need to meet next Friday?",
+      "下周五还需要开会吗？"
+    ],
+    [
+      "给一个能直接答应的方案",
+      "小狸",
+      "Could we send our updates by email instead?",
+      "咱们改用邮件报进度，行吗？",
+      "加哥",
+      "That works for me. Who’ll send the summary?",
+      "我没问题。谁来发汇总？"
+    ],
+    [
+      "把人和时间一起定下来",
+      "小狸",
+      "I’ll send it by four next Friday.",
+      "我下周五四点前发。",
+      "加哥",
+      "Great. Let’s wrap up.",
+      "好，那就散会吧。"
+    ]
+  ],
+  "tip": "想让别人等你说完，可以接一句 I’ll be brief.（我说两句就好。）说完记得真的只讲两句。加哥在数。",
+  "practice": "该散的是会，还是今天的班？",
+  "tools": [
+    [
+      "Let’s wrap up.",
+      "把手头这件事收个尾。上午十点散会，大家还要回工位，接一句 Let’s wrap up and get back to work. 就很自然。",
+      "wrap up"
+    ],
+    [
+      "Let’s call it a day.",
+      "今天就到这儿吧。手上的事先告一段落，明天再继续也行。橘总说完这句，加哥才敢把电脑装进包里。",
+      "call it a day"
+    ]
+  ],
+  "swap": "比起直接问 What’s the question?，对不熟悉的同事可以说 Could you clarify what you’d like us to decide?（能具体说说希望我们定什么吗？）",
+  "extra": "会开完了，还想留两个人对细节？用 Can you two stay for a minute?（你们俩能留一下吗？）加哥已经在躲眼神了。",
+  "task": "周三上午的例会还剩两分钟。你想提议下次改用群聊同步进度，再提醒大家十点半还有培训。你会怎么开口？",
+  "answer": "Could we post our updates in the group chat next time? Let’s wrap up. Training starts at ten thirty.",
+  "gloss": "下次咱们在群里报进度行吗？今天的会先到这儿，十点半还有培训。",
+  "end": "下周五 15:59，小狸的汇总准时到了。邮件最后一行写着「我还有一个小问题」。加哥直接拨了过去。「你先说最后一句。」"
+}

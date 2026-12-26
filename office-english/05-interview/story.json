@@ -1,0 +1,166 @@
+{
+  "title": "爸，车借我开开",
+  "topic": "招聘面试篇",
+  "links": {
+    "like": "https://dictionary.cambridge.org/grammar/british-grammar/like",
+    "loan": "https://dictionary.cambridge.org/grammar/british-grammar/borrow-or-lend"
+  },
+  "crops": [
+    [
+      0,
+      0,
+      602,
+      428
+    ],
+    [
+      602,
+      0,
+      1254,
+      428
+    ],
+    [
+      0,
+      430,
+      586,
+      836
+    ],
+    [
+      589,
+      430,
+      1254,
+      836
+    ],
+    [
+      0,
+      839,
+      592,
+      1254
+    ],
+    [
+      593,
+      839,
+      1254,
+      1254
+    ]
+  ],
+  "frames": [
+    [
+      "09:30",
+      "橘总",
+      "Any questions|for me?",
+      "现在能*问待遇*吗？",
+      "那年，我来面试项目经理。"
+    ],
+    [
+      "09:31",
+      "橘总",
+      "We’re like|family here.",
+      "这就*认亲*了？",
+      "工资还没谈，家先有了。"
+    ],
+    [
+      "09:32",
+      "加哥",
+      "That’s great!",
+      "我打小就*懂事*。",
+      "平时很少跟家里提要求。"
+    ],
+    [
+      "09:33",
+      "加哥",
+      "Just a second.",
+      "我找找*证件*。",
+      "户口本没带，带了驾照。"
+    ],
+    [
+      "09:34",
+      "加哥",
+      "Dad, can I|borrow the car?",
+      "爸，车借我*开两天*？",
+      "称呼改得比简历还快。"
+    ],
+    [
+      "09:35",
+      "橘总",
+      "You can keep it.",
+      "居然*全款送车*！",
+      "车位就在我左边裤兜里。"
+    ]
+  ],
+  "feature": "一个 like，差点多了个爸",
+  "lead": "面试时，橘总说我们像一家人。我当时特别感动，主要是想起了家里的车。后来我才发现，这句话里最值得听清的词，只有四个字母。",
+  "notes": [
+    [
+      "Any questions for me?",
+      "有什么想问我的吗？",
+      "面试官把回合交给你了。要是想知道以后怎么跟同事合作，可以接 What’s a typical day like for the team?（团队平时一天怎么过？）"
+    ],
+    [
+      "We’re like family here.",
+      "我们这儿的同事就像家人一样。",
+      "like 后面接名词，可以表示「像」。这是一种对团队氛围的描述。想知道忙起来谁帮谁，可以请对方讲一件最近发生的事。",
+      "like"
+    ],
+    [
+      "You can keep it.",
+      "这个就送你了。",
+      "借来的东西要还。对方把车递过来，说 you can keep it，就是让你留着。加哥听懂了每一个词，只猜错了车的比例尺。"
+    ]
+  ],
+  "swap": "想听具体例子，可以问 Could you give me an example of how the team supports new hires?（能举例说说团队怎么帮新人吗？）",
+  "dialogueTitle": "把「像家人」问成一个故事",
+  "intro": "把驾照放回包里。加哥这回想弄清楚，项目撞到一起怎么办，谁来排优先级，新人上班第一周能找谁。",
+  "pairs": [
+    [
+      "请对方回忆最近一次",
+      "加哥",
+      "When did the team last pull together?",
+      "最近一次大家齐心协力是什么时候？",
+      "橘总",
+      "Last week. We had two launches on the same day.",
+      "上周。我们有两个项目同一天上线。"
+    ],
+    [
+      "顺着例子问分工",
+      "加哥",
+      "How did you decide what to do first?",
+      "当时怎么决定先做哪件事？",
+      "橘总",
+      "I set the priorities and moved one deadline.",
+      "我定了优先级，把一个截止日期往后调了。"
+    ],
+    [
+      "问自己入职后能得到什么帮助",
+      "加哥",
+      "Who would I work with in my first week?",
+      "入职第一周我会和谁共事？",
+      "橘总",
+      "You’d shadow me on client calls.",
+      "你会先跟着我旁听客户电话。"
+    ]
+  ],
+  "tip": "shadow 在这里作动词，指跟着别人观察学习。上班第一天，我跟着橘总进了会议室。第二天，我带了充电器。",
+  "practice": "借进来用，还是借出去？",
+  "tools": [
+    [
+      "Can I borrow your car?",
+      "我能借用你的车吗？主语 I 是拿来用的人。想交代向谁借，可以说 I borrowed a car from my dad.（我找我爸借了辆车。）",
+      "loan"
+    ],
+    [
+      "Could you lend me your car?",
+      "你能把车借给我吗？主语 you 是把车交出去的人。lend 的过去式是 lent。橘总后来坚持说，他当时用的是 give。",
+      "loan"
+    ]
+  ],
+  "task": "新同事要演示方案，手边缺一个转接头。你扮演新同事，分别用 borrow 和 lend 问蓝姐借一下，答应午饭前还。",
+  "answer": "Could I borrow your adapter? / Could you lend me your adapter? I’ll give it back before lunch.",
+  "gloss": "我能借用你的转接头吗？／你能把转接头借给我吗？我午饭前还。",
+  "extra": "当场用一下就还，也可以直接问 Can I use your adapter for a minute?（我能用一下你的转接头吗？）",
+  "end": "入职后，橘总每次都问「今天开车来的？」我从兜里掏出小红车，放在桌上。「嗯，刚倒进工位。」",
+  "spot": [
+    2,
+    5
+  ],
+  "no": "05"
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>职场英语潜台词 · 办公室角色设定 01</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#0b3ce7;--ink:#151519}
+body{margin:0;background:#e9e9ef;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+article{background:white;width:1280px;height:820px;position:relative;margin:24px auto;overflow:hidden;break-after:page}
+header,footer{position:absolute;left:54px;right:54px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+header{top:0;height:88px;font-size:26px;color:var(--blue);border-bottom:3px solid}
+header b{font-size:30px;font-weight:800;letter-spacing:1px;-webkit-text-stroke:1px}
+header span{font-size:21px}
+footer{bottom:0;height:65px;border-top:1.5px solid;font-size:19px}
+footer strong{font:700 18px Menlo,monospace;color:var(--blue)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:900;-webkit-text-stroke:1.5px;letter-spacing:-1px}
+h1{font-size:66px;line-height:1.2}
+h2{font-size:38px}
+i{display:inline-block;font-style:normal;background:linear-gradient(transparent 66%,#ffe05b 66%,#ffe05b 93%,transparent 93%)}
+.crop{overflow:hidden;position:relative;flex:none}
+.crop img{position:absolute;max-width:none}
+.lineup{display:flex;align-items:flex-end;height:510px;justify-content:center;gap:2px;padding-bottom:14px}
+.plate{position:absolute;top:520px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.plate small{display:block;font-size:19px;font-weight:600;color:#555560;margin:4px 0 23px}
+.plate p{font-size:21px;font-weight:600}
+.plate b{font:800 20px Arial;color:var(--blue);display:block;margin-bottom:5px}
+.hero{position:absolute;left:40px;top:109px;width:426px;height:603px;display:flex;align-items:center;justify-content:center}
+.bio{position:absolute;left:504px;top:110px;width:718px}
+.name{display:flex;align-items:baseline;gap:24px}
+.name span{font-size:25px;font-weight:600;color:var(--accent)}
+.saying{font-size:31px;font-weight:750;margin:12px 0 15px;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.saying b{font:900 33px "Arial Black",Arial;letter-spacing:-1.4px;color:var(--blue)}
+.bio p{font-size:23px;line-height:1.44;margin:9px 0;text-wrap:pretty}
+.bio p strong{color:var(--accent);margin-right:14px}
+.strip{position:absolute;left:504px;width:718px;bottom:92px;display:flex;border-top:1.5px solid #b4b4be;padding-top:20px;justify-content:space-around}
+figure{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:32%;height:190px}
+figcaption{margin-top:12px;font-weight:600;font-size:20px}
+.pairs{position:absolute;inset:106px 54px auto}
+.pairs h2{font-size:47px;margin-bottom:8px}
+.pair{display:flex;align-items:center;height:92px;gap:12px;border-bottom:1px solid #d5d5df}
+.pair:last-child{border:none}
+.pair b{font-size:23px;width:174px;padding-left:6px}
+.pair p{font-size:22px;flex:1;line-height:1.5}
+@media print{body{background:white}article{margin:0}article:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:1280px 820px;margin:0}}
+</style>
+<body>
+<script>
+const cats=[
+ {name:'橘总',job:'大橘 · 老板',tag:'威武的大橘',ink:'#aa4600',
+ en:'Keep it short.',cn:'长话短说，我来说。',
+ detail:'一站起来像堵墙。红领带，方下巴，两条粗眉毛先替他开口。开会时抱臂，拍板时只敲一下桌子。',
+ twist:'别人汇报限三分钟，自己能讲到投影仪休眠。客户追责时，他会把加哥往身后一拦，说「我签的，跟我聊」。',
+ cue:'他低头抚平领带，多半是要夸人了。夸完就赶紧端杯子，免得大家看见他脸红。',
+ faces:['等你说重点','这锅别往下甩','夸完人先脸红']},
+ {name:'加哥',job:'加菲 · 项目经理',tag:'忠厚的加菲',ink:'#1341c7',
+ en:'Leave it to me.',cn:'行，我来吧。',
+ detail:'奶咖色扁脸，额头一道白，嘴边两团小馒头。系蓝领带，双爪提着黑公文包。想拒绝时，先把包攥紧。',
+ twist:'谁的烂摊子都肯接，唯独不肯让新人替人挨骂。帮同事改错字时连修订记录都关掉，怕人家尴尬。',
+ cue:'别人刚说半句，他已经在心里翻译。嘴上说「行」，脑子里算的却是「末班车还有几趟」。',
+ faces:['行，我来吧','今晚就要？','这事不怪他']},
+ {name:'小狸',job:'狸花 · 新人',tag:'不懂事的狸花',ink:'#087354',
+ en:'Just curious.',cn:'我就多嘴问一句。',
+ detail:'尖耳朵，额头深色条纹，大圆眼镜里两颗求知的眼睛。腋下夹薄荷绿本子，手永远比脑子快半拍。',
+ twist:'把客套话全当真。橘总说「大家畅所欲言」，他当场翻开写了三页的本子。有时全组就等他问那句「给加班费吗？」',
+ cue:'被加哥按住一只爪，他会换另一只举。真发现自己闯祸，先扶正眼镜，再把原话从笔记里划掉。',
+ faces:['我还有个问题','这句不能问？','那我撤回一下']},
+ {name:'大白',job:'白猫 · 运营',tag:'快乐的大白',ink:'#986000',
+ en:'I’m in!',cn:'算我一个！',
+ detail:'雪白圆肚子，笑起来眼睛弯成两座小桥。黄工牌一甩一甩，奶茶比本人先从门边探出来。',
+ twist:'听见「加」字先问加不加珍珠。全组冷场时他最会解围，谁今天没心情拼单，他也会悄悄多带一杯。',
+ cue:'开心就原地弹起一只脚。真要拒绝加班，他照样笑眯眯地挥爪，「你们加油，我先走啦！」',
+ faces:['有好事？','不是下午茶？','哈哈，差点信了']},
+ {name:'蓝姐',job:'英短 · 设计主管',tag:'漂亮的英短',ink:'#af253c',
+ en:'Which one?',cn:'具体哪一个？',
+ detail:'蓝灰圆脸，琥珀眼，左眼下一颗小痣。红丝巾在她左侧打结，手边一块黑色数位板。扫人一眼就够，头都不用转。',
+ twist:'最烦「再高级一点」，能微笑着追问到字号、颜色和预算。电脑里存着同事们最满意的证件照，谁要用，十秒发到。',
+ cue:'听到含糊的要求，她会先停笔，再把两个版本并排推过去。一旦对方选定，立刻截图。',
+ faces:['我听着呢','又要有感觉？','好，已截图']},
+ {name:'裘总',job:'长毛布偶 · 大客户',tag:'优雅的贵妇猫',ink:'#79458f',
+ en:'Lovely.',cn:'挺好，咱坐下聊。',
+ detail:'冰蓝眼，海豹色大尾巴，奶油色长毛天生像条披肩。珍珠链坠着紫宝石，臂弯里那只小紫包是全屋的晴雨表。',
+ twist:'对颜色讲究到能拆出三种白，却能一眼认出加哥偷偷修好的漏字。真满意时只说「就它了」，付款比谁都快。',
+ cue:'包挎着，点个头就能走。包往桌上一放，哪怕她笑得再甜，加哥也会掏出充电线。',
+ faces:['先让我瞧瞧','这叫米白？','包放下了']},
+]
+const full=[
+ [0,28,520,749],[464,189,390,589],[855,195,292,583],[1089,133,450,645],[1539,151,444,626],[48,20,880,995]
+]
+const faceX=[0,372,683,955,1276,1619],faceY=[0,316,649,971]
+function crop(file,[x,y,w,h],scale,clip='none'){
+ return '<div class="crop" style="width:'+w*scale+'px;height:'+h*scale+'px;clip-path:'+clip+'"><img alt="" src="'+file+'.png" style="left:'+(-x*scale)+'px;top:'+(-y*scale)+'px;width:'+({qiu:1536,'lineup-five':1983,'expressions-five':1619}[file]*scale)+'px"></div>'
+}
+function head(id,row,w,h){
+ const ys=[0,340,667,1024]
+ const box=id===5?[966,ys[row],498,ys[row+1]-ys[row]]:[faceX[id],faceY[row],faceX[id+1]-faceX[id],faceY[row+1]-faceY[row]]
+ return crop(id===5?'qiu':'expressions-five',box,Math.min(w/box[2],h/box[3]))
+}
+function page(title,body,note,n){
+ document.body.insertAdjacentHTML('beforeend','<article><header><b>职场英语潜台词</b><span>'+title+'</span></header>'+body+'<footer>'+note+'<strong>0'+n+' / 08</strong></footer></article>')
+}
+const cover='<div class="lineup">'+crop('lineup-five',[0,0,1983,793],.476)+crop('qiu',[28,0,916,1024],.285)+'</div>'
+page('办公室角色设定　/　评审稿 01',cover+cats.map((c,i)=>`<div class="plate" style="left:${[130,341,502,666,872,1125][i]}px"><h2>${i===1?'<i>加哥</i>':c.name}</h2><small>${c.job}</small><b>${c.en}</b><p style="font-size:${i===2?18:20}px">${c.cn}</p></div>`).join(''),'主角是系蓝领带的加哥。办公室里每只猫说的英语，他都能听出另一层意思。',1)
+const clips=[
+ 'polygon(0 0,100% 0,100% 35%,95% 43%,95% 69%,88% 81%,88% 91%,93% 100%,0 100%)',
+ 'polygon(16% 0,100% 0,100% 100%,9% 100%,9% 94%,0 90%,0 80%,9% 75%,9% 31%,16% 20%)',
+ 'polygon(0 0,68% 0,68% 24%,94% 22%,99% 27%,99% 34%,89% 42%,79% 51%,77% 66%,75% 78%,82% 90%,89% 95%,89% 100%,0 100%)',
+ 'polygon(10% 0,100% 0,100% 100%,17% 100%,17% 92%,0 86%,0 69%,13% 60%,13% 29%,10% 21%)','none','none']
+;[1,0,2,3,4,5].forEach((id,i)=>{
+ const c=cats[id], box=full[id]
+ const art=crop(id===5?'qiu':'lineup-five',box,Math.min(415/box[2],551/box[3]),clips[id])
+ page('角色档案　/　'+c.tag,`<div class="hero">${art}</div>
+ <div class="bio" style="--accent:${c.ink}"><div class="name"><h1>${c.name}</h1><span>${c.job}</span></div>
+ <div class="saying"><b>${c.en}</b><i>${c.cn}</i></div>
+ <p><strong>认脸</strong>${c.detail}</p><p><strong>反差</strong>${c.twist}</p><p><strong>小动作</strong>${c.cue}</p></div>
+ <div class="strip">${c.faces.map((f,r)=>'<figure>'+head(id,r,183,147)+'<figcaption>'+f+'</figcaption></figure>').join('')}</div>`,['加哥是观众的眼睛。事情越离谱，他的回答越客气。','橘总的威风有两面。关起门来催进度，打开门替团队挡事。','小狸问的是英语字面意思，大伙儿怕的是他真问出口。','大白知道什么时候该递奶茶，什么时候该替同事把门带上。','蓝姐能把「凭感觉」问成一道选择题。','裘总的手包一落桌，大家就知道该不该续杯了。'][i],i+2)
+})
+const pairs=[
+ [1,2,'师徒','小狸举手，加哥按手。真有人追问是谁犯的错，加哥自己举手。'],
+ [0,1,'上下级','橘总说「你最稳」，加哥先问「这次几个人的活？」橘总默默比了个三。'],
+ [1,3,'饭搭子','加哥说「你们先走」，大白真走了。十五分钟后他拎着两份热饭回来，拿脚踢门。'],
+ [4,2,'临时同盟','蓝姐不方便问预算，就把便签推给小狸。小狸举手，连「蓝姐让我问」也一起念了。'],
+ [5,4,'老对手','裘总说「想要白一点」，蓝姐拉来大白当色卡。裘总看了一圈，点点头说「就他下巴那个白」。'],
+ [0,5,'生意搭档','橘总说「我再补两句」。裘总把包往桌上一放，他立刻改口「第一句，谢谢。第二句，慢走」。']
+]
+page('人物关系　/　搭档试戏','<section class="pairs"><h2>谁和谁坐一起，<i>最好笑？</i></h2>'+pairs.map(([a,b,t,s])=>'<div class="pair">'+head(a,0,76,69)+head(b,0,76,69)+'<b>'+cats[a].name+' × '+cats[b].name+'</b><p>'+s+'</p></div>').join('')+'</section>','评审重点　主角辨识度、六个称呼、裘总的身份，以及想保留的搭档。',8)
+</script>
+</body>

@@ -1,0 +1,177 @@
+{
+  "edition": 3,
+  "no": "09",
+  "title": "先把你夸便宜点",
+  "topic": "客户预算篇",
+  "frames": [
+    [
+      "14:00",
+      "裘总",
+      "We love your work.",
+      "先把你*夸便宜点*。",
+      "夸到第三句，我想抹个零。"
+    ],
+    [
+      "14:01",
+      "裘总",
+      "We’re on a|tight budget.",
+      "钱没带够，*要求带齐了*。",
+      "预算按张算。要求按米算。"
+    ],
+    [
+      "14:02",
+      "裘总",
+      "Any wiggle room?",
+      "你往下挪，*我不动*。",
+      "能动的只剩小数点。"
+    ],
+    [
+      "14:03",
+      "裘总",
+      "Think long-term.",
+      "眼前这单，*先别挣钱*。",
+      "我看得够远了。没看见回款。"
+    ],
+    [
+      "14:04",
+      "裘总",
+      "There’s a much|bigger order coming.",
+      "饼吃多大？*我现画*。",
+      "明年一万份。今年先打八折？"
+    ],
+    [
+      "14:05",
+      "蓝姐",
+      "We can discount|that one.",
+      "那就给*那张饼*打折。",
+      "两张饼在空中握了手。"
+    ]
+  ],
+  "pairs": [
+    [
+      "问余地",
+      "裘总",
+      "Is there any wiggle room on the price?",
+      "价格还有商量的余地吗？",
+      "蓝姐",
+      "At 100 packs, it’s two dollars a pack.",
+      "一百份的话，每份两美元。"
+    ],
+    [
+      "谈条件",
+      "裘总",
+      "Could we get 20% off if we order more next year?",
+      "明年多订，能打八折吗？",
+      "蓝姐",
+      "We can offer that discount on orders of 10,000 packs or more.",
+      "单笔满一万份可以打八折。"
+    ],
+    [
+      "确认本单",
+      "裘总",
+      "So what’s the total for this batch?",
+      "那这批一共多少钱？",
+      "蓝姐",
+      "Two hundred dollars, including delivery to one address.",
+      "两百美元，含送到一个地址的运费。"
+    ]
+  ],
+  "directions": [
+    "裘总把苹果贴纸贴在紫包上，笑着竖起大拇指。加哥脸红，一爪摸向计算器的减号。",
+    "一个小零钱包，一卷落到地上还在滚的工艺清单。加哥踩住末端，脚下正好是烫金样。",
+    "裘总两指比出一条细缝。加哥试着从清单上抽走烫金样，裘总一个指尖稳稳按住。",
+    "裘总把加哥眼前的计算器转向窗外的远山。蓝姐不动声色地把它转回来。",
+    "裘总用笔在空中画出一张巨大的圆饼。加哥两爪捧盘，小狸端着薄荷绿本子认真记尺寸。",
+    "蓝姐用数位笔在半空那张饼上盖了个八折章，桌上本次报价分文未动。裘总一愣，笑着与她击掌。"
+  ],
+  "headline": "客户拿明年的大单砍价。蓝姐把折扣也给到了明年",
+  "lead": "裘总要订一百份活动贴纸，看中了小狸画的蓝领带苹果。她把报价单仔细读了两遍，先挑了整个屋里最容易脸红的加哥下手。",
+  "feature": "从哪一句开始算砍价？",
+  "lesson": "只看 *We love your work.*，裘总是真喜欢，贴纸都上包了。说到 *Any wiggle room?*，就要看看她的指尖按在哪儿。指着单价问，是试探价格能不能商量。指着日期问，是想动交期。至于 *There’s a much bigger order coming.*，加哥听见了一万份，蓝姐听见的是「还没下单」。蓝姐用 *that one* 指回刚提到的那笔大单。她只挪动了一个东西，折扣的生效日期。",
+  "dialogueTitle": "别急着按减号",
+  "intro": "裘总说的明年那笔订单还没定。把这次的报价和下次享受折扣的条件分开讲。",
+  "task": "客户说 *We’re on a tight budget.* 这一次预算确实只有 160 美元。一百份的数量不能动，普通印刷可以省下每份四十美分。给她一个能落地的选项。",
+  "answer": "We can keep all 100 packs within your $160 budget if we use standard printing instead of gold foil. Would that work for you?",
+  "gloss": "把烫金换成普通印刷，一百份就能控制在 160 美元以内。这样可以吗？",
+  "end": "裘总当场付了两百美元。小狸拿着本子问蓝姐，明年那张饼存哪儿。蓝姐说「新建个文件夹，叫『等到账再打开』。」",
+  "question": "听见哪句夸奖，你会默默把计算器拿出来？",
+  "practice": "预算不变，能换哪项工艺？",
+  "tip": "客户说要订一万份，我听见了掌声。蓝姐听见了一个 if。",
+  "tools": [
+    [
+      "We can stay within budget if…",
+      "如果……，我们就能把成本控制在预算内。"
+    ],
+    [
+      "Would that work for you?",
+      "这样您能接受吗？把选择权交还给客户。"
+    ]
+  ],
+  "spot": [
+    1,
+    2
+  ],
+  "middle": [
+    3,
+    4
+  ],
+  "final": [
+    5,
+    6
+  ],
+  "office": "供应商问能否调整交期",
+  "example": [
+    [
+      "Is there any wiggle room on the deadline?",
+      "交期还有商量的余地吗？"
+    ],
+    [
+      "We can give you two more days if that helps.",
+      "如果有帮助，我们可以多给两天。"
+    ]
+  ],
+  "response": [
+    3,
+    "还有商量的余地吗？",
+    "Do you have a target price in mind?",
+    "您有期望的价格吗？"
+  ],
+  "crops": [
+    [
+      0,
+      47,
+      592,
+      414
+    ],
+    [
+      627,
+      32,
+      1254,
+      418
+    ],
+    [
+      0,
+      444,
+      589,
+      812
+    ],
+    [
+      619,
+      428,
+      1254,
+      801
+    ],
+    [
+      0,
+      837,
+      570,
+      1249
+    ],
+    [
+      617,
+      833,
+      1252,
+      1250
+    ]
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>职场英语潜台词 01 · 开会篇</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#073dec;--ink:#141417}
+body{margin:0;display:flex;justify-content:center;flex-wrap:wrap;gap:18px;padding:18px;background:#ddd;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+article{width:540px;height:720px;background:#fffefa;position:relative;flex:none;overflow:hidden}
+header,footer{position:absolute;left:32px;right:32px;display:flex;align-items:center}
+header{height:53px;top:19px;border-bottom:2px solid var(--blue);color:var(--blue);font-size:22px;letter-spacing:1px;font-weight:750;-webkit-text-stroke:.45px}
+header:before{content:'“';font:900 60px/1 Georgia;height:43px;display:inline-block;margin-right:6px}
+header span{margin-left:auto;letter-spacing:0;font:800 16px Arial,sans-serif;-webkit-text-stroke:0}
+header b{font-size:17px;margin-left:9px;letter-spacing:1px}
+section{position:absolute;inset:84px 0 auto;height:196px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1,h2{margin:0;white-space:nowrap;text-align:center}
+h1{font:900 var(--en,57px)/1.05 "Arial Black",sans-serif;letter-spacing:-.052em;color:var(--blue);padding-right:3px}
+h2{font-size:var(--cn,55px);font-weight:800;line-height:1.25;letter-spacing:-.025em;margin-top:11px;-webkit-text-stroke:1.55px;margin-right:-.65em}
+em{font-style:normal;position:relative;isolation:isolate}
+em:after{content:"";position:absolute;bottom:3%;left:-2%;right:-2%;height:32%;background:#ffda38;z-index:-1;transform:rotate(-1.5deg);clip-path:polygon(1% 6%,99% 0,100% 80%,97% 81%,99% 92%,0 100%,1% 66%,0 50%)}
+figure{margin:0;position:absolute;inset:269px 0 84px;display:grid;place-content:center;mix-blend-mode:multiply}
+figure div{width:var(--w,370px);height:calc(var(--w,370px) * var(--ratio));background-image:url(cats.png);background-repeat:no-repeat;background-size:var(--size) auto;background-position:var(--pos);filter:contrast(1.055)}
+footer{bottom:28px;height:47px;border-top:1.5px solid var(--ink);padding-top:10px;font-size:18px;font-weight:600;letter-spacing:.3px}
+time{font:bold 18px Menlo,monospace;color:var(--blue);margin-right:12px}
+small{margin-left:auto;font:700 14px Menlo,monospace;letter-spacing:-.5px}
+@media(max-width:580px){body{padding:0;gap:8px}article{zoom:calc(100vw / 540px)}}
+@media print{body{display:block;background:none;padding:0}article{break-after:page;zoom:1}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:540px 720px;margin:0}}
+</style>
+<body>
+<script>
+// 每行分别为插画编号、英文、中文、时间、旁白、英文字号、中文字号、插画宽度。
+const copy = [
+ [0,'Any questions?','还有谁<em>不想下班</em>？','17:59','周五。手已经搭在门把上了。',57,57,370],
+ [3,'Just one quick<br>question.','我来<em>得罪一下</em>大家。','18:00','入职三天，全组都记住了他。',47,48,394],
+ [2,'A little<br>background first.','先从<em>盘古开天</em>讲起。','18:12','十二分钟了，还没听见问号。',46,48,354],
+ [1,'Are we good?','这回<em>能散了吧</em>？','18:29','全员点头。包括刚睡醒的。',55,58,387],
+ [4,'One last thing.','<em>外套</em>先别穿。','18:30','这是今天第三个「最后」。',58,62,350],
+ [5,'Let’s call it a day.','<em>退朝</em>！','18:46','英语听力从来没这么好过。',49,72,397]
+]
+const crops = [[0,51,498,443],[502,51,522,443],[0,560,499,453],[501,560,523,420],[0,1036,499,484],[506,1040,518,462]]
+copy.forEach(([id,en,cn,time,caption,es,cs,w],i)=>{
+  const [x,y,width,height]=crops[id]
+  const art='--w:'+w+'px;--ratio:'+height/width+';--size:'+102400/width+'%;--pos:'+x/(1024-width)*100+'% '+y/(1536-height)*100+'%'
+  document.body.insertAdjacentHTML('beforeend',`<article>
+    <header>职场英语潜台词<span>VOL. 01</span><b>开会篇</b></header>
+    <section style="--en:${es}px;--cn:${cs}px"><h1 lang="en">${en}</h1><h2>${cn}</h2></section>
+    <figure><div style="${art}"></div></figure>
+    <footer><time>${time}</time>${caption}<small>0${i+1} / 06</small></footer>
+  </article>`)
+})
+</script>
+</body>
+</html>

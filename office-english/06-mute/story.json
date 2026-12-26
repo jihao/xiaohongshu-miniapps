@@ -1,0 +1,171 @@
+{
+  "title": "这句倒是听清了",
+  "topic": "视频会议篇",
+  "links": {
+    "mute": "https://dictionary.cambridge.org/dictionary/english/mute",
+    "unmute": "https://dictionary.cambridge.org/dictionary/english/unmute",
+    "hear": "https://dictionary.cambridge.org/grammar/british-grammar/hear"
+  },
+  "crops": [
+    [
+      0,
+      0,
+      626,
+      417
+    ],
+    [
+      631,
+      0,
+      1254,
+      417
+    ],
+    [
+      0,
+      421,
+      626,
+      829
+    ],
+    [
+      630,
+      421,
+      1254,
+      829
+    ],
+    [
+      0,
+      832,
+      626,
+      1254
+    ],
+    [
+      630,
+      832,
+      1254,
+      1254
+    ]
+  ],
+  "frames": [
+    [
+      "09:00",
+      "加哥",
+      "As you can see…",
+      "这图我*讲透了*。",
+      "一口气讲完三个月的业绩。"
+    ],
+    [
+      "09:08",
+      "小狸",
+      "You’re on mute.",
+      "我演了八分钟*默剧*？",
+      "难怪没人打断我。"
+    ],
+    [
+      "09:09",
+      "加哥",
+      "How about now?",
+      "现在*有声儿*吗？",
+      "这回我把麦点开了。"
+    ],
+    [
+      "09:10",
+      "小狸",
+      "Loud and clear!",
+      "很好，*从头再来*。",
+      "又讲了一遍。终于轮到别人。"
+    ],
+    [
+      "09:19",
+      "加哥",
+      "This could’ve been|an email.",
+      "发封*邮件*不就完了。",
+      "我以为刚才把麦关了。"
+    ],
+    [
+      "09:20",
+      "小狸",
+      "We heard that, too.",
+      "这句倒是*全听清了*。",
+      "拔了电源，忘了电脑有电池。"
+    ]
+  ],
+  "feature": "讲业绩没声，吐槽全场立体声",
+  "lead": "我在屏幕前讲了八分钟，小狸一直冲我挥手。我以为他想发言，还说了三次「等我讲完」。现在想想，那三次他也没听见。",
+  "notes": [
+    [
+      "You’re on mute.",
+      "你的麦克风关着呢。",
+      "on mute 描述静音状态。看到同事嘴在动、麦克风图标上有斜杠，就可以提醒他。只知道自己听不见时，先说 I can’t hear you. 更准确。",
+      "mute"
+    ],
+    [
+      "How about now?",
+      "现在怎么样？",
+      "刚点过 Unmute（取消静音），大家都知道你问声音。要是还在共享屏幕，可以问得更具体。Can you hear me now? 测声音，Can you see my screen? 测画面。",
+      "unmute"
+    ],
+    [
+      "Loud and clear!",
+      "听得很清楚！",
+      "这是在回应声音测试。职场里也有人用它表示「明白了」。加哥第五格那句 could’ve been 是 could have been 的缩写，他觉得这场会本可以用邮件解决。"
+    ]
+  ],
+  "swap": "提醒对方开麦，直接说 Could you unmute yourself?（能开一下麦吗？）如果是自己忘了开，说 Sorry, I was on mute. 然后接着讲。",
+  "dialogueTitle": "把丢掉的八分钟补回来",
+  "intro": "两人轮流扮演主持人和汇报人。先提醒开麦，再测试声音，最后说清从哪儿接着讲。别让加哥从公司成立那一年重新开始。",
+  "pairs": [
+    [
+      "先确认问题",
+      "小狸",
+      "I can see your slides, but I can’t hear you.",
+      "幻灯片看得见，但我听不见你说话。",
+      "加哥",
+      "Oops, I was on mute. How about now?",
+      "哎呀，我刚才静音了。现在呢？"
+    ],
+    [
+      "找出需要重讲的部分",
+      "小狸",
+      "Loud and clear! Could you go back one slide?",
+      "听得很清楚！能退回上一页吗？",
+      "加哥",
+      "Sure. Did you catch the sales figures?",
+      "行。刚才的销售数据听到了吗？"
+    ],
+    [
+      "只补缺的那一句",
+      "小狸",
+      "I missed the last number. Could you repeat it?",
+      "最后那个数字没听见。能重复一下吗？",
+      "加哥",
+      "We sold 800 units in March.",
+      "三月份我们卖了八百件。"
+    ]
+  ],
+  "tip": "catch 在这里表示听清。没听清哪一段，直接说 I missed the last number. 比一个 Pardon? 更能防止加哥从第一页重播。",
+  "practice": "听不见，还是没在听？",
+  "tools": [
+    [
+      "Can you hear me?",
+      "你听得见我吗？hear 关注声音有没有传到对方耳朵里。开会试音时，问这一句就行。",
+      "hear"
+    ],
+    [
+      "Are you listening to me?",
+      "你在听我说话吗？listen to 强调有没有留心听。尤其是重读 me 的时候，听起来可能像在质问对方是否走神。",
+      "hear"
+    ]
+  ],
+  "task": "你是主持人。蓝姐的画面正常，麦克风图标上有条斜杠。请她开麦，再请她重复一下最后那个日期。",
+  "answer": "I can see you, but I think you’re on mute. Could you unmute yourself and repeat that last date?",
+  "gloss": "我能看见你，不过你好像静音了。能开一下麦，再说一遍最后那个日期吗？",
+  "extra": "轮到自己闭麦，可以说 I’ll mute myself while you present.（你演示的时候我先把麦关了。）说完请亲手点一下。",
+  "end": "橘总发来一句 Agreed.（同意。）紧接着，下周例会从日历里消失了。小狸发来私信「加哥，这次换我背你下楼。」",
+  "spot": [
+    1,
+    2
+  ],
+  "middle": [
+    3
+  ],
+  "no": "06"
+}

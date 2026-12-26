@@ -1,0 +1,177 @@
+{
+  "edition": 3,
+  "no": "21",
+  "title": "谁给「改天」排了班？",
+  "topic": "商务邀约篇",
+  "frames": [
+    [
+      "10:00",
+      "裘总",
+      "Come by sometime.",
+      "此处该说*好好好*。",
+      "这句后面一般是再见。"
+    ],
+    [
+      "10:01",
+      "加哥",
+      "We’d love to.",
+      "一定，一定。*日期待定*。",
+      "双方礼数周全，即将散会。"
+    ],
+    [
+      "10:02",
+      "小狸",
+      "How about Tuesday?",
+      "谁给*改天*排了班？",
+      "新人不知道这段不用接。"
+    ],
+    [
+      "10:03",
+      "裘总",
+      "Tuesday works.",
+      "坏了，*两边都当真*。",
+      "她还发来一间会议室。"
+    ],
+    [
+      "10:04",
+      "小狸",
+      "Which location?",
+      "再问就得*买车票*了。",
+      "总店走五分钟。分店得看地图。"
+    ],
+    [
+      "10:05",
+      "裘总",
+      "Our seaside branch.",
+      "一句客套，*往返六小时*。",
+      "我就多说了句「一定」。"
+    ]
+  ],
+  "pairs": [
+    [
+      "约时段",
+      "加哥",
+      "Would Tuesday afternoon suit you?",
+      "下周二下午您方便吗？",
+      "裘总",
+      "Yes. How about two?",
+      "方便，两点怎么样？"
+    ],
+    [
+      "核地点",
+      "加哥",
+      "Shall we meet at your seaside branch?",
+      "我们在海边分店见吗？",
+      "裘总",
+      "Yes, in the upstairs showroom.",
+      "对，在楼上的展示厅。"
+    ],
+    [
+      "定同行人",
+      "加哥",
+      "May I bring Li along?",
+      "我可以带小狸一起去吗？",
+      "裘总",
+      "Please do. He designed the dial.",
+      "务必带上他，转盘是他设计的。"
+    ]
+  ],
+  "directions": [
+    "裘总转着旧苹果杯，朝镜头招招爪。加哥一听到 sometime 就开始合桌历。",
+    "加哥笑着挥爪，黑公文包咔哒落锁。小狸从画面外举起薄荷绿本子。",
+    "小狸把薄荷绿本子摊在镜头前，爪尖按着下周二。",
+    "裘总把笔尖按在下周二。加哥挥别的爪子悬在空中，公文包锁弹开。",
+    "小狸展开地图。总店离办公室一条街，另一枚定位点靠着海边。",
+    "裘总把两位参会人的头像拖进邀请。加哥捏着两张行李牌，小狸高高兴兴往包上挂。"
+  ],
+  "headline": "客户说改天来坐坐，我说一定。新人问，下周二几点？",
+  "lead": "快散会了，裘总想请师徒俩去海边分店演示新杯子。加哥拿出练了十年的告别术。小狸刚学会用共享日历。",
+  "feature": "改天，哪一步才算约上？",
+  "lesson": "*Come by sometime.* 可能是真邀请，也可能是一句友好的道别。*We’d love to.* 表达意愿。小狸报了星期二，对方说 *Tuesday works.*，才定下哪天方便。时间、地点还得继续谈。*Sometime* 是某个时候，*sometimes* 是有时候。加哥的记法是 *We sometimes meet for coffee.* 我们有时见面喝咖啡。*Let’s have coffee sometime.* 改天喝咖啡。",
+  "dialogueTitle": "把行程写进邀请函",
+  "intro": "这次加哥主动接棒，把日期落实到时段、地点和参会人。",
+  "task": "客户说找时间到你们工作室看看。邀请她下周四上午十点来，再问她是否需要路线图。",
+  "answer": "Would you like to visit our studio next Thursday at ten in the morning? Shall I send you a map?",
+  "gloss": "下周四上午十点，您愿意来我们工作室看看吗？需要我发张地图吗？",
+  "end": "我跟大白说改天请他吃饭。他把手机递给小狸。「劳驾，帮我也约个真的。」",
+  "question": "你说的「改天」里，哪一次真的见上了？",
+  "office": "对方说「找时间聊聊」",
+  "example": [
+    [
+      "Would next week work, or should I check back later?",
+      "下周合适吗，还是我过阵子再问？"
+    ],
+    [
+      "Let’s do next week. I’m free Wednesday morning.",
+      "就下周吧，我周三上午有空。"
+    ]
+  ],
+  "practice": "把「改天」约成一次见面",
+  "tip": "现在小狸不在场，我也不敢随便说改天了。他给我开了日历共享。",
+  "tools": [
+    [
+      "Would Thursday at ten work for you?",
+      "周四十点方便吗？给一个具体时间，对方也好另提时间。"
+    ],
+    [
+      "Shall I send you directions?",
+      "要我把路线发给您吗？directions 在这里说的是怎么走。"
+    ]
+  ],
+  "spot": [
+    1,
+    2
+  ],
+  "middle": [
+    3,
+    4
+  ],
+  "final": [
+    5,
+    6
+  ],
+  "response": [
+    1,
+    "有空来坐坐。",
+    "We’d love to. Would next week be a good time?",
+    "我们很乐意去。下周您方便吗？"
+  ],
+  "crops": [
+    [
+      0,
+      30,
+      607,
+      402
+    ],
+    [
+      647,
+      29,
+      1254,
+      398
+    ],
+    [
+      3,
+      437,
+      610,
+      826
+    ],
+    [
+      626,
+      432,
+      1254,
+      825
+    ],
+    [
+      2,
+      859,
+      599,
+      1251
+    ],
+    [
+      599,
+      849,
+      1254,
+      1251
+    ]
+  ]
+}
