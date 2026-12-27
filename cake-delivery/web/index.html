@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>蛋糕派送员 · 甜蜜旅程 V1.3</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./club.css">
+</head>
+<body>
+<main id="game" aria-label="蛋糕派送员">
+  <canvas id="scene" aria-label="蛋糕派送。摇杆左右转向，上推加速，下拉刹车。"></canvas>
+  <button id="sound" class="round" aria-label="关闭音效">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15H10L19 7V33L10 25H4Z" fill="currentColor" stroke-width="3"/><path id="waves" d="M25 14Q31 20 25 26M30 9Q40 20 30 31"/><path id="mute" d="M25 15L35 25M25 25L35 15"/></svg>
+  </button>
+  <audio id="theme" src="./seabreeze.mp3" preload="auto"></audio>
+  <button id="music" class="round" aria-label="关闭配乐" aria-pressed="true">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M13 29V10L32 6V25M13 16L32 12"/>
+      <g fill="currentColor" stroke="none"><ellipse cx="9" cy="30" rx="6.2" ry="5"/><ellipse cx="28" cy="26" rx="6.2" ry="5"/></g>
+      <path class="slash" d="M5 4L36 36"/>
+    </svg>
+  </button>
+  <button id="help" class="round" aria-label="驾驶指南" hidden>?</button>
+  <button id="pause" class="round" aria-label="暂停" hidden>Ⅱ</button>
+  <button id="orders" hidden><span id="selected"></span><b>选关 ›</b></button>
+  <nav id="hub" hidden>
+    <button id="garageBtn"><svg viewBox="0 0 40 40"><path d="M5 21L10 10H30L35 21V33H5ZM5 21H35M11 27H14M26 27H29M9 33V36M31 33V36"/></svg>车库</button>
+    <button id="dailyBtn"><svg viewBox="0 0 40 40"><path d="M7 36V5M8 8Q16 3 22 8T35 8V26Q30 31 22 26T8 26Z"/></svg>每日挑战</button>
+    <button id="rankBtn"><svg viewBox="0 0 40 40"><path d="M10 6H30V15C30 31 10 31 10 15ZM10 10H4Q4 21 12 21M30 10H36Q36 21 28 21M20 27V35M12 35H28"/></svg>总分榜</button>
+  </nav>
+  <button id="boost" hidden>氮气 ×2</button>
+  <div id="hint">左右转向 · 上推加速 · 下拉刹车</div>
+  <button id="action" disabled>准备中</button>
+  <button id="reset" hidden>重新出发</button>
+  <button id="next" hidden>下一关</button>
+  <button id="card" hidden>纪念卡</button>
+  <button id="afterRank" hidden>总分榜</button>
+  <button id="prize" hidden></button>
+  <button id="trip" aria-haspopup="dialog" hidden>
+    <span>刹车 <b></b> 次</span><span>漂移 <b></b> 秒</span><span>颠簸 <b></b> 次</span><i>›</i>
+  </button>
+  <div id="saved" hidden></div>
+  <section id="tripDetails" class="shade" role="dialog" aria-modal="true" aria-label="驾驶报告" hidden>
+    <div class="paper">
+      <div class="ribbon">驾驶报告</div>
+      <h1 id="tripTitle"></h1>
+      <div id="tripOrder"></div>
+      <div id="tripGrid"></div>
+      <p id="tripAdvice"></p>
+      <div id="tripNote">漂移时长按弯道和车速估算。颠簸包含碰撞。</div>
+      <button id="closeTrip">返回结算</button>
+    </div>
+  </section>
+  <section id="chapter" class="shade" aria-label="选关" hidden>
+    <div class="paper">
+      <button id="back" aria-label="返回">×</button>
+      <button class="ribbon" id="badge">旅程进度 ›</button>
+      <div id="tabs" aria-label="选择章节"></div>
+      <h1 id="title">阳光海岸</h1>
+      <div id="total"></div>
+      <div id="list"></div>
+      <button id="album">最佳相册</button>
+      <div id="storage"></div>
+    </div>
+  </section>
+  <section id="fork" class="shade" aria-label="选择路线" hidden>
+    <div class="paper">
+      <div class="ribbon" id="destination"></div>
+      <h1>走哪条路？</h1>
+      <div id="cold"></div>
+      <div id="routes"></div>
+      <div class="note">选路时暂停计时</div>
+    </div>
+  </section>
+  <section id="guide" class="shade" aria-label="驾驶指南" hidden>
+    <div class="paper">
+      <div class="ribbon">驾驶指南</div>
+      <h1>把蛋糕稳稳送到</h1>
+      <p><b>↕</b>松手自动开。上推加速，下拉刹车，弯前减到约 29 km/h。</p>
+      <p><b>↔</b>左右跟着绿标走，斜下推可以同时刹车和转向。</p>
+      <p><b>↙</b>施工时向左下推，绕过围挡再松手。遇到来车，留在右侧车道。</p>
+      <p><b>❄</b>雪地提前 25 米刹车。遇到横风时，按箭头方向修正。</p>
+      <p><b>★</b>以 60 km/h 或更高速度过星门，冰袋多保冷 3 秒。</p>
+      <p><b>♡</b>保冷结束后奶油会融化。尽量别让装饰移位，90 分拿五星。</p>
+      <button id="gotIt">知道了</button>
+    </div>
+  </section>
+  <section id="progress" class="shade" aria-label="旅程进度" hidden>
+    <div class="paper">
+      <div class="ribbon">甜蜜旅程</div>
+      <h1 id="honor"></h1>
+      <div id="summary"></div>
+      <div id="stamps"></div>
+      <button id="resumeOrder"></button>
+      <button id="closeProgress">返回选关</button>
+    </div>
+  </section>
+  <section class="shade" id="garage" hidden aria-label="甜蜜车库">
+    <div class="folio">
+      <button class="exit" aria-label="关闭车库">×</button>
+      <h1>车库</h1>
+      <div id="owned"></div>
+      <div id="stage">
+        <canvas id="model" width="760" height="366" aria-label="拖动车辆旋转查看"></canvas>
+        <div id="spin">↔ 拖动看车</div>
+      </div>
+      <div id="carStrip"></div>
+      <div class="carInfo"><h2 id="carName"></h2><span id="topSpeed"></span></div>
+      <div id="perk"></div>
+      <div class="buttons"><button id="gold" hidden>黄金涂装</button><button id="equip" class="primary"></button></div>
+    </div>
+  </section>
+  <section class="shade" id="race" hidden aria-label="每日挑战">
+    <div class="folio">
+      <button class="exit" aria-label="关闭每日挑战">×</button>
+      <h1>每日挑战</h1>
+      <div class="preview"><canvas id="dailyCar" width="354" height="270"></canvas><canvas id="dailyCake" width="270" height="270"></canvas></div>
+      <h2 id="course"></h2><div id="spec"></div>
+      <div id="dailyBest"></div>
+      <div class="buttons"><button id="goRace" class="primary">开始挑战</button></div>
+    </div>
+  </section>
+  <section class="shade" id="boards" hidden aria-label="总分榜">
+    <div class="folio">
+      <button class="exit" aria-label="关闭成绩">×</button>
+      <h1>总分榜</h1>
+      <div id="myScore">
+        <div>我的总分<strong id="totalScore"></strong></div>
+        <div>已送达<strong id="completed"></strong></div>
+      </div>
+      <p id="rule"></p>
+      <div id="boardMessage" role="status"></div>
+      <div id="leaders" tabindex="0" aria-label="玩家总分排名"></div>
+      <div class="buttons"><button id="submit" class="primary" hidden>公开上榜</button></div>
+    </div>
+  </section>
+  <section id="postcard" class="shade" aria-label="派送纪念卡" hidden>
+    <div class="cardBody">
+      <canvas id="print" width="911" height="1190" aria-label="本次派送前后对比"></canvas>
+      <div id="cardMessage" role="status"></div>
+      <div class="buttons"><button id="closeCard">返回</button><button id="invite">挑战卡</button><button id="saveCard">保存相册</button></div>
+      <div class="buttons" id="shareActions"><button id="shareImage">分享图片</button><button id="shareGame">邀请玩</button><button id="postNote">发笔记</button></div>
+    </div>
+  </section>
+  <section id="unlock" class="shade" hidden aria-label="解锁奖励">
+    <div class="folio">
+      <h1 id="winTitle">新车入库！</h1>
+      <div class="reveal"><canvas id="gift" width="600" height="360"></canvas><div class="door">★</div></div>
+      <h2 id="won"></h2><p id="wonTip"></p>
+      <div class="buttons"><button id="dismiss">看成绩</button><button id="tryCar" class="primary">立即试驾</button></div>
+    </div>
+  </section>
+  <div id="status" role="status"></div>
+</main>
+<script src="./drive.js"></script>
+<script src="./records.js"></script>
+<script src="./paint.js"></script>
+<script src="./social.js"></script>
+<script src="./club.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

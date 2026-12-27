@@ -1,0 +1,75 @@
+.shade {z-index:1}
+#hint {top:40%;bottom:auto;left:12%;width:76%;height:3.35%;display:flex;align-items:center;justify-content:center;background:#123e40ea;font-size:.73em;border-radius:0 0 1em 1em;color:#fff2cc}
+#hub {position:absolute;top:78.15%;left:5%;width:90%;height:6.1%;display:flex;justify-content:space-between}
+#card,#afterRank,#prize,#boost {border:.13em solid #ffe6ac;box-shadow:0 .13em #94563c,0 .24em .38em #082e327a;border-radius:2em;background:linear-gradient(#fffceb,#ffe2a4);color:#66371f}
+#hub button {position:relative;display:flex;align-items:center;justify-content:center;width:30%;background:none;color:#fff1cd;font-size:.89em}
+#hub #rankBtn:before {content:"";position:absolute;left:0;height:40%;border-left:1px solid #f9d89061}
+#hub svg {width:1.2em;height:1.2em;margin-right:.33em;color:#ffcc76}
+#hub #dailyBtn {width:40%}
+#hub #garageBtn {align-self:center;height:88%;border-radius:2em;border:.11em solid #fff0b0;background:linear-gradient(#ffe69c,#ffba42);color:#612e16;font-size:1.02em;letter-spacing:.06em;box-shadow:inset 0 .1em #fff7c6,0 .13em #ac561e,0 .24em .34em #07282988}
+#hub #garageBtn svg {color:#8e3f19;margin-right:.22em}
+#boost {right:4%;top:69.4%;width:27%;height:5.6%;color:white;background:linear-gradient(#a272f5,#6135af);font-size:.85em}
+#boost:disabled {color:#ddd0ff;background:#55447c}
+#card,#afterRank {left:20%;top:8%;width:29%;height:5.3%;font-size:.86em}
+#afterRank {left:51%}
+#prize {left:18%;width:64%;top:14.4%;height:4.75%;font-size:.74em;color:#fff2cc;background:#155a56}
+.folio {position:relative;width:92%;background:linear-gradient(#ffe3b2,#fff9e9 19%,#ffecc6);border:.16em solid #773b23;border-radius:1.55em;color:#5e2e18;padding:1.1em .79em .9em;box-shadow:inset 0 0 0 .17em #fff8da,inset 0 0 0 .26em #eeba79,0 .4em 1em #2420179c}
+.folio button,.buttons button {position:relative}
+.folio .exit {position:absolute;right:.7em;top:.67em;background:#fff8dc;color:#943f27;border-radius:50%;width:1.65em;height:1.65em;font:bold 1.14em Arial;box-shadow:0 .11em #d79d6b}
+.folio h1 {font-size:1.38em;line-height:1.35}
+.folio h2 {font-size:1.16em;margin:.48em 0 .18em}
+.folio p,#topSpeed,#spec,#boardMessage {font-weight:bold;font-size:.76em;line-height:1.48;margin:.35em 0;color:#20675e}
+.folio p {font-size:.74em;color:#815035;margin:.83em 0}
+.buttons {display:flex;justify-content:center;align-items:center;margin-top:.58em}
+.buttons button,.cardBody .buttons #saveCard {flex:1;min-height:2.64em;margin:.12em .21em;border-radius:2em;background:linear-gradient(#2b8075,#185650);box-shadow:0 .17em #103f3e;color:#fffbdf;font-size:.88em;white-space:nowrap}
+.buttons .primary,.cardBody .buttons #saveCard {background:linear-gradient(#ff8961,#ed4635);box-shadow:0 .17em #b83825}
+.buttons button:disabled {color:#fff5d4;background:#96775e;box-shadow:0 .17em #604632}
+#stage {position:relative;overflow:hidden;margin-top:.55em;height:9.9em;border:.12em solid #ce8958;border-radius:1em;background:linear-gradient(180deg,#15656533 20%,#215b6533 59%,#e4b579 60%,#bf7446 100%),url(./coast.jpg) center top/100% auto}
+#stage:before {content:"";display:block;height:1.35em;background:repeating-linear-gradient(90deg,#eb5b49 0,#eb5b49 1.1em,#fff2ce 1.1em,#fff2ce 2.2em);box-shadow:0 .2em .3em #4f322957;border-radius:0 0 .5em .5em}
+#stage:after {content:"";position:absolute;top:60%;left:11%;width:78%;height:23%;border-radius:50%;background:radial-gradient(#936140 3%,#edbe88 58%,#ffebc3 68%);box-shadow:0 .31em #994d2e}
+#model {position:absolute;top:9%;height:72%;left:6%;width:88%;z-index:1;cursor:grab}
+#owned {position:absolute;top:1.47em;left:1.35em;font-size:.84em;color:#925322}
+#spin {position:absolute;bottom:.55em;right:1em;color:#fff9de;font-size:.64em;text-shadow:0 .06em .18em #703417;pointer-events:none}
+#carStrip {display:flex;justify-content:space-between;margin-top:.56em}
+#carStrip button {width:13.6%;height:2.26em;background:#fffbec;border:.09em solid #e3bb83;border-radius:.55em;padding:.08em}
+#carStrip [aria-pressed=true] {border-color:#2d7465;background:#d4f5e2;box-shadow:0 .1em #2d7465}
+.locked canvas {opacity:.58}
+.locked:after {content:"";position:absolute;right:.14em;bottom:.16em;width:.47em;height:.37em;border-radius:.09em;background:#804733}
+.locked:before {content:"";position:absolute;right:.2em;bottom:.39em;border:.08em solid #804733;border-radius:.28em;width:.19em;height:.28em;z-index:2}
+.carInfo {display:flex;align-items:baseline;justify-content:center;gap:.55em;margin-top:.8em}
+.carInfo #carName {margin:0;font-size:1.12em}
+#perk,#dailyBest {font-size:.78em;line-height:1.6;color:#875236;margin:.28em auto .9em}
+#garage .buttons #gold {flex:.65;background:#ffda76;color:#7d4219;box-shadow:0 .15em #b87728}
+#garage .buttons,#race .buttons,#boards .buttons {width:91%;margin:.8em auto .24em}
+.preview {display:flex;align-items:center;justify-content:center;background:linear-gradient(#e1f2dc,#f9dc9b);border-radius:1em;margin:.7em 0;padding:.65em}
+#dailyCar {width:53%;height:auto}
+#dailyCake {width:39%;height:auto;border-radius:.85em}
+#race #course {font-size:1.08em}
+#myScore {display:flex;align-items:center;margin:.9em .3em 0;padding:.7em 0;background:linear-gradient(120deg,#206e66,#114c48);color:#fff6d6;border-radius:1em;font-size:.8em}
+#myScore div {flex:1}
+#myScore div+div {border-left:1px solid #fff4c147}
+#myScore strong {display:block;color:#ffda82;font-size:1.7em;line-height:1.3;font-variant-numeric:tabular-nums}
+#boards #rule {margin:.68em 0}
+#boardMessage {margin:.75em auto}
+#boardMessage:empty {display:none}
+#leaders {font-size:.81em;max-height:15em;scroll-snap-type:y proximity;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;margin-top:.45em;scrollbar-width:thin;scrollbar-color:#d9af75 transparent}
+#leaders::-webkit-scrollbar {width:4px}
+#leaders::-webkit-scrollbar-thumb {background:#dbb776;border-radius:2em}
+#leaders div {display:flex;align-items:center;scroll-snap-align:start;height:3em;padding:0 .62em;color:#874124;border-bottom:1px dashed #dfc69c}
+#leaders span {flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:0 .6em}
+#leaders strong {font-size:.92em;color:#1a6158}
+#postcard .buttons {margin:.35em auto}
+#postcard .buttons button {font-size:.76em}
+.reveal {position:relative;overflow:hidden;background:radial-gradient(#ffffcf,#ffd274);margin:.7em auto;border-radius:1em}
+#gift {width:100%;height:auto;animation:driveIn .95s ease-out}
+.door {position:absolute;top:0;bottom:0;width:100%;background:repeating-linear-gradient(#327d71 0,#327d71 .39em,#1f5e58 .4em,#1f5e58 .48em);transform:translateY(-105%);animation:openDoor .72s ease-in;font-size:2em;line-height:5;color:#ffdb79}
+#unlock .reveal:after {content:"✦　✧　★　✦　✧　✦　★";color:#fff;position:absolute;top:6%;left:0;right:0;text-shadow:0 .1em #ef8833;animation:shower 1.7s ease-out}
+@keyframes openDoor {from {transform:translateY(0)}}
+@keyframes driveIn {from {transform:scale(.3) translateY(-40%)}}
+@keyframes shower {from {transform:translateY(-200%)} 90% {transform:translateY(740%) rotate(18deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.door,#gift,#unlock .reveal:after {animation:none}}
+
+#leaders b {width:1.8em;line-height:1.8;border-radius:50%;font-size:.9em}
+#leaders .place1 {background:#ffc747;color:#733c11}
+#leaders .place2 {background:#d8e4e8;color:#3c5660}
+#leaders .place3 {background:#f6ba8c;color:#7c3e26}
