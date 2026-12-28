@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>今天偷偷吃什么</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="awning" aria-hidden="true"></div>
+<div id="tablecloth" aria-hidden="true"></div>
+<div id="screen">
+<main id="game" class="ready" aria-label="今天偷偷吃什么">
+  <header>
+    <div id="brand"><span class="snack toast"></span><h1>今天偷偷吃什么</h1></div>
+    <div id="stats" hidden>
+      <div class="tag"><i id="clock"></i><strong id="time">30</strong>秒</div>
+      <div class="tag"><i class="snack egg"></i><strong id="score">0</strong>分</div>
+    </div>
+    <button class="round" id="sound" aria-label="关闭音效">
+      <svg viewBox="0 0 48 48"><path fill="currentColor" stroke-width="3" d="M6 18h7L24 8v32L13 30H6Z"/><path id="on" d="M31 16q8 8 0 16M37 10q13 14 0 28"/><path id="off" d="m32 18 10 12m0-12L32 30"/></svg>
+    </button>
+    <button class="round" id="pause" aria-label="暂停" hidden>
+      <svg viewBox="0 0 48 48"><path stroke-width="9" d="M16 11v26M32 11v26"/></svg>
+    </button>
+  </header>
+  <div id="scene">
+    <canvas id="art" width="1024" height="1200" aria-label="橘猫在早餐店打工，身后是暹罗猫老板"></canvas>
+    <div id="bubble">老板在忙</div>
+    <div id="alert"></div>
+    <div id="pop" hidden></div>
+    <button id="choose" hidden>早餐店</button>
+    <button id="action" hidden><i class="snack"></i><span id="task"></span><i id="meter"></i><i id="gauge" hidden></i></button>
+  </div>
+  <section id="deck">
+    <div id="hint"><span id="msg">长按偷吃，老板回头前松手！</span><i></i></div>
+    <div id="controls">
+      <button class="eat" id="small" aria-label="长按小口吃">
+        <span class="snack egg"></span><b id="littleName">小口吃</b><small><em id="value">+1</em> 咽得快</small>
+      </button>
+      <button class="eat" id="large" aria-label="长按大口吃">
+        <span class="snack toast"></span><b id="bigName">大口吃</b><small><em id="points">+3</em> 咽得慢</small>
+      </button>
+    </div>
+    <div id="footer">坚持 30 秒下班 · 挑战 60 分</div>
+  </section>
+  <section id="menu" hidden aria-label="选择店铺">
+    <nav aria-label="选关"><button id="street">美食街 · 1–5 关</button><button id="market">夜猫街 · 6–10 关</button></nav>
+    <div id="shops"></div>
+    <div id="overview">
+      <div><i class="paw"></i> <span id="collection"></span> · <span id="passed"></span></div>
+      <button id="openRanks"><i class="snack feast"></i>总分 <b id="sum">0</b> <span id="standingLink"></span></button>
+    </div>
+  </section>
+  <div id="shade" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="title">
+      <div class="portrait"></div>
+      <div id="receipt" hidden>
+        <div id="shopName"></div>
+        <canvas id="photo" width="440" height="440"></canvas>
+        <div id="tally"><b id="total"></b><div id="reason"></div></div>
+      </div>
+      <h2 id="title"></h2>
+      <div id="detail"></div>
+      <div id="record"></div>
+      <button id="reportRanks" hidden></button>
+      <div id="endActions">
+        <button id="again"></button>
+        <button id="makeNote" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 15h8l4-6h14l4 6h8v25H5Z"/><circle cx="24" cy="27" r="8"/></svg>一键生成笔记</button>
+      </div>
+      <div id="links"><button id="retry">再玩本关</button><button id="peekNote" hidden>预览图文</button><button id="back">换家店</button></div>
+    </section>
+  </div>
+  <section id="notePanel" hidden role="dialog" aria-modal="true" aria-labelledby="noteHeading">
+    <div id="notePaper">
+      <div id="noteHead"><h2 id="noteHeading">我的偷吃笔记</h2><button id="closeNote" aria-label="返回结算">×</button></div>
+      <img id="noteImage" alt="">
+      <textarea id="noteCopy" readonly aria-label="笔记标题和正文"></textarea>
+      <div id="noteHint" role="status"></div>
+      <div id="noteTools"><button id="copyNote">复制文案</button><a id="saveNote" download="今天偷偷吃什么.jpg">保存图片</a><button id="openNote">去写笔记</button></div>
+    </div>
+  </section>
+  <section id="rankPanel" hidden role="dialog" aria-modal="true" aria-labelledby="rankTitle">
+    <div id="rankPaper">
+      <div class="rankHead"><button id="closeRanks">‹ 返回</button><h2 id="rankTitle"></h2><button id="rankToggle"></button></div>
+      <div id="rankHero"><i class="snack feast"></i><div>我的总分 <strong id="rankScore"></strong><div id="rankStatus"></div></div></div>
+      <div id="rankRows" aria-live="polite"></div>
+      <div id="rankPager"><button id="prevRanks">上一页</button><span id="rankPage"></span><button id="nextRanks">下一页</button></div>
+      <p id="rankNote"></p><button id="publish" hidden></button>
+    </div>
+  </section>
+  <div id="saveNotice" role="status" hidden></div>
+</main>
+</div>
+<script src="shops.js"></script>
+<script src="special.js"></script>
+<script src="voices.js"></script>
+<script src="shift.js"></script>
+<script src="scuffle.js"></script>
+<script src="work.js"></script>
+<script src="ladder.js"></script>
+<script src="standings.js"></script>
+<script src="note.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
