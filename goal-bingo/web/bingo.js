@@ -12,6 +12,35 @@ const Bingo = (() => {
     return {done:state.goals.filter(g=>g.progress===100).length,
       wins:lines.filter(line=>line.every(lit))};
   }
+  // Only use what is already visible on the board. Never quote check-ins or reviews.
+  function note(state) {
+    const {done,wins}=stats(state);
+    const active=state.goals.filter(g=>g.progress>0 && g.progress<100)
+      .sort((a,b)=>b.progress-a.progress)[0];
+    const next=nextGoal(state);
+    let title,body;
+    if(done===9) {
+      title='2027，九格全亮了！';
+      body='9 件想做的事，真的一件件做完了。\n从第一格到第九格，一共连成了 8 条线。想把这张图留给当初写下目标的自己。';
+    } else if(wins.length) {
+      title=wins.length===1?'2027，解锁第一个Bingo！':'我的2027，连成了'+wins.length+'条线！';
+      const trio=wins[0].map(i=>'「'+state.goals[i].name+'」').join('、');
+      body=trio+'，这三件事刚好排成一条线！\n9 个目标已经点亮了 '+done+' 格，连成了 '+wins.length+' 条线。\n'+
+        (next!==undefined?'接下来想试试「'+state.goals[next].name+'」，完成它就能再连一条线。':'剩下的 '+(9-done)+' 格慢慢来，看看下一条线会从哪里冒出来。');
+    } else if(done) {
+      title='2027目标卡，点亮了'+done+'格';
+      body='给 2027 列了 9 个目标，已经点亮了 '+done+' 格。\n'+
+        (next!==undefined?'再完成「'+state.goals[next].name+'」，就能拿到第一个 Bingo 了！':'「'+state.goals.find(g=>g.progress===100).name+'」这一格，终于可以打勾啦。');
+    } else if(active) {
+      title='我的2027目标卡开始动了';
+      body='第一格还没亮，但「'+active.name+'」已经走到 '+active.progress+'% 了。\n先把今天的进度存下来，下次翻到这张图，就知道自己又走了多远。';
+    } else {
+      title='把2027想做的事填进九宫格';
+      body='给自己做了一张 2027 年度目标卡。完成一件就点亮一格，横着、竖着、斜着都能连线。\n先把这张图存个档，年底再回来看看，我会连成几条线？';
+    }
+    const content=body+'\n\n用「2027目标Bingo」做了这张卡。你最想先点亮哪一格？\n#2027目标Bingo #年度目标';
+    return {title,content};
+  }
   function dateKey(d) {
     const pad = n=>('0'+n).slice(-2);
     return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
@@ -70,6 +99,6 @@ const Bingo = (() => {
       throw Error('无法识别存档');
     return s;
   }
-  return {create,stats,icons,dateKey,period,checkIn,edit,lastPlan,nextGoal,restore};
+  return {create,stats,note,icons,dateKey,period,checkIn,edit,lastPlan,nextGoal,restore};
 })();
 if (typeof module!=='undefined') module.exports=Bingo;

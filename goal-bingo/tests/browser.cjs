@@ -18,9 +18,14 @@ const url=pathToFileURL(path.resolve(__dirname,'../web/index.html')).href;
   const load=async()=>{await page.goto(url);await page.waitForSelector('.tile');assert.equal(page.url(),url);assert.equal(await page.title(),'2027 目标 Bingo');};
   await load();
   assert.match(await content('#status'),/仅本次/);
+  assert.equal(await content('#poster'),'写笔记');
   await click('#poster');
   await page.waitForSelector('#picture:not([hidden])');
+  await page.locator('#picture').evaluate(im=>im.decode());
   assert.equal(await page.locator('#picture').evaluate(im=>im.naturalWidth),1080);
+  assert.match(await content('#noteTitle'),/九宫格/);
+  assert.match(await content('#noteStatus'),/浏览器仅预览/);
+  await snap('draft');
   await click('#close');
   for(const [width,height] of [[320,568],[390,480],[1280,900],[390,844]]) {
     await page.setViewportSize({width,height});
@@ -33,7 +38,12 @@ const url=pathToFileURL(path.resolve(__dirname,'../web/index.html')).href;
   await page.exposeFunction('readGoals',()=>{store.reads++;return store.raw;});
   await page.exposeFunction('writeGoals',data=>{store.writes++;store.raw=data;});
   await page.addInitScript(()=>{
+    window.drafts=[];
     window.xhs={launchOptions:{miniToolEnv:{buildVersion:9560001}},miniTool:{
+      postNote:async data=>{
+        window.drafts.push(data);
+        if (window.drafts.length===1) throw Error('cancel');
+      },
       getStorage:async()=>({data:await window.readGoals()}),
       setStorage:async({data})=>window.writeGoals(data),
       saveMediaToPhotosAlbum:async({items})=>({results:[{errCode:items[0].filePath.startsWith('data:image/jpeg')?0:1}]})
@@ -46,6 +56,8 @@ const url=pathToFileURL(path.resolve(__dirname,'../web/index.html')).href;
   await click('#icons button:last-child');
   await page.fill('#name','学会自己做一顿好吃的晚饭');
   await click('#apply');await click('#poster');
+  assert.equal(await page.evaluate(()=>window.drafts.length),0);
+  assert.equal(await content('#poster'),'写笔记');
   await click('.tile');await click('.ticks button:nth-child(2)');
   await page.fill('#note','学会了做蛋炒饭');await snap('progress');await click('#record');
   assert.equal(await content('.tile em'),'25%');
@@ -56,6 +68,18 @@ const url=pathToFileURL(path.resolve(__dirname,'../web/index.html')).href;
   assert.equal(await content('#wins'),'1 / 8');
   await page.waitForTimeout(2500);await snap('bingo');
   await click('#poster');await page.waitForSelector('#picture:not([hidden])');await snap('poster');
+  assert.match(await content('#noteStatus'),/重新打开/);
+  await click('#retry');
+  const notes=await page.evaluate(()=>window.drafts);
+  assert.equal(notes.length,2);
+  assert.deepEqual(notes[0],notes[1]);
+  assert.equal(notes[0].pageType,'photo_publish');
+  assert.equal(notes[0].title,await content('#noteTitle'));
+  assert.match(notes[0].content,/点亮了 3 格，连成了 1 条线/);
+  assert.doesNotMatch(notes[0].content,/蛋炒饭/);
+  assert.equal(notes[0].mediaInfo.image_resources.length,1);
+  assert.equal(notes[0].mediaInfo.image_resources[0].url,await page.getAttribute('#picture','src'));
+  assert.match(notes[0].mediaInfo.image_resources[0].url,/^data:image\/jpeg;base64,/);
   await page.evaluate(()=>{
     window.albumCalls=0;
     const api=window.xhs.miniTool,save=api.saveMediaToPhotosAlbum;
@@ -96,6 +120,16 @@ const url=pathToFileURL(path.resolve(__dirname,'../web/index.html')).href;
   const count=store.writes;
   store.raw='corrupt';await load();await click('.tile');await click('#finish');assert.match(await content('#status'),/暂停保存/);
   assert.equal(store.writes,count);
+  await page.addInitScript(()=>{
+    window.oldDrafts=[];
+    Object.defineProperty(window,'xhs',{get:()=>({
+      launchOptions:{miniToolEnv:{buildVersion:9420001}},
+      miniTool:{postNote:async data=>window.oldDrafts.push(data)}
+    }),set:()=>{},configurable:true});
+  });
+  await load();
+  await click('#poster');await page.waitForSelector('#picture:not([hidden])');
+  assert.equal(await page.evaluate(()=>window.oldDrafts.length===1 && !('pageType' in window.oldDrafts[0])),true);
   assert.deepEqual(errors,[]);
   console.log('Passed check-in, edit, undo, poster, monthly and annual reviews, persistence and invalid storage.');
  } finally {await browser.close();}

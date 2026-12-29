@@ -76,5 +76,11 @@ const Platform = (() => {
     });
     button.disabled=false;
   }
-  return {open,save,bindAlbum,hasAlbum:()=>supports('saveMediaToPhotosAlbum',9420)||supports('saveImageToPhotosAlbum',9420)};
+  function notePayload(draft,url) {
+    const payload={title:draft.title,content:draft.content,mediaInfo:{image_resources:[{url}]}};
+    if (version>=9430) payload.pageType='photo_publish';
+    return payload;
+  }
+  return {open,save,bindAlbum,notePayload,canPost:()=>supports('postNote',0),
+    hasAlbum:()=>supports('saveMediaToPhotosAlbum',9420)||supports('saveImageToPhotosAlbum',9420)};
 })();

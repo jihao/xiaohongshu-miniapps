@@ -89,7 +89,7 @@
         score.wins.map(line=>'<polyline points="'+line.map(coord).join(' ')+'"/>').join('')+'</svg>');
     }
     $('edit').innerHTML=editing?'取消修改':svg('pen')+'编辑目标';
-    $('poster').innerHTML=editing?'保存目标':svg('save')+'生成海报';
+    $('poster').innerHTML=editing?'保存目标':svg('compose')+'写笔记';
     $('month').hidden=$('year').hidden=editing;
     viewMonth=current();
     $('month').querySelector('span').textContent=viewMonth===0?'年初计划':viewMonth===13?'年后回顾':'本月小结';
@@ -286,11 +286,64 @@
     draft=editing?JSON.parse(JSON.stringify(state)):null;
     render();
   };
-  $('poster').onclick=()=>{
-    if(!state) return;
+  async function prepareNote() {
+    const caption=Bingo.note(state);
+    const canPost=Platform.canPost();
+    const album=Platform.hasAlbum();
+    show('<h2 id="heading">'+svg('compose')+'笔记预览</h2>'+
+      '<canvas width="1080" height="1440" id="paper" hidden></canvas>'+
+      '<img id="picture" hidden alt="2027 目标 Bingo 海报">'+
+      '<div class="caption"><h3 id="noteTitle"></h3><p id="noteBody"></p></div>'+
+      '<p id="noteStatus" role="status" class="muted">正在生成目标海报…</p>'+
+      '<div class="'+(album && canPost?'pair':'')+'">'+
+      (album?'<button id="album" class="wide" disabled>存入相册</button>':'')+
+      (canPost?'<button id="retry" class="wide gold" disabled>打开编辑器</button>':'')+'</div>',null,'composer');
+    $('noteTitle').textContent=caption.title;
+    $('noteBody').textContent=caption.content;
+    const picture=$('picture'),status=$('noteStatus'),retry=$('retry');
+    let url;
+    try {
+      url=await drawPoster(state,$('paper'));
+    } catch (_) {
+      status.textContent='海报生成失败，请关闭后重试。';
+      return;
+    }
+    if(!picture.isConnected) return;
+    picture.src=url;
+    picture.hidden=false;
+    if(album) Platform.bindAlbum($('album'),url,toast);
+    if(!canPost) {
+      status.textContent=window.xhs?'当前客户端暂不支持写笔记，请更新小红书。':
+        '浏览器仅预览，可长按或右键保存海报。在小红书内打开即可写笔记。';
+      return;
+    }
+    return {retry,status,payload:Platform.notePayload(caption,url)};
+  }
+  $('poster').addEventListener('click',async function(event) {
+    if(!state || !event.isTrusted || !$('shade').hidden) return;
     if(editing) {state=draft;draft=null;editing=false;commit();toast('目标已更新');return;}
-    showPoster(state,show,svg,toast);
-  };
+    const note=await prepareNote();
+    if(!note) return;
+    const {retry,status,payload}=note;
+    const hint='发布前请检查目标内容和「2027目标Bingo」关联入口。打卡随笔和复盘不会带入。';
+    const cancelled='笔记预览已保留，可以重新打开编辑器。';
+    retry.addEventListener('click',async function(e) {
+      if(!e.isTrusted || retry.disabled) return;
+      retry.disabled=true;
+      status.textContent=hint;
+      try {
+        await window.xhs.miniTool.postNote(payload);
+      } catch (_) {
+        status.textContent=cancelled;
+      } finally { retry.disabled=false; }
+    });
+    status.textContent=hint;
+    try {
+      await window.xhs.miniTool.postNote(payload);
+    } catch (_) {
+      status.textContent=cancelled;
+    } finally { retry.disabled=false; }
+  });
   $('month').onclick=()=>{if(state) review(current());};
   $('year').onclick=()=>{if(state) annual();};
   $('status').onclick=()=>{if($('status').textContent.indexOf('重试')!==-1) Platform.save(state);};

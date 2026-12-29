@@ -16,7 +16,29 @@ test('all 512 completion patterns and their wins',()=>{
     const stats=B.stats(s);
     assert.equal(stats.done,mask.toString(2).split('1').length-1);
     assert.equal(stats.wins.length,[7,56,448,73,146,292,273,84].filter(w=>(mask&w)===w).length);
+    const draft=B.note(s);
+    assert.ok(draft.title.length>0 && draft.title.length<=20);
+    assert.ok(draft.content.length<=1000 && draft.content.includes('2027目标Bingo'));
+    if (stats.wins.length) assert.ok(draft.content.includes(stats.wins.length+' 条线'));
   }
+});
+test('draft follows progress and excludes private notes, old names and review text',()=>{
+  const s=B.create();
+  assert.match(B.note(s).title,/九宫格/);
+  s.reviews.year={text:'私密复盘',next:'私密计划'};
+  B.checkIn(s,0,28,'私密记录',day);
+  B.edit(s,0,'读完十本诗集',1,false,day);
+  assert.match(B.note(s).content,/读完十本诗集.*28%/);
+  assert.doesNotMatch(B.note(s).content,/私密|12本书/);
+  B.checkIn(s,0,100,'',day);
+  assert.match(B.note(s).title,/点亮了1格/);
+  B.checkIn(s,1,100,'',day);
+  assert.match(B.note(s).content,/存下1万元/);
+  B.checkIn(s,2,100,'',day);
+  assert.match(B.note(s).title,/第一个Bingo/);
+  assert.match(B.note(s).content,/读完十本诗集.*爬一次山.*存下1万元/);
+  s.goals.forEach(g=>g.progress=100);
+  assert.match(B.note(s).title,/全亮/);
 });
 test('history survives edits and round trips',()=>{
   const s=B.create();
