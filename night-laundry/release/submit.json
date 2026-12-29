@@ -1,0 +1,16 @@
+{
+  "pkgFileId": "red_app/A-F5XGpxQE0FI8ddTsPaH0oe2cmyiXDUwS83jlzTa4VqDIg.zip",
+  "md5": "83032903ca6ea050b11513eaae5f2360",
+  "appName": "规则怪谈洗衣店",
+  "iconFileId": "red_skill_tool_image/vVmzaKtgC47imCd5kvtGT6sEjUlCWUamoCC-6ZWBxtN2DDY.jpg",
+  "version": "1.0.0",
+  "slogan": "夜班守则，第三次违规就失踪",
+  "coverFileId": "red_skill_tool_image/nsVAI8AS7QZuIGJ7K0zI3fQa-5MxwKZmY5huqTIkos9O0oI.jpg",
+  "categories": [
+    "casual_game"
+  ],
+  "authorizations": [
+    "apiCloudStore",
+    "photos"
+  ]
+}

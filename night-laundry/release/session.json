@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "/Users/hao/github/xiaohongshu-miniapps/night-laundry",
+  "cli": {
+    "entry": "/private/tmp/night-laundry-cli.54smaJJ6/bin/redapp",
+    "version": "1.0.7",
+    "tag": "latest",
+    "verifiedAt": "2026-12-28T13:12:50Z"
+  },
+  "context": {
+    "env": "prod",
+    "apiBase": "https://edith.xiaohongshu.com",
+    "source": "thirdAgent",
+    "account": "od22fdd2514438fa5d390c3d4e6a9"
+  },
+  "intent": {
+    "target": "new",
+    "appId": "6b326474f739ae0015b780df",
+    "version": "1.0.0",
+    "authorizedActions": [
+      "upload",
+      "preview",
+      "submit"
+    ],
+    "authorizationSummary": "用户要求提交审批，使用手印封面及已确认的夜班守则宣传语。"
+  },
+  "files": [
+    {
+      "role": "pkg",
+      "filePath": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/night-laundry.zip",
+      "type": "pkg",
+      "format": "zip",
+      "size": 2041256,
+      "md5": "83032903ca6ea050b11513eaae5f2360",
+      "sha256": "3ad95991cbf62c85cd447a4d73219c656b05ed64615c7d144a7d029c0a091662",
+      "fileId": "red_app/A-F5XGpxQE0FI8ddTsPaH0oe2cmyiXDUwS83jlzTa4VqDIg.zip",
+      "uploadedAt": "2026-12-28T13:15:14Z",
+      "status": "succeeded"
+    },
+    {
+      "role": "icon",
+      "filePath": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/release/logo.jpg",
+      "type": "image",
+      "format": "jpg",
+      "size": 150211,
+      "md5": "d76d003fd215e82ad71983fe63c3134d",
+      "sha256": "57bd92032c7ec2ea17fb1337799cd63b2d478583dbaf32e418f17199fbccf243",
+      "status": "succeeded",
+      "fileId": "red_skill_tool_image/vVmzaKtgC47imCd5kvtGT6sEjUlCWUamoCC-6ZWBxtN2DDY.jpg",
+      "uploadedAt": "2026-12-28T13:13:02Z"
+    },
+    {
+      "role": "cover",
+      "filePath": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/release/cover-handprint.jpg",
+      "type": "image",
+      "format": "jpg",
+      "size": 771146,
+      "md5": "6eb25583758458c6b4aea0915e7be545",
+      "sha256": "76466e9f7d5fc976a207f9c1551c2023cd4e8ae2ca682197933e3ea96559beb1",
+      "status": "succeeded",
+      "fileId": "red_skill_tool_image/nsVAI8AS7QZuIGJ7K0zI3fQa-5MxwKZmY5huqTIkos9O0oI.jpg",
+      "uploadedAt": "2026-12-28T13:13:06Z"
+    }
+  ],
+  "operations": [
+    {
+      "command": "upload",
+      "role": "pkg",
+      "path": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/night-laundry.zip",
+      "sha256": "0181f8ee88aded59ab37e3310bf4694199727d3afe8ffafeb817e4d4da73eefb",
+      "planHash": "21c28786c80a230e54910a584bd37d21570fb3a3c5bf99b292a01d2fcf35b69f",
+      "startedAt": "2026-12-28T13:12:50Z",
+      "status": "succeeded",
+      "finishedAt": "2026-12-28T13:13:05Z",
+      "fileId": "red_app/pAJhGFjL_jd71vBxLMz0Ndub8htF7vbYOmErquJS3pv_cww.zip"
+    },
+    {
+      "command": "upload",
+      "role": "icon",
+      "path": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/release/logo.jpg",
+      "sha256": "57bd92032c7ec2ea17fb1337799cd63b2d478583dbaf32e418f17199fbccf243",
+      "planHash": "1d217891be35c24e2227655cd9a1d12aa8e960445ed49ee78aea6255cdf96c1b",
+      "startedAt": "2026-12-28T13:12:50Z",
+      "status": "succeeded",
+      "finishedAt": "2026-12-28T13:13:02Z",
+      "fileId": "red_skill_tool_image/vVmzaKtgC47imCd5kvtGT6sEjUlCWUamoCC-6ZWBxtN2DDY.jpg"
+    },
+    {
+      "command": "upload",
+      "role": "cover",
+      "path": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/release/cover-handprint.jpg",
+      "sha256": "76466e9f7d5fc976a207f9c1551c2023cd4e8ae2ca682197933e3ea96559beb1",
+      "planHash": "b26dfd4f96e1fe92ddb41014a1f54bffd032e3993061ae30ed1fc4e34f1f6df1",
+      "startedAt": "2026-12-28T13:12:50Z",
+      "status": "succeeded",
+      "finishedAt": "2026-12-28T13:13:06Z",
+      "fileId": "red_skill_tool_image/nsVAI8AS7QZuIGJ7K0zI3fQa-5MxwKZmY5huqTIkos9O0oI.jpg"
+    },
+    {
+      "command": "preview",
+      "path": "release/preview.json",
+      "sha256": "619784c8a20cf5da3774702138395f7952aaf1db366ad995a0df47e46aaeefd9",
+      "planHash": "e3414994a32a1c76fe10636360f4cae0ff4add1270490edd7a0fd54d909a3557",
+      "status": "failed",
+      "startedAt": "2026-12-28T13:13:21Z",
+      "finishedAt": "2026-12-28T13:13:27Z",
+      "error": "API_REJECTED JS-MEDIA-001"
+    },
+    {
+      "command": "upload",
+      "role": "pkg",
+      "path": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/night-laundry.zip",
+      "sha256": "3ad95991cbf62c85cd447a4d73219c656b05ed64615c7d144a7d029c0a091662",
+      "planHash": "bf20ad2a991c620e90ff3b7ff2f0b8145f5159d6d3f93cea77883f959ee839fa",
+      "status": "succeeded",
+      "startedAt": "2026-12-28T13:15:09Z",
+      "finishedAt": "2026-12-28T13:15:14Z",
+      "fileId": "red_app/A-F5XGpxQE0FI8ddTsPaH0oe2cmyiXDUwS83jlzTa4VqDIg.zip"
+    },
+    {
+      "command": "preview",
+      "path": "release/preview.json",
+      "sha256": "252400943bf4ad1a8770bd85b1543fe45fe04c60b789100e069f91d5d4ba7b43",
+      "planHash": "eafb791874cd110a616f2f5602152eb703e5bf06bbf5fe554cbcef55b9aa35bd",
+      "status": "succeeded",
+      "startedAt": "2026-12-28T13:15:21Z",
+      "finishedAt": "2026-12-28T13:15:26Z"
+    },
+    {
+      "command": "submit",
+      "path": "release/submit.json",
+      "sha256": "76f1125c946d32c01c63f6314a4b2d7a827784fd57a00a1432a3a4dc9d738080",
+      "planHash": "360b6d7e89e28378d257a8922b7a440dabe1cb57d1f5b67106603831b2d6b6df",
+      "status": "succeeded",
+      "startedAt": "2026-12-28T13:30:24Z",
+      "version": "1.0.0",
+      "appId": "6b326474f739ae0015b780df",
+      "finishedAt": "2026-12-28T13:30:29Z"
+    }
+  ],
+  "previewReview": {
+    "status": "passed",
+    "pkgSha256": "3ad95991cbf62c85cd447a4d73219c656b05ed64615c7d144a7d029c0a091662",
+    "submitPayloadSha256": "76f1125c946d32c01c63f6314a4b2d7a827784fd57a00a1432a3a4dc9d738080",
+    "previewUrl": "xhsdiscover://miniTool/6b3260ed8eb436001658b277_develop?xhsMpScreenMode=full",
+    "qrCodePath": "/Users/hao/github/xiaohongshu-miniapps/night-laundry/release/preview-qr.png",
+    "previewId": "6b3260ed8eb436001658b277",
+    "confirmedAt": "2026-12-28T13:30:17Z",
+    "confirmationEvidence": "用户明确回复「预览通过」"
+  },
+  "updatedAt": "2026-12-28T13:31:35Z",
+  "lastResult": {
+    "command": "submit",
+    "status": "submitted",
+    "data": {
+      "appId": "6b326474f739ae0015b780df",
+      "version": "1.0.0",
+      "status": 1,
+      "statusText": "审核中"
+    }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-12-28T13:31:35Z",
+    "version": "1.0.0",
+    "appId": "6b326474f739ae0015b780df",
+    "status": 1,
+    "statusText": "审核中",
+    "advancedAbilities": []
+  },
+  "historyCheck": {
+    "status": "error",
+    "code": "API_REJECTED",
+    "message": "小工具不存在"
+  }
+}
