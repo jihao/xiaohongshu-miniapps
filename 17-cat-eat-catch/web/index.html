@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>有猫在撒谎</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="paw" viewBox="0 0 40 40"><ellipse cx="6" cy="16" rx="4.4" ry="6" transform="rotate(-22 6 16)"/><ellipse cx="15" cy="9" rx="4.5" ry="6.3" transform="rotate(-9 15 9)"/><ellipse cx="26" cy="9" rx="4.5" ry="6.3" transform="rotate(11 26 9)"/><ellipse cx="34" cy="17" rx="4.4" ry="6" transform="rotate(23 34 17)"/><path d="M7 30Q7 26 14 20C18 15 23 15 27 20Q39 32 30 36C25 38 23 33 17 35S6 37 7 30Z"/></symbol>
+ <symbol id="sound" viewBox="0 0 32 32"><path d="M3 12Q3 10 5 10H9L17 4Q19 3 19 5V27Q19 29 17 28L9 22H5Q3 22 3 20Z"/><path d="M23 11Q27 16 23 21M26 6Q34 16 26 26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+ <symbol id="rewind" viewBox="0 0 32 32"><path d="M15 6Q17 5 17 8V14L28 6Q30 5 30 8V24Q30 27 28 26L17 18V24Q17 27 15 26L2 17Q1 16 2 15Z"/></symbol>
+ <symbol id="pepper" viewBox="0 0 40 40"><g transform="rotate(28 20 20)" stroke="#783509" stroke-width="2"><rect x="9" y="12" width="22" height="25" rx="6" fill="#fff5dc"/><path d="M12 22Q18 25 28 20V32Q28 34 25 34H15Q12 34 12 32Z" fill="#996543" stroke="none"/><path d="M9 13Q8 2 20 2T31 13Z" fill="#ffb322"/><circle cx="15" cy="9" r="1"/><circle cx="21" cy="6" r="1"/><circle cx="25" cy="10" r="1"/></g></symbol>
+ <symbol id="check" viewBox="0 0 32 32"><path d="M5 16L13 24L27 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<div id="stage">
+<main id="game">
+  <div class="shop" id="shop"></div>
+  <header>
+    <button id="audio" class="round" aria-label="关闭声音"><svg><use href="#sound"/></svg></button>
+    <div class="brand"><h1><span>有猫在</span><span>撒谎</span><i><svg><use href="#paw"/></svg></i></h1><p>这桩案子，有猫腻！</p></div>
+    <button id="help" class="round" aria-label="玩法说明">?</button>
+  </header>
+  <section id="ticket">
+    <div id="plate"><i id="food"></i></div>
+    <div class="brief"><div><button id="number" aria-label="选关"></button><span id="missing"></span></div><strong id="clue"></strong><div id="evidence"></div></div>
+  </section>
+  <div class="casebar">
+    <button id="time"><svg><use href="#rewind"/></svg><span>看旧照</span></button><span id="when" hidden></span>
+    <span id="rule"></span>
+    <button id="notes">口供簿</button>
+  </div>
+  <section id="lineup" aria-label="现场的猫">
+    <p id="story"></p>
+    <div class="row" id="back"></div><div class="row" id="front"></div>
+  </section>
+  <footer>
+    <div>
+      <div id="play"><p id="instruction" aria-live="polite"></p></div>
+      <div id="verdict" hidden>
+        <h2 id="outcome"></h2><p id="reason"></p>
+      </div>
+      <div class="actions">
+        <button class="key" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>发笔记</button>
+        <button class="key cream" id="sneeze"><svg><use href="#pepper"/></svg><span>撒胡椒</span></button>
+        <button class="key gold" id="accuse"><svg><use href="#paw"/></svg><span>指认</span></button>
+        <button id="next" class="key gold">下一关</button>
+      </div>
+    </div>
+  </footer>
+  <div id="modal" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="title">
+      <h2 id="title"></h2>
+      <div id="message"></div>
+      <button id="ok" class="key gold">继续查案</button>
+    </section>
+  </div>
+</main>
+</div>
+<script src="cases.js"></script>
+<script src="progress.js"></script>
+<script src="note.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
