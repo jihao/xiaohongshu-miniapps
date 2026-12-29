@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>早餐店只有我，和昨天的我</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+<main id="game" aria-label="早餐店只有我，和昨天的我">
+  <div id="awning"></div>
+  <section id="room" aria-label="早餐厨房">
+    <canvas id="scene" width="1024" height="1126" aria-hidden="true"></canvas>
+    <div id="targets"></div>
+    <div id="marker" hidden></div>
+    <div id="bubble" hidden></div>
+  </section>
+  <button id="ticket" class="cream" aria-label="选择关卡">
+    <span id="level"></span><span id="order"></span><span id="dish"></span>
+  </button>
+  <div id="timer" class="cream"><i></i><strong>00:15</strong></div>
+  <button id="pause" aria-label="暂停与玩法"><i></i><i></i></button>
+  <section id="deck" aria-label="录制控制">
+    <div id="crew"><b class="cream" id="round"></b></div>
+    <div id="hint" class="cream" role="status"></div>
+    <div id="actions">
+      <button class="cream" id="retry" aria-label="重录本轮">
+        <svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M51 24A21 21 0 1 0 50 44M51 10v15H36"/></svg>
+      </button>
+      <button class="gold" id="go">开始录制</button>
+    </div>
+  </section>
+  <div id="overlay" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="title">
+      <h1 id="title"></h1><div id="message"></div><div id="options"></div>
+    </section>
+  </div>
+</main>
+</div>
+<script src="kitchen.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
