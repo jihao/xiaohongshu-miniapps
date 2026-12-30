@@ -8,6 +8,21 @@ const Fleet=(function(){
     {name:'飞行浴缸',stars:11,tip:'转弯轻一点 · 看你能留几滴水',punch:'山顶泡澡，山脚甩干',steer:.91,drag:1.05,turn:7,brake:1.16,move:'浴缸漩涡'},
     {name:'喷射马桶',stars:18,tip:'摇杆推到底 · 水箱蓄满后喷射',punch:'冲水键就是发射键',steer:.97,drag:1.10,turn:9,brake:.94,move:'冲水回旋'}
   ];
+  // Chassis contact centres in metres, shared by the models and stage 7.
+  // On the bicycle the rear tyre retraces the front into one continuous rut.
+  const axle=(x,z)=>[[-x,-z],[x,-z],[-x,z],[x,z]];
+  const contacts=[
+    [[0,-.64]],
+    Array.from({length:5},(_,j)=>[.53*Math.sin(j*Math.PI*.4),.53*Math.cos(j*Math.PI*.4)]),
+    axle(.39,.56),axle(.36,.56),axle(.25,.38)
+  ];
+  const rigScale=.82;
+  function contactPoint(r,wheel){
+    const angle=r.turn*.54+r.drift*.46,c=Math.cos(angle),s=Math.sin(angle);
+    const lateral=rigScale*wheel[0]*Math.cos(r.lean);
+    const along=rigScale*wheel[1]*Math.cos(r.pitch);
+    return [r.x+lateral*c+along*s,along*c-lateral*s];
+  }
   function equip(id) {
     return {vehicle:id,peak:0,swivel:0,spinLeft:0,spins:0,water:1,wave:0,flow:0,
       jet:0,tank:1,bursts:0,bounce:0};
@@ -52,7 +67,7 @@ const Fleet=(function(){
   // Copy only values used to draw a frame. All mutable poses must be frozen.
   function snapshot(r) {
     const frame={replaying:true};
-    for(const k of ['vehicle','finish','s','x','y','v','vx','vy','heave','sway','air','pitch','lean','turn','kick','t','boost','dust','impact',
+    for(const k of ['vehicle','finish','s','x','y','v','vx','vy','heave','sway','air','pitch','lean','turn','kick','t','boost','dust','impact','mudDistance',
       'charge','drift','braking','brakePower','bridge','swivel','wave','water','jet','bounce','finished'])frame[k]=r[k];
     frame.front={travel:r.front.travel};frame.rear={travel:r.rear.travel};
     if(r.flight)frame.flight={time:r.flight.time,duration:r.flight.duration,moves:r.flight.moves.slice()};
@@ -80,5 +95,5 @@ const Fleet=(function(){
     }
     return {record,get clip(){return clip;},get photo(){return photo;}};
   }
-  return {list,equip,tick,detail,wild,recorder};
+  return {list,contacts,contactPoint,rigScale,equip,tick,detail,wild,recorder};
 })();

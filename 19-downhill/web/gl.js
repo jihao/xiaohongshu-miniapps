@@ -18,6 +18,7 @@ function makeIslandScene(canvas, status) {
     uniform vec2 focal;
     uniform mediump float sky;
     uniform mediump float layer;
+    varying mediump vec3 ray;
     varying mediump vec4 detail;
     varying mediump float opacity;
     varying mediump vec3 tint;
@@ -25,7 +26,9 @@ function makeIslandScene(canvas, status) {
     void main(){
       opacity=1.;
       detail=stamp;
-      if(layer>2.5 && colour.b<0.)
+      ray=vec3(0.,0.,1.);
+      if(layer>4.5)detail=vec4(pos,shadow);
+      if(layer>2.5 && layer<3.5 && colour.b<0.)
         detail=vec4(colour.xy,floor(-colour.b),2.*fract(-colour.b));
       if(layer>.5 && layer<1.5)detail=vec4(pos.xz*.24,step(.1,pos.y),0.);
       if(shadow>0.5)opacity=.55*(1.-smoothstep(.05,1.,length(pos.xz/vec2(.51,.91))));
@@ -34,10 +37,12 @@ function makeIslandScene(canvas, status) {
         tint=vec3(0.);
         mist=0.;
       }else{
-        vec3 p=view*(model*pos+offset-eye);
+        vec3 delta=model*pos+offset-eye;
+        ray=delta;
+        vec3 p=view*delta;
         gl_Position=vec4(p.xy*focal,p.z*1.00051-.32,p.z);
         tint=colour;
-        if(layer>2.5 && detail.z==3.)tint.r=1.-clamp(abs(pos.y-eye.y)/length(p),0.,1.);
+        if(layer>2.5 && layer<3.5 && detail.z==3.)tint.r=1.-clamp(abs(pos.y-eye.y)/length(p),0.,1.);
         mist=layer>2.5?smoothstep(12.,153.,p.z)*.94:smoothstep(26.,285.,p.z)*.77;
       }
     }`;
@@ -61,6 +66,7 @@ function makeIslandScene(canvas, status) {
       vec2 t=abs(fract(uv*.5)*2.-1.);
       return texture2D(groundMap,cell*.5+.012+.476*t).rgb;
     }
+    ${Forest.shader}
     vec3 woodland(vec4 m){
       vec2 p=m.xy;
       float id=m.z;
@@ -84,34 +90,7 @@ function makeIslandScene(canvas, status) {
         float moss=smoothstep(.48,.65,lichen.g+.29*crag.g);
         return mix(crag,lichen,.64*moss)*m.w*vec3(.98,1.02,1.04);
       }
-      // Project the conifer silhouette across the track. Vary the length
-      // of each shadow and keep light on the centre of the racing line.
-      float sway=sin(p.y*.392699);
-      vec2 shadowUV=vec2(fract((p.y+p.x*.57+.43*sway)/8.)*.445,
-                          clamp(.39-.1*p.x+.23*sway,0.,1.));
-      float shade=texture2D(plants,shadowUV,1.6).a*loaded.y;
-      vec3 light=mix(vec3(1.19,1.13,1.02),vec3(.75,.78,.84),shade);
-      vec3 dust=tile(p/4.,vec2(0.));
-      vec3 broad=tile(p/8.+.18,vec2(0.));
-      float grain=broad.r-.55;
-      float x=abs(p.x+.075*sway+.23*grain);
-      if(id>2.5){
-        vec3 mud=tile(p/4.,vec2(1.));
-        // Broken sky reflections collect in the low spots. Fade them on
-        // the dry rim, and brighten them at grazing viewing angles.
-        float basin=sin(1.374447*p.y+1.7*sin(3.1*p.x))+.64*sin(p.y*3.33794-1.9*p.x);
-        float film=smoothstep(.43,1.26,basin+2.88*(.32-mud.r)+4.8*grain)
-                   *(1.-smoothstep(.93,1.19,m.w));
-        vec3 wet=mud*vec3(.86,.67,.57)*m.w*mix(light,vec3(1.),.36);
-        float glint=smoothstep(.39,.59,mud.r)*(.23+.77*film);
-        vec3 reflected=mix(vec3(.36,.33,.27),vec3(.79,.89,.94),tint.r);
-        return mix(wet,reflected,film*(.48-.20*shade))+.29*glint;
-      }
-      float rut=1.-smoothstep(.09,.34,abs(x-1.04)+grain*.31);
-      vec3 path=mix(dust,broad,.28)*vec3(.99,.99,1.05)*(1.-.23*rut);
-      vec3 grass=tile(p/2.,vec2(1.,0.))*vec3(.97,1.13,1.1);
-      float verge=smoothstep(2.38,2.98,x+1.15*grain+.56*(grass.g-.4));
-      return mix(path,grass,verge)*light*m.w;
+      return earth(m);
     }
     vec4 effect(vec4 d,vec3 c) {
       vec2 uv=vec2(d.x,d.y*2.-1.);
@@ -138,8 +117,13 @@ function makeIslandScene(canvas, status) {
         a*=.89*(1.-smoothstep(.74,1.,r));
       }else if(style<6.5) {
         a*=1.-smoothstep(.71,1.,abs(d.x)+abs(uv.y));
-      }else {
+      }else if(style<7.5) {
         a*=1.-smoothstep(.51,1.,abs(d.x));
+      }else{
+        float lump=r+.11*sin(9.*uv.x+3.*uv.y)*cos(6.*uv.y);
+        a*=1.-smoothstep(.65,.98,lump);
+        c*=.94+.32*uv.y-.17*uv.x;
+        c+=vec3(.5,.35,.19)*(1.-smoothstep(.0,.17,dot(uv+vec2(.27,-.38),uv+vec2(.27,-.38))));
       }
       return vec4(c,clamp(a,0.,1.));
     }
@@ -158,7 +142,9 @@ function makeIslandScene(canvas, status) {
     void main(){
       vec3 haze=biome==7.?vec3(.90,.93,.86):biome>11.5?vec3(.36,.84,.88):biome>10.5?vec3(.82,.33,.65):
         biome==9.?vec3(1.,.82,.56):vec3(.80,.947,1.);
-      if(sky>0.5){
+      if(layer>5.5){
+        gl_FragColor=vec4(motion(gl_FragCoord.xy/size),1.);
+      }else if(sky>0.5){
         float h=gl_FragCoord.y/size.y;
         vec3 top=biome==7.?vec3(.29,.61,.79):biome>10.5?vec3(.065,.068,.265):biome==9.?vec3(.99,.38,.24):vec3(.18,.65,1.);
         vec3 colour=mix(haze,top,smoothstep(.48,.97,h));
@@ -175,10 +161,14 @@ function makeIslandScene(canvas, status) {
           float ribbon=(1.-smoothstep(.0,.125,abs(h-wave)))*(.48+.16*cos(x*39.+seconds));
           colour+=ribbon*mix(vec3(.13,.95,.57),vec3(.61,.27,.83),x);
         }
-        gl_FragColor=vec4(colour,1.);
+        gl_FragColor=vec4(biome==7.?grade(colour):colour,1.);
+      }else if(layer>4.5){
+        gl_FragColor=detail.w>.5?vec4(tint,opacity):vec4(vehicleLight(),1.);
+      }else if(layer>3.5){
+        gl_FragColor=vec4(max(tint,vec3(.09)),1.);
       }else if(layer>2.5){
         vec3 shade=tint.b<0.?woodland(detail):tint;
-        gl_FragColor=vec4(mix(shade,haze,mist),1.);
+        gl_FragColor=vec4(grade(airLight(mix(shade,haze,mist))),1.);
       }else if(layer>1.5) {
         gl_FragColor=effect(detail,tint);
       }else{
@@ -215,8 +205,13 @@ function makeIslandScene(canvas, status) {
   // from the page's local images after WebGL context restoration.
   let maps=[];
   function prepareMaps(){
-    maps=[];
+    maps=[];mirror=null;
     if(typeof document==='undefined')return;
+    reliefMap=texture(2,'reliefMap');
+    mirrorMap=texture(3,'mirrorMap',gl.RGB);
+    scenery=texture(4,'scenery',gl.RGB);
+    trackMap=texture(5,'trackMap');
+    specks=texture(6,'specks');
     for(const [i,name] of ['groundMap','plants'].entries()){
       const texture=gl.createTexture();
       gl.activeTexture(gl.TEXTURE0+i);
@@ -242,9 +237,113 @@ function makeIslandScene(canvas, status) {
       gl.uniform2f(loc.loaded,+maps[0].ready,+maps[1].ready);
     }
   }
+  // Forest texture units 2..6. Both screen copies use the current canvas.
+  // Neither requires readPixels, a second canvas or a second WebGL context.
+  let reliefMap,mirrorMap,scenery,trackMap,specks,traces,mirror,collecting=false;
+  const translation=new Float32Array(3);
+  function texture(unit,name,format=gl.RGBA){
+    const handle=gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0+unit);
+    gl.bindTexture(gl.TEXTURE_2D,handle);
+    gl.uniform1i(gl.getUniformLocation(program,name),unit);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const map={unit,handle,format};
+    allocate(map,1,1);
+    return map;
+  }
+  function allocate(map,w,h,data=null){
+    if(map.w===w && map.h===h)return;
+    gl.activeTexture(gl.TEXTURE0+map.unit);
+    gl.bindTexture(gl.TEXTURE_2D,map.handle);
+    const {format}=map;
+    gl.texImage2D(gl.TEXTURE_2D,0,format,w,h,0,format,gl.UNSIGNED_BYTE,data);
+    map.w=w;map.h=h;
+  }
+  function capture(map,w,h){
+    allocate(map,w,h);
+    gl.activeTexture(gl.TEXTURE0+map.unit);
+    gl.bindTexture(gl.TEXTURE_2D,map.handle);
+    gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h);
+  }
+  function forestPass(r,time,view,ready){
+    if(reliefMap && reliefMap.w===1){
+      traces=Forest.tracks();
+      allocate(trackMap,Forest.size,Forest.size);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+      for(const [map,generate] of [[specks,Forest.splatter],[reliefMap,Forest.relief]]){
+        allocate(map,Forest.size,Forest.size,generate());
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      }
+    }
+    gl.uniform1f(loc.station,Island.local(r.s)%32);
+    if(traces){
+      gl.activeTexture(gl.TEXTURE0+trackMap.unit);
+      traces.update(r,(row,h,data)=>gl.texSubImage2D(gl.TEXTURE_2D,0,0,row,Forest.size,h,gl.RGBA,gl.UNSIGNED_BYTE,data));
+    }
+    const a=yaw(r.s)+r.turn*.54+r.drift*.46;
+    const base=point(r.s,r.x,r.y-height(r.s));
+    const blur=ready || low || !scenery || r.fall || Math.max(canvas.width,canvas.height)>2048?0:
+      Math.min(1,.59*Island.smooth((r.v-17)/7)+.74*Math.max(r.boost||0,r.jet||0));
+    gl.uniform3fv(loc.anchor,sub(base,view.eye));
+    gl.uniform3f(loc.trail,cos(a),-sin(a),1-Island.smooth(r.air/1.2));
+    gl.uniform3f(loc.weather,1-Math.exp(-(r.mudDistance||0)/8),blur,low?0:1);
+    if(!low){
+      const next=Math.floor((Island.local(r.s)+5)/16)*16+Island.trails[2].base;
+      const gap=s=>sub(point(s,1.9*sin(s*.83)-1,0),view.eye);
+      gl.uniform3fv(loc.shaftA,gap(next));
+      gl.uniform3fv(loc.shaftB,gap(next+16));
+    }
+    const wet=!ready && !low && mirrorMap && r.air<.55 &&
+      (Island.contact(r.s,r.x)===Island.surfaces.mud || Island.contact(r.s-1.2,r.x)===Island.surfaces.mud);
+    gl.uniform1f(loc.reflected,wet?1:0);
+    if(!wet)return blur;
+    if(!mirror){
+      const batch=Forest.mirrorBatch();
+      mirror={batch,buffer:gl.createBuffer()};
+      gl.bindBuffer(gl.ARRAY_BUFFER,mirror.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,batch.data.byteLength,gl.DYNAMIC_DRAW);
+    }
+    // Assemble the reflected pose before drawing the sky. Only wet fragments
+    // sample it, with displacement and attenuation from the relief map.
+    mirror.batch.reset(r);
+    collecting=true;foot=base;
+    drawBike(r,time);
+    collecting=false;foot=null;
+    mirror.count=mirror.batch.count;
+    gl.bindBuffer(gl.ARRAY_BUFFER,mirror.buffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,mirror.batch.data.subarray(0,mirror.count*6));
+    const w=Math.min(canvas.width,192),h=Math.min(canvas.height,384);
+    gl.viewport(0,0,w,h);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    pose(origin,right,up,front);
+    gl.uniform1f(loc.layer,4);
+    paint(mirror);
+    gl.uniform1f(loc.layer,0);
+    capture(mirrorMap,w,h);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    return blur;
+  }
+  function blurTerrain(){
+    capture(scenery,canvas.width,canvas.height);
+    gl.disable(gl.DEPTH_TEST);
+    gl.uniform1f(loc.layer,6);
+    gl.uniform1f(loc.sky,1);
+    paint(sky);
+    gl.uniform1f(loc.sky,0);
+    gl.uniform1f(loc.layer,0);
+    gl.enable(gl.DEPTH_TEST);
+  }
   function init() {
     program=gl.createProgram();
-    for(const pair of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
+    const normals=gl.getExtension && gl.getExtension('OES_standard_derivatives')
+      ?'#extension GL_OES_standard_derivatives : enable\n#define HAS_NORMALS\n':'';
+    for(const pair of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,normals+fragment]]) {
       const shader=gl.createShader(pair[0]);
       gl.shaderSource(shader,pair[1]);
       gl.compileShader(shader);
@@ -255,7 +354,7 @@ function makeIslandScene(canvas, status) {
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     loc={};
-    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','loaded'])loc[name]=gl.getUniformLocation(program,name);
+    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','loaded','trail','weather','anchor','shaftA','shaftB','reflected','station'])loc[name]=gl.getUniformLocation(program,name);
     for(const name of ['pos','colour']){
       loc[name]=gl.getAttribLocation(program,name);
       gl.enableVertexAttribArray(loc[name]);
@@ -297,19 +396,22 @@ function makeIslandScene(canvas, status) {
   // Scale the rig, including its shadow, about the contact patch. Steering,
   // joints, and the chase camera stay in unscaled trail coordinates.
   let foot=null;
-  const rigScale=.82;
+  const rigScale=Fleet.rigScale;
   function pose(p,u,v,w) {
     basis.set(u); basis.set(v,3); basis.set(w,6);
     if(foot) {
       for(let i=0;i<9;i++)basis[i]*=rigScale;
-      gl.uniform3f(loc.offset,
-        foot[0]+(p[0]-foot[0])*rigScale,
-        foot[1]+(p[1]-foot[1])*rigScale,
-        foot[2]+(p[2]-foot[2])*rigScale);
+      for(let i=0;i<3;i++)translation[i]=foot[i]+(p[i]-foot[i])*rigScale;
+      if(collecting)return;
+      gl.uniform3fv(loc.offset,translation);
     } else gl.uniform3fv(loc.offset,p);
     gl.uniformMatrix3fv(loc.model,false,basis);
   }
   function paint(mesh,bytes=mesh.packed?16:24) {
+    if(collecting){
+      mirror.batch.append(mesh.vertices,basis,translation);
+      return;
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
     gl.vertexAttribPointer(loc.pos,3,gl.FLOAT,false,bytes,0);
     if(mesh.packed)gl.vertexAttribPointer(loc.colour,3,gl.UNSIGNED_BYTE,true,bytes,12);
@@ -366,7 +468,11 @@ function makeIslandScene(canvas, status) {
     const cache=models[far?1:0];
     if(!cache[id]) {
       const parts=id?makeVehicle(id,far):makeRider(far);
-      for(const name of Object.keys(parts))parts[name]=upload(parts[name]);
+      for(const name of Object.keys(parts)){
+        const vertices=parts[name];
+        parts[name]=upload(vertices);
+        if(far)parts[name].vertices=vertices;
+      }
       cache[id]=parts;
     }
     return cache[id];
@@ -382,7 +488,7 @@ function makeIslandScene(canvas, status) {
     const pitch=r.pitch+Math.atan2(rearTravel-frontTravel,1.28);
     const road=rotate(f,up,pitch), normal=cross(road,lateral);
     const side=rotate(lateral,normal,-r.lean),vertical=rotate(normal,lateral,r.lean);
-    if(!r.air) {
+    if(!r.air && !collecting) {
       const floor=norm(add(f,mul(up,slope(r.s))));
       pose(add(base,[.025,.034+(t.drop||0),0]),mul(lateral,r.vehicle?1.25:.77),cross(floor,lateral),floor);
       gl.enable(gl.BLEND);
@@ -501,10 +607,12 @@ function makeIslandScene(canvas, status) {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(loc.biome,Island.stage(r.s));
     gl.uniform1f(loc.seconds,time%512);
+    const forest=Island.stage(r.s)===7;
+    const view=camera(r,ready,time);
+    const blur=forest?forestPass(r,time,view,ready):0;
     gl.uniform1f(loc.sky,1);
     paint(sky);
     gl.uniform1f(loc.sky,0);
-    const view=camera(r,ready,time);
     pose(origin,right,up,front);
     const custom=Island.stage(r.s)>=5;
     const bay=Island.ridge(r.s) && Island.stage(r.s)===4;
@@ -515,14 +623,13 @@ function makeIslandScene(canvas, status) {
       paint(lookout);
       pose(origin,right,up,front);
     } else if(coastal)paint(world.skyline);
-    if(custom) {
+    if(custom && !forest) {
       // Keep the valley floor under the entire descent, including the last kilometre.
       pose([0,height(r.s)-70,0],right,up,front);
       paint(world.mist);
       pose(origin,right,up,front);
     } else if(!bay && r.s<10)paint(world.mist);
     // Fixed-length sections are sorted. Only retire and visit the visible window.
-    const forest=Island.stage(r.s)===7;
     if(forest) {
       loadMaps();
       gl.uniform1f(loc.layer,3);
@@ -561,6 +668,7 @@ function makeIslandScene(canvas, status) {
       }
     }
     if(forest)gl.uniform1f(loc.layer,0);
+    if(blur>.015)blurTerrain();
     if(!r.showcase && (bay || coastal)) {
       gl.uniform1f(loc.layer,1);
       paint(bay?world.ocean:world.water);
@@ -579,7 +687,9 @@ function makeIslandScene(canvas, status) {
       if(line.count)paint(line);
     }
     foot=ready || r.preview?null:point(r.s,r.x,r.y-height(r.s));
+    if(forest)gl.uniform1f(loc.layer,5);
     const rig=drawBike(r,time);
+    if(forest)gl.uniform1f(loc.layer,0);
     foot=null;
     stream.count=effects.update(r,time,view,rig,low);
     if(stream.count) {

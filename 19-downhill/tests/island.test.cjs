@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const scripts=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','gl'];
+const scripts=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','gl'];
 const {Mesh,Island,Coast,RideEffects,makeRider,makeVehicle,makeIslandScene,Tricks}=vm.runInNewContext(scripts
   .map(name=>fs.readFileSync(__dirname+'/../web/'+name+'.js','utf8')).join('\n')+
   '\n;({Mesh,Island,Coast,RideEffects,makeRider,makeVehicle,makeIslandScene,Tricks})',{window:{devicePixelRatio:3}});

@@ -13,6 +13,7 @@ function makeVehicle(id,far=false) {
     base.rod([x+d*.073,.13,z],[x+d*.083,.13,z],.037,gold,6);
     base.box([x-d*.061,.126,z],.017,.159,.062,chrome);
   }
+  for(const [x,z] of Fleet.contacts[id])caster(x,z);
   // Hand grips on the rolled rim and booster console share the rider's grip coordinates.
   if(id===3 || id===4)for(const d of both) {
     const x=d*(id===3?.515:.412);
@@ -23,9 +24,7 @@ function makeVehicle(id,far=false) {
     base.rod([x,1.083,.092],[x,1.083,.304],.04,ink,9);
   }
   if(id===1) {
-    for(let j=0;j<5;j++) {
-      const a=j*Math.PI*.4,x=.53*Math.sin(a),z=.53*Math.cos(a);
-      caster(x,z);
+    for(const [x,z] of Fleet.contacts[id]) {
       base.rod([0,.42,0],[x,.31,z],.057,ink);
     }
     base.rod([0,.31,0],[0,.61,0],.108,ink,10);
@@ -50,7 +49,6 @@ function makeVehicle(id,far=false) {
   } else if(id===2) {
     // Tapered wire basket, red handle, child seat and a bag of groceries.
     for(const d of both) {
-      for(const e of both)caster(d*.39,e*.56);
       base.box([d*.39,.27,0],.077,.065,1.32,chrome);
       base.rod([d*.39,.3,.58],[d*.46,1.09,-.65],.042,ink);
       base.rod([d*.39,.3,-.56],[d*.46,1.09,-.65],.042,red);
@@ -93,7 +91,6 @@ function makeVehicle(id,far=false) {
       part.rod([x-.056,y+.037,z],[x+.058,y-.018,z],.018,0xffdc7a,6,true);
     }
   } else if(id===3) {
-    for(const x of both)for(const z of both)caster(x*.36,z*.56);
     base.lathe([0,0,0],[.61,1,.99],[[.25,0],[.25,.62],[.31,.75],[.38,.82],
       [.88,1],[.904,1.044,white],[.94,1.069,white],[.984,1.054,white],
       [1.009,.998,white],[.989,.937,white],[.938,.926,white],[.5,.69,white],[.5,0,white]],0x00becb,20,0,.32);
@@ -116,7 +113,6 @@ function makeVehicle(id,far=false) {
       if(!far && j%2===0)part.ball([.41*Math.sin(j*2.4)-.033,.116,.57*Math.cos(j*2.4)+.03],[.046,.039,.046],0xf8ffff,6,4);
     }
   } else if(id===4) {
-    for(const x of both)for(const z of both)caster(x*.25,z*.38);
     base.lathe([0,0,.05],[.443,1,.6],[[.22,0],[.22,.82],[.30,.83],[.45,.52],[.65,.9],[.82,1],[.86,1,chrome],[.86,0]],white,18);
     base.lathe([0,0,.05],[.443,1,.6],[[.86,.71],[.86,.96],[.885,1],[.928,.99],[.954,.92],[.95,.72],[.905,.67],[.86,.71]],0x24d7ce,18,0,.31);
     base.cushion([0,.52,-.548],.71,.726,.329,white,.124);

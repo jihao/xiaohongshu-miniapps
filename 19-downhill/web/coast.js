@@ -405,7 +405,16 @@ const Coast = (function () {
   function woodland(ground,detail,s,u) {
     const v=u-32*Math.floor(u/32),angle=yaw(s);
     const at=(j,x,h=0,k=1)=>[P(s+j,x,h),x,v+j,k];
-    ground.patch(soil,at(0,-3.42),at(0,3.42),at(1,3.42),at(1,-3.42));
+    // Coarse relief below the normal map. Keep berm joins at zero and
+    // depressions shallow enough for the physics surface and pad overlays.
+    const crossSection=j=>[-3.42,-2.3,-1.15,0,1.15,2.3,3.42].map((x,index)=>{
+      const t=s+j;
+      const ripple=.013*sin(t*1.21+x*2.2)+.017*(noise(11*t+index)-.5);
+      const h=index===0 || index===6?0:ripple;
+      return at(j,x,h);
+    });
+    const start=crossSection(0),end=crossSection(1);
+    for(let i=1;i<start.length;i++)ground.patch(soil,start[i-1],start[i],end[i],end[i-1]);
     // Two crossed planes keep branches three-dimensional when rounding bends.
     function plant(mesh,id,base,w,h,seed,light) {
       const flip=noise(seed*3)>.5;

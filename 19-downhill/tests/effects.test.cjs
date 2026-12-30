@@ -10,7 +10,7 @@ const rig={at:(x,y,z)=>[x,y,z],x:[1,0,0],y:[0,1,0],back:[0,0,-1]};
 function frame(fx,r,t,low=false){
   const n=fx.update(r,t,cam,rig,low),stride=RideEffects.stride;
   assert.ok(n%6===0 && n<=6*(low?172:RideEffects.capacity));
-  const types=['dust','flake','spark','wind','fire','drop','leaf','track'];
+  const types=['dust','flake','spark','wind','fire','drop','leaf','track','clod'];
   const out=Object.fromEntries(types.map(k=>[k,0]));
   const vertices=fx.data.subarray(0,n*stride);
   assert.ok(vertices.every(Number.isFinite));
@@ -100,5 +100,16 @@ test('双轮迹、强漂移、风雪和喷射同时触发时保持绘制上限�
     const a=frame(fx,r,i/60,i>=80);
     assert.ok(a.fire>0);
     assert.equal(fx.data,data);
+  }
+});
+test('泥浆从接地轮胎甩出，绕开泥潭和飞越时无持续喷溅',()=>{
+  for(let vehicle=0;vehicle<5;vehicle++)for(const [x,air] of [[-.8,0],[2.6,0],[-.8,1]]){
+    const r=Island.create(false,vehicle,7),fx=RideEffects.create();
+    r.s+=12;r.x=x;r.air=air;r.y=Island.height(r.s)+air;r.v=18;
+    frame(fx,r,0);
+    const spray=frame(fx,r,.1);
+    assert.equal(spray.clod>0,x<0 && air===0);
+    assert.equal(spray.track,0);
+    assert.equal(frame(fx,Island.create(false,vehicle,7),0).clod,0);
   }
 });

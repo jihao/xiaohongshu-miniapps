@@ -5,7 +5,7 @@ const RideEffects=(()=>{
   const {sin,cos,min,max,abs,PI}=Math;
   const {point,height,stage,local,smooth}=Island;
   const {add,mul,sub,cross,norm}=Mesh;
-  const soft=0,flake=1,spark=2,wind=3,fire=4,drop=5,leaf=6,track=7;
+  const soft=0,flake=1,spark=2,wind=3,fire=4,drop=5,leaf=6,track=7,clod=8;
   const capacity=340,stride=10,poolSize=144;
   const fract=x=>x-Math.floor(x);
   const hash=i=>fract(sin(i*173.61+63.91)*7247.46);
@@ -79,8 +79,25 @@ const RideEffects=(()=>{
         kind===drop?(h>.5?0x33cbff:0xb4faff):
         snow?(j>.38?white:ice):kind===soft?(h>.5?0xffdfa5:0xffb866):(j>.45?0xbc6231:0xffda78);
       if(muddy && kind!==spark && kind!==drop){
-        p.color=j>.48?0x69331b:0xb36832;
-        p.size*=kind===soft?.71:1.65;
+        if(kind===soft){
+          p.color=0x77401d;
+          p.size*=.64;
+        }else{
+          // A narrow jet breaks into heavy clumps and fine, faster droplets.
+          const spin=min(1,r.v/20),fine=h>.42;
+          p.kind=clod;
+          const wheels=Fleet.contacts[r.vehicle];
+          const [x,z]=Fleet.contactPoint(r,wheels[Math.floor(random()*wheels.length)]);
+          p.x=x;
+          p.s=r.s+z-.06*j;
+          p.y=height(p.s)+.105;
+          p.lateral=r.vx*.4-r.drift*2+(Math.sign(x-r.x) || side)*(.5+(fine?4:2.45)*j*spin);
+          p.forward=r.v*(.16+.36*j)-1.9;
+          p.vy=(1.2+3.85*h)*(.39+spin*.77)*power;
+          p.life=p.total=.35+.26*j;
+          p.color=j>.76?0x9a592b:j>.34?0x63321a:0x391d12;
+          p.size=(fine?.018:.043)+.034*j;
+        }
       } else if((stage(r.s)===5 || stage(r.s)===6 || stage(r.s)===10 || stage(r.s)===11) && kind===soft)p.color=0xe6eff9;
       p.angle=h*2*PI;p.bounces=0;
     }
@@ -115,6 +132,9 @@ const RideEffects=(()=>{
         if(p.kind===spark) {
           const past=point(p.s-.15,p.x-p.lateral*.047,p.y-height(p.s-.15)-p.vy*.041);
           streak(past,pos,radius,.25,p.color,a,spark);
+        } else if(p.kind===clod) {
+          sprite(pos,radius,radius*(1+.32*abs(p.vy)),p.color,min(1,2.6*a),clod,
+            p.angle*.13-.44-.12*p.lateral*p.vy+f*3);
         } else if(p.kind===drop) {
           sprite(pos,radius,radius*(1.2+abs(p.vy)*.19),p.color,min(1,a*2),drop,-p.lateral*.078*p.vy);
         } else {
@@ -162,14 +182,15 @@ const RideEffects=(()=>{
           emberRate--;
         }
       }
-      if(!grounded || r.fall || wet || (slip<.18 && !r.braking && !snow && !muddy))lastTrack=null;
+      // Stage 7 writes wheel normals directly into the terrain in forest.js.
+      if(stage(r.s)===7 || !grounded || r.fall || wet || (slip<.18 && !r.braking && !snow))lastTrack=null;
       else {
         const s=r.s-.55,x=r.x-.32*r.drift;
         if(!lastTrack || s-lastTrack.s>.27) {
           const pointNow={s,x};
           if(lastTrack && s-lastTrack.s<2.8) {
             const m=marks[markIndex++%marks.length];
-            m.life=.82;m.snow=snow;m.mud=muddy;m.slip=slip;m.a=lastTrack;m.b=pointNow;
+            m.life=.82;m.snow=snow;m.slip=slip;m.a=lastTrack;m.b=pointNow;
           }
           lastTrack=pointNow;
         }
@@ -177,12 +198,12 @@ const RideEffects=(()=>{
       lastAir=!!r.air;lastImpact=r.impact;lastFall=!!r.fall;
       for(const m of marks) {
         if(m.life<=0)continue;
-        const width=(m.mud?.103:.048)+.054*m.slip;
+        const width=.048+.054*m.slip;
         const angle=Island.yaw(m.a.s);
         for(let i=0;i<(r.vehicle?2:1);i++){
           const x=r.vehicle?(i?.275:-.275):0;
           strip(point(m.a.s,m.a.x+x,.044),point(m.b.s,m.b.x+x,.044),
-            width*cos(angle),0,-width*sin(angle),1,m.mud?0x30170e:m.snow?0x527996:0x422b2b,m.life*(.42+.45*m.slip),track);
+            width*cos(angle),0,-width*sin(angle),1,m.snow?0x527996:0x422b2b,m.life*(.42+.45*m.slip),track);
         }
       }
     }

@@ -2,10 +2,10 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','gl']
+const source=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','gl']
   .map(name=>fs.readFileSync(__dirname+'/../web/'+name+'.js','utf8')).join('\n');
 function setup(images={}){
-  return vm.runInNewContext(source+';({Island,Coast,makeIslandScene})',{
+  return vm.runInNewContext(source+';({Island,Coast,makeIslandScene,Forest,Fleet})',{
     window:{devicePixelRatio:2},document:{getElementById:id=>images[id]}
   });
 }
@@ -58,4 +58,89 @@ test('赛道切换复用贴图，延迟解码后补传，WebGL 上下文恢复�
   events.webglcontextrestored();
   draw(7);
   assert.deepEqual(states,[[1,0],[1,1],[1,0],[1,1]]);
+});
+
+// Reassemble the same partial row uploads that the renderer sends to WebGL.
+function drive(Forest,r){
+  const tracks=Forest.tracks(),pixels=new Uint8Array(256*256*4);
+  function move(s,x=0){
+    r.s=r.start+s;r.x=x;r.t+=.025;
+    tracks.update(r,(row,n,data)=>{
+      assert.equal(data.length,n*1024);
+      pixels.set(data,row*1024);
+    });
+  }
+  function grooves(s){
+    const begin=(Math.floor(s*16)&255)*1024,centres=[];
+    let prev=false;
+    for(let x=0;x<256;x++){
+      const inside=pixels[begin+4*x+2]>110;
+      if(inside && !prev)centres.push(x);
+      if(!inside && prev)centres[centres.length-1]=(centres[centres.length-1]+x)/64-4;
+      prev=inside;
+    }
+    return centres;
+  }
+  return {move,grooves,pixels};
+}
+test('山地车单辙、办公椅五脚、三种四轮车各按轮距压痕，未驶过的路面干净',()=>{
+  const {Island,Forest,Fleet}=setup();
+  for(let id=0;id<5;id++){
+    const r=Island.create(false,id,7);
+    const {move,grooves,pixels}=drive(Forest,r);
+    move(0);
+    assert.ok(!pixels.some(Boolean));
+    for(let j=1;j<=84;j++)move(j*.4,1.1);
+    const target=[0,.53,.39,.36,.25][id]*Fleet.rigScale;
+    const xs=grooves(32);
+    assert.equal(xs.length,[1,5,2,2,2][id]);
+    assert.deepEqual(grooves(34.5),[]);
+    if(id===1)assert.ok(Math.abs(xs[2]-1.1)<.035);
+    else assert.ok(Math.abs(xs[0]-(1.1-target))<.035 && Math.abs(xs.at(-1)-(1.1+target))<.035);
+    assert.ok(pixels.some((n,i)=>i%4===0 && n>60) && pixels.some((n,i)=>i%4===1 && n>60));
+  }
+});
+test('车辙沿实际转向弯曲，飞跃和摔车处断开，重开清空',()=>{
+  const {Island,Forest}=setup(),r=Island.create(false,0,7);
+  const {move,grooves,pixels}=drive(Forest,r);
+  for(let i=0;i<=10;i++)move(i*.5,i*.15);
+  assert.ok(grooves(3)[0]>grooves(1)[0]+.5);
+  r.air=2;move(6);move(7);
+  r.air=0;move(8);move(9);
+  assert.deepEqual(grooves(6.5),[]);
+  assert.equal(grooves(8).length,1);
+  r.fall={};move(10);move(11);r.fall=null;move(12);
+  assert.deepEqual(grooves(10),[]);
+  move(0);
+  assert.ok(!pixels.some(Boolean));
+});
+test('第七关五车过泥加速时镜像和运动模糊共两次屏幕复制，低画质均关闭',()=>{
+  const {Island,makeIslandScene}=setup();
+  const copies=[];
+  let layer=0,count=0;
+  const gl=new Proxy({
+    TEXTURE0:33984,getProgramParameter:()=>true,getUniformLocation:(_,n)=>n,
+    uniform1f(name,v){if(name==='layer')layer=v;},
+    drawArrays(_,start,n){if(layer===4)count=n;},
+    copyTexSubImage2D(...args){copies.push(args.slice(-2));}
+  },{get:(o,k)=>o[k] || (()=>{})});
+  const scene=makeIslandScene({clientWidth:390,clientHeight:844,addEventListener(){},getContext:()=>gl},()=>{});
+  for(let id=0;id<5;id++){
+    const r=Island.create(false,id,7);
+    r.v=22;r.boost=.6;r.x=-.8;r.mudDistance=10;
+    for(let s=10;s<=18;s++){
+      count=0;copies.length=0;
+      r.s=r.start+s;r.y=Island.height(r.s);r.t=s/22;
+      scene.draw(r,r.t,false);
+      assert.deepEqual(copies,[[192,384],[488,1055]]);
+      assert.ok(count>0 && count<=3600*3);
+      const {calls,triangles}=scene.stats();
+      assert.ok(calls<=40 && triangles<=30000,[calls,triangles].join('/'));
+    }
+  }
+  for(let n=0;n<15;n++)scene.sample(55);
+  const r=Island.create(false,4,7);
+  r.s+=12;r.x=-.8;r.v=24;r.boost=1;copies.length=0;
+  scene.draw(r,1,false);
+  assert.deepEqual(copies,[]);
 });
