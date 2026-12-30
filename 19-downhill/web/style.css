@@ -300,3 +300,37 @@ header{top:calc(var(--nav) + 9px)}
   .mapFoot{padding-top:6px}
   .pageMap{margin-bottom:2px}#reward{font-size:12px}
 }
+
+/* Overall standings */
+#tools #rankOpen{width:auto;background:#ffcf28;padding:0 10px 0 7px;gap:3px;margin-left:9px;border-radius:22px;font-size:14px}
+#tip[data-auto=yes]:after{content:' · 完赛公开昵称与总分';color:#ffdc51;font-size:12px}
+#panel #rankFinish{background:var(--ink);color:#ffdc44;box-shadow:none;border:0;margin:8px 0 0;padding:9px 15px;border-radius:12px;font-size:14px}
+.podium{display:flex;flex-direction:column;padding:15px 14px;overflow:hidden}
+.podium>*{flex:none}
+.rankHero{position:relative;display:flex;justify-content:space-between;background:linear-gradient(115deg,#163e60 0 61%,#122f49 61%);color:#fff;border-radius:15px;padding:14px 17px;margin-top:12px}
+.rankHero div:last-child{text-align:right}
+.rankHero small{font-size:13px;color:#c9e5ef;font-weight:700}
+.rankHero strong{display:block;font:italic 1000 24px/1.35 system-ui,sans-serif}
+.rankHero #rankTotal{color:#ffd533;font-size:30px;line-height:1.1}
+.podium #rankRule{line-height:1.55;margin:10px 4px}
+#rankHead,.rankRow{display:flex;align-items:center;gap:10px;padding:0 12px}
+#rankHead{background:#eae4d4;justify-content:space-between;font-size:12px;font-weight:850;border-radius:9px;height:30px}
+#rankRows{flex:1 1 auto;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rankRow{min-height:45px;border-bottom:1px dashed #d2d3c7;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.rankRow b{flex:none;text-align:center;width:28px;font-size:14px;color:#536578;line-height:26px;font-style:italic;border-radius:10px}
+.rankRow span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rankRow strong{font-size:17px;font-style:italic;font-weight:950}
+.rankRow.mine{background:#d2f5e9;color:#065e57;border-radius:9px}
+#rankRows.public .rankRow:nth-child(1) b{color:#633800;background:#ffd131}
+#rankRows.public .rankRow:nth-child(2) b{color:#2a4359;background:#c3d7e5}
+#rankRows.public .rankRow:nth-child(3) b{color:#71351e;background:#ffb27a}
+.podium #rankNote{text-align:center;color:#36607a;font-size:13px;margin:12px 0 0}
+#rankRetry{align-self:center;margin:12px 0 6px;padding:8px 20px;font-size:15px}
+@media(max-width:360px),(max-height:655px){
+  #tools #rankOpen{margin-left:6px;padding:0 7px}
+  .podium{padding:9px}.rankHero{padding:9px 12px}
+  .rankRow{min-height:39px;font-size:14px}
+  #tip[data-auto=yes]{font-size:11px;padding:5px 7px}
+  #tip[data-auto=yes]:after{font-size:10px}
+}
+@media(max-height:510px){.podium{display:block;overflow-y:auto}}

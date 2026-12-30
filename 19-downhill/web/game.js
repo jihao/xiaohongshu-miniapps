@@ -113,6 +113,8 @@
     }
     // Results can reopen after the crash replay or the poster.
     if(!race.reward){
+      race.stagePoints=DownhillRank.points(count,race.t,race.points);
+      creditFinish(i,race.stagePoints);
       const gift=Fleet.list.find(r=>r.stars>before && r.stars<=total());
       const next=Fleet.list.find(r=>r.stars>total());
       const progress=total()===medals.length*3?'满星通关！':frontier()<0?'十一关已通关':unlocksNext?'已解锁 '+levelName(levels[i+1]):'累计 '+total()+' 星';
@@ -174,9 +176,109 @@
     if (!options || !options.miniToolEnv) options = await call('getLaunchOptions',0);
     if (options && options.miniToolEnv) version = Math.floor(Number(options.miniToolEnv.buildVersion)/1000) || 0;
     layout();
-    loadMedals();
     loadBest(key());
+    const [,record]=await Promise.all([loadMedals(),call('getStorage',9460,{key:DownhillRank.key})]);
+    stageBests=DownhillRank.restore(record && record.data,medals);
+    leaderboard=DownhillRank.online(sdk,version);
+    rankLabels();
   }
+  let leaderboard,stageBests,rankReturn='ready',rankRequest=0;
+  const totalScore=()=>stageBests.reduce((sum,n)=>sum+n,0);
+  const digits=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  function rankLabels(){
+    const online=leaderboard && leaderboard.enabled;
+    byId('rankLabel').textContent=online?'总榜':'总分';
+    byId('tip').setAttribute('data-auto',online && course===Island?'yes':'no');
+    if(mode==='done' && race.stagePoints){
+      byId('rankFinish').textContent='本局 '+digits(race.stagePoints)+'  ·  总分 '+
+        (stageBests?digits(totalScore()):'…')+'   '+(online?'总榜':'明细')+' ›';
+    }
+  }
+  async function creditFinish(i,points){
+    // The first run can finish before the host has returned an older save.
+    await rankReady;
+    if(points>stageBests[i]){
+      stageBests[i]=points;
+      call('setStorage',9460,{key:DownhillRank.key,data:JSON.stringify(stageBests)});
+    }
+    rankLabels();
+    await leaderboard.submit(totalScore());
+    rankLabels();
+  }
+  function rankRow(position,name,score,mine){
+    const row=document.createElement('div');
+    row.className='rankRow'+(mine?' mine':'');
+    for(const [tag,value] of [['b',position],['span',name],['strong',score]]){
+      const cell=document.createElement(tag);
+      cell.textContent=value;
+      row.appendChild(cell);
+    }
+    byId('rankRows').appendChild(row);
+  }
+  function personalTotal(){
+    byId('rankRows').className='';
+    byId('rankTitle').textContent='我的总分';
+    byId('rankCaption').textContent='已完成';
+    byId('rankMine').textContent=stageBests.filter(Boolean).length+' / '+medals.length;
+    byId('rankKind').textContent='赛道';
+    byId('rankValue').textContent='最高单局分';
+    byId('rankNote').textContent='仅展示本机成绩';
+    stageBests.forEach((score,i)=>rankRow(number(i),levelName(levels[i]),score?digits(score):'—',levelIndex()===i));
+  }
+  async function standings(){
+    const id=++rankRequest;
+    const current=()=>mode==='ranks' && rankRequest===id;
+    const rows=byId('rankRows'),note=byId('rankNote'),mine=byId('rankMine');
+    rows.textContent='';
+    rows.className='public';
+    rows.scrollTop=0;
+    byId('rankRetry').hidden=true;
+    byId('rankTitle').textContent='速降总榜';
+    byId('rankTotal').textContent=mine.textContent='—';
+    byId('rankCaption').textContent='我的排名';
+    byId('rankKind').textContent='名次　车手';
+    byId('rankValue').textContent='历史总分';
+    note.textContent='正在加载成绩…';
+    await rankReady;
+    if(!current())return;
+    byId('rankTotal').textContent=digits(totalScore());
+    if(!leaderboard.enabled){personalTotal();return;}
+    try{
+      const data=await leaderboard.list();
+      if(!current())return;
+      if(!data){rankLabels();personalTotal();return;}
+      const {rows:list,me}=data;
+      const exact=me.status==='EXACT';
+      mine.textContent=exact?'第 '+me.rank+' 名':me.status==='OVER_LIMIT'?'500+':'未上榜';
+      for(const item of list){
+        const self=exact && item.rank===me.rank;
+        rankRow(item.rank,(item.nickname || '匿名车手')+(self?' · 我':''),digits(item.score),self);
+      }
+      const synced=exact && me.score>=totalScore();
+      note.textContent=leaderboard.uncertain && !synced?'提交结果待确认，已保留本机总分':
+        !list.length?'还没有人上榜，率先完赛吧！':
+        synced?'我的历史总分 '+digits(me.score)+' · 展示前 100 名':'完赛自动提交总分 · 展示前 100 名';
+    }catch(e){
+      if(!current())return;
+      if(!leaderboard.enabled){rankLabels();personalTotal();return;}
+      note.textContent='暂时无法加载总榜，本机总分已保留';
+      byId('rankRetry').hidden=false;
+    }
+  }
+  function openRanks(){
+    if(blocked || course!==Island || !byId('atlas').hidden || (mode!=='ready' && mode!=='done'))return;
+    interacted=true;
+    rankReturn=mode;
+    show('ranks');
+    standings();
+  }
+  function closeRanks(){
+    if(mode==='ranks')show(rankReturn);
+  }
+  byId('rankOpen').addEventListener('click',openRanks);
+  byId('rankFinish').addEventListener('click',openRanks);
+  byId('rankClose').addEventListener('click',closeRanks);
+  byId('rankRetry').addEventListener('click',standings);
   function select(id) {
     const i=levels.findIndex(l=>l.id===id);
     if(i<0 || !openLevel(i))return;
@@ -405,6 +507,9 @@
     byId('tools').hidden=!running && mode!=='ready';
     byId('book').hidden=running && !!(race.air || race.fall);
     byId('guide').hidden=mode!=='guide';
+    byId('rankOpen').hidden=!is3D || mode!=='ready';
+    byId('rankView').hidden=mode!=='ranks';
+    byId('rankResult').hidden=!is3D || !finished;
     byId('garage').hidden=!is3D || mode!=='ready';
     byId('postView').hidden=mode!=='poster';
     byId('replayBar').hidden=mode!=='replay';
@@ -456,6 +561,7 @@
         '完美起跳 '+race.pops+' · 完美落地 '+race.perfects+' · 加速 '+race.pads+'/'+race.boosts.length :
         '跳台飞跃 '+race.jumps+' / 6';
     }
+    if(finished || mode==='ready')rankLabels();
     if(running)hud();
     last = elapsed = 0;
     request();
@@ -621,6 +727,7 @@
   }
   window.addEventListener('keydown',e=>{
     if(course===Island && mode==='gallery' && /^[0-9]$/.test(e.key))previewMove((Number(e.key)+9)%10);
+    if(e.key==='Escape' && mode==='ranks'){closeRanks();return;}
     if(e.key==='Escape' && (mode==='guide'||mode==='gallery')){closeGuide();return;}
     if(mode==='ready' && !byId('atlas').hidden && e.key==='Escape')closeMap();
     if(mode!=='ride')return;
@@ -744,8 +851,9 @@
     readout('speed',String(Math.round(race.v*3.6)));
     byId('clock').textContent = format(race.t);
     const is3D=course===Island, start=race.start || 0, s=Island.local(race.s);
-    byId('remain').textContent = (is3D?Island.stages[Island.stage(Math.min(race.s,race.finish-.01))]+' · ':'剩余 ')+Math.ceil((race.finish || course.length)-race.s)+' m';
-    byId('bar').style.width = 100*(race.s-start)/((race.finish || course.length)-start)+'%';
+    readout('remain',(is3D?Island.stages[Island.stage(Math.min(race.s,race.finish-.01))]+' · ':'剩余 ')+Math.ceil((race.finish || course.length)-race.s)+' m');
+    const bar=byId('bar'),width=(100*(race.s-start)/((race.finish || course.length)-start)).toFixed(1)+'%';
+    if(bar.style.width!==width)bar.style.width=width;
     const f=race.flight;
     const bend=is3D?Island.corner(race):null;
     const plan=is3D && !f && Island.approach(race);
@@ -811,7 +919,7 @@
   }
   function render(now) {
     frame=0;
-    if(mode==='poster' || mode==='guide' || !byId('atlas').hidden)return;
+    if(mode==='ranks' || mode==='poster' || mode==='guide' || !byId('atlas').hidden)return;
     if(mode==='replay') {
       if(!replayStart)replayStart=now;
       const shot=tape.clip[Math.floor((now-replayStart)/50)];
@@ -874,5 +982,5 @@
   try { three=makeIslandScene(island,contextStatus); }
   catch(e) { console.warn('3D 初始化失败',e.message); }
   select(3);
-  init();
+  const rankReady=init();
 })();

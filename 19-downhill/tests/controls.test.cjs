@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 // Run the actual input listeners and animation loop, with no GPU or browser.
-function play(touch=false,id=1,store=null) {
+function play(touch=false,id=1,store=null,ranking={}) {
   function element() {
     const handlers={};
     return {
@@ -19,13 +19,14 @@ function play(touch=false,id=1,store=null) {
   const document=Object.assign(element(),{getElementById:get,createElement:element,createElementNS(ns,tag){return Object.assign(element(),{ns,tag});}});
   const window=Object.assign(element(),{PointerEvent:!touch});
   if(store)window.xhs={launchOptions:{miniToolEnv:{buildVersion:9610000}},miniTool:{
+    ...ranking,
     getStorage:({key})=>({data:store.get(key)}),
     setStorage:({key,data})=>store.set(key,data)
   }};
   let now=100,frame,race;
   const scene={resize(){},sample(){},stats(){return {calls:0,triangles:0};},draw(r){race=r;}};
-  const scripts=['race','tricks','fleet','island','sound','game'].map(name=>fs.readFileSync(__dirname+'/../web/'+name+'.js','utf8'));
-  vm.runInNewContext(scripts.join('\n'),{document,window,innerWidth:390,makeIslandScene:()=>scene,
+  const scripts=['race','tricks','fleet','island','sound','ranking','game'].map(name=>fs.readFileSync(__dirname+'/../web/'+name+'.js','utf8'));
+  vm.runInNewContext(scripts.join('\n'),{document,window,setTimeout,clearTimeout,innerWidth:390,makeIslandScene:()=>scene,
     requestAnimationFrame(fn){frame=fn;return 1;}});
   function launch(id) {
     get('switch').emit('click');
@@ -766,4 +767,65 @@ test('操作引导和滑招用矢量路径绘制方向，长滑使用双箭头',
   assert.equal(manual[1].transform,icon(buttons[6]).transform);
   assert.equal(manual[2].transform,icon(buttons[5]).transform);
   assert.match(get('moveRule').textContent,/向右长滑/);
+});
+
+test('总分榜每次完赛只提交一次，合并晚到的旧档，低分重玩不倒扣，回放和看榜不重复提交',async()=>{
+  const sends=[],store=new Map([['downhill-stars-v3','23000000000'],
+    ['downhill-total-v1','[15000,8000,0,0,0,0,0,0,0,0,0]']]);
+  const flush=()=>new Promise(resolve=>setImmediate(resolve));
+  const {get,until,swipe,key}=play(true,3,store,{
+    submitScore:async p=>{sends.push({...p});return {score:p.score};},
+    getRankList:async()=>({data:[{rank:1,nickname:'不应存档',score:23000}]}),
+    getMyRank:async()=>({status:'EXACT',rank:1,score:23000})
+  });
+  until(r=>r.flight && r.flight.time>r.flight.duration-.43);
+  swipe(0,-100);
+  until(r=>r.finished);
+  await flush();
+  assert.deepEqual(sends,[{board:1,score:23000}]);
+  get('skip').emit('click');
+  get('replay').emit('click');
+  get('skip').emit('click');
+  get('rankFinish').emit('click');
+  await flush();
+  assert.equal(get('rankMine').textContent,'第 1 名');
+  assert.equal(get('rankTotal').textContent,'23,000');
+  key('keydown','Escape');
+  assert.equal(get('rankView').hidden,true);
+  assert.equal(get('rankResult').hidden,false);
+  assert.equal(sends.length,1);
+  get('retry').emit('click');
+  until(r=>!r.finished);
+  until(r=>r.finished);
+  await flush();
+  assert.equal(sends.length,2);
+  assert.equal(sends[1].score,23000);
+  assert.ok(!Array.from(store.values()).join('').includes('不应存档'));
+});
+
+test('无公开榜权限时仍保留十一关积分，关卡相加，车库看分不提交',async()=>{
+  const store=new Map(),flush=()=>new Promise(resolve=>setImmediate(resolve));
+  let attempts=0;
+  const {get,until,launch}=play(false,null,store,{
+    submitScore:async()=>{attempts++;throw {errCode:1005}},
+    getRankList:async()=>({data:[]}),getMyRank:async()=>({status:'NOT_PARTICIPATING'})
+  });
+  await flush();
+  get('rankOpen').emit('click');await flush();
+  assert.equal(attempts,0);
+  get('rankClose').emit('click');
+  launch(3);until(r=>r.finished);await flush();
+  if(!get('replayBar').hidden)get('skip').emit('click');
+  assert.equal(get('rankLabel').textContent,'总分');
+  get('go').emit('click');
+  launch(4);until(r=>r.finished);await flush();
+  assert.equal(attempts,1);
+  const totals=JSON.parse(store.get('downhill-total-v1'));
+  assert.equal(totals.length,11);
+  assert.ok(totals[0]>0 && totals[1]>0);
+  const next=play(false,null,store);
+  await flush();
+  next.get('rankOpen').emit('click');await flush();
+  assert.equal(next.get('rankTitle').textContent,'我的总分');
+  assert.equal(next.get('rankTotal').textContent.replaceAll(',',''),String(totals[0]+totals[1]));
 });

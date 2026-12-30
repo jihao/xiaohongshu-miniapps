@@ -37,6 +37,27 @@ test('独立头颈的头盔上缘不超过原高度，头宽小于肩宽，前�
   assert.ok(bounds(bar,1)[0]<-.56);
 });
 
+test('车库和骑行的脸、头盔、夹克与背包各取一格插画，贴图坐标和亮度有效',()=>{
+  for(const far of [false,true]){
+    const {body,head}=makeRider(far);
+    for(const [part,cells] of [[head,[1,2]],[body,[3,4]]]){
+      const seen=new Set();
+      for(let i=0;i<part.length;i+=18){
+        if(part[i+5]>=0)continue;
+        const id=Math.floor(-part[i+5]);
+        seen.add(id);
+        for(let j=i;j<i+18;j+=6){
+          const u=part[j+3],v=part[j+4],light=-part[j+5]-id;
+          assert.ok(u>=0 && u<=1 && v>=0 && v<=1 && light>0 && light<1);
+          if(id===1 && u>.01 && u<.99)assert.ok(part[j+2]>0);
+          if(id===4 && u>.01 && u<.99)assert.ok(part[j+2]<-.28);
+        }
+      }
+      assert.deepEqual([...seen],cells);
+    }
+  }
+});
+
 test('五车近景、跟车、十招和回放的变换矩阵与顶点都有效，完整帧不超过原预算',()=>{
   const names=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','materials','gl'];
   const {Island,Tricks,makeIslandScene}=vm.runInNewContext(names.map(s=>fs.readFileSync(
@@ -116,7 +137,8 @@ test('五车近景、跟车、十招和回放的变换矩阵与顶点都有效�
   }
   const ready=Island.create(false,0,5);
   ready.showcase=true;
-  draw(ready,true);
+  // Finish the staggered road uploads before testing vehicle buffer reuse.
+  for(let frame=0;frame<6;frame++)draw(ready,true);
   const cached=[...mesh.keys()];
   ready.vehicle=3;draw(ready,true);
   ready.vehicle=0;draw(ready,true);

@@ -136,6 +136,7 @@ const Forest=(()=>{
     uniform float station;
     uniform sampler2D mirrorMap;
     uniform sampler2D scenery;
+    uniform float painted;
     uniform vec3 anchor;
     uniform vec3 trail;
     uniform vec3 weather;
@@ -181,6 +182,24 @@ const Forest=(()=>{
       float body=exp(-q.x*q.x*3.8-q.y*q.y*1.23);
       return 1.-(.54*body+.32*contact)*trail.z;
     }
+    // Mesh.patch stores a cell index and smooth vertex lighting in blue.
+    vec3 riderColour(){
+      if(tint.b>=0.)return tint;
+      float id=floor(-tint.b);
+      vec2 uv=tint.xy;
+      vec3 c;
+      if(painted>.5){
+        vec2 cell=vec2(mod(id-1.,2.),step(2.5,id));
+        c=texture2D(scenery,(cell+.012+.976*uv)*.5).rgb;
+      }else if(id<1.5){
+        // Keep a readable face even if the image is still decoding.
+        vec2 q=vec2(abs(uv.x-.5),uv.y);
+        float eyes=length((q-vec2(.2,.39))*vec2(1.6,1.));
+        float smile=length((q-vec2(0.,.64))*vec2(1.,.72));
+        c=eyes<.12 || (smile<.19 && q.y>.64)?vec3(.15,.08,.12):vec3(1.,.66,.43);
+      }else c=id<2.5?vec3(1.,.78,.06):id<3.5?vec3(.01,.8,.75):vec3(1.,.43,.05);
+      return c*(2.*fract(-tint.b));
+    }
     vec3 vehicleLight(){
       vec3 local=detail.xyz;
       vec3 v=normalize(-ray);
@@ -193,7 +212,7 @@ const Forest=(()=>{
       float key=max(0.,dot(n,sun)),skyFill=.5+.5*n.y;
       float rim=pow(1.-clamp(dot(n,v),0.,1.),3.);
       float spec=pow(max(0.,dot(n,normalize(v+sun))),22.);
-      vec3 albedo=tint;
+      vec3 albedo=riderColour();
       // Object coordinates keep the stains attached to spinning wheels.
       vec2 uv=local.xy+vec2(.57,-.81)*local.z;
       float dirt=texture2D(specks,uv*.83).r;
@@ -209,6 +228,12 @@ const Forest=(()=>{
         lit=albedo*(.45+skyFill*.45)+mix(vec3(.04,.52,.71),vec3(.77,.06,.45),smoothstep(-.4,.4,n.x))*(.22+.64*rim);
       }else if(biome==12. || biome==0.)lit+=albedo*vec3(.09,.19,.29)*(1.-skyFill);
       else if(biome==9.)lit*=vec3(1.12,.94,.82);
+      // Preserve painted gradients across joints and small facial polygons.
+      if(layer>5.1){
+        lit=mix(albedo,lit,biome==11.?.48:.16);
+        spec*=.16;
+        rim*=.23;
+      }
       return grade(lit+vec3(.11,.155,.19)*rim+vec3(.29,.24,.16)*spec);
     }
     vec3 motion(vec2 uv){

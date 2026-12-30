@@ -82,95 +82,111 @@ function makeRider(far=false) {
   bicycle.rod([0,.719,.432],[0,.744,.451],.074,white);
   bicycle.rod([0,.755,.209],[0,.77,.265],.051,yellow);
   // The helmet and face share a neck pivot. Local +Z points out of the face.
-  const skin=0xffbc87,hair=0x45212b,teal=0x04c6bb,deep=0x006389,denim=0x2c416b;
+  const skin=0xffb077,hair=0x211e30,teal=0x03d6c4,deep=0x006582,denim=0x283b77;
   const both=[-1,1];
-  body.ball([0,1,-.15],[.196,.118,.158],denim,8,4);
-  body.lathe([0,0,-.12],[.215,1,.155],[[.997,0],[1,.92],[1.055,.96,deep],
-    [1.074,1],[1.14,.99,0x028eb0],[1.33,1.02],[1.405,1.05],[1.467,.76],[1.48,0]],teal,12);
-  body.rod([0,1.435,-.086],[0,1.595,-.076],.082,skin,10);
-  body.ball([0,1.433,-.172],[.207,.088,.195],deep,10,4);
-  body.ball([0,1.46,-.182],[.195,.072,.186],teal,10,4);
-  body.rod([0,1.064,.028],[0,1.435,.04],.011,deep,5);
-  body.box([0,1.361,.042],.023,.049,.013,yellow);
-  // Burnt orange hiking pack, contrast piping, shoulder webbing, pocket and pull tab.
-  body.lathe([0,0,-.282],[.181,1,.115],[[1.067,0],[1.085,.8],[1.124,1,dark],
-    [1.338,1],[1.394,.84,0xff9024],[1.422,0]],0xff7621,12);
-  body.cushion([0,1.115,-.391],.25,.123,.088,0xff5325,.043);
-  body.box([0,1.196,-.4],.247,.019,.07,dark);
-  body.box([-.086,1.16,-.441],.018,.046,.023,yellow);
-  body.box([0,1.287,-.399],.119,.058,.021,white);
-  body.tri([-.045,1.296,-.412],[-.017,1.335,-.412],[.013,1.296,-.412],teal);
-  body.tri([-.008,1.296,-.412],[.015,1.325,-.412],[.044,1.296,-.412],deep);
-  for(const d of both) {
-    body.rod([d*.15,1.09,-.011],[d*.126,1.399,.011],.023,denim);
-    body.rod([d*.126,1.399,.011],[d*.134,1.476,-.12],.023,denim);
-    if(far)continue;
-    body.box([d*.137,1.239,.008],.05,.046,.023,yellow);
-    body.rod([d*.141,1.123,-.349],[d*.141,1.36,-.349],.012,0xff9a42,4);
-    body.rod([d*.064,1.453,.006],[d*.072,1.318,.039],.007,white,4);
+  // Each ring has its seam opposite the artwork. Clamp at the edges so a
+  // profile never wraps a second eye or zipper around the back.
+  const unit=x=>Math.min(1,Math.max(0,x));
+  function wrap(mesh,id,steps,rows,point){
+    let prev;
+    for(const [y,r] of rows){
+      const ring=[];
+      for(let i=0;i<=steps;i++){
+        const a=PI*(2*i/steps-1);
+        const [p,u,v,k]=point(y,r,a,sin(a)*r,cos(a)*r);
+        ring.push([p,unit(u),unit(v),k]);
+        if(prev && i)mesh.patch(id,prev[i-1],prev[i],ring[i],ring[i-1]);
+      }
+      prev=ring;
+    }
   }
+  body.ball([0,1,-.15],[.196,.118,.158],denim,8,4);
+  const coat=[[.99,.68],[1.047,1],[1.14,.98],[1.31,1.02],[1.4,1.08],[1.46,.79],[1.485,.4]];
+  wrap(body,3,far?10:16,coat,(y,r,a,x,z)=>[
+    [.22*x,y,-.12+.171*z],.5-a/2.83,(1.47-y)/.463,.83+.15*z-.08*x
+  ]);
+  body.rod([0,1.435,-.086],[0,1.595,-.076],.082,skin,10);
+  body.ball([0,1.453,-.172],[.207,.072,.181],deep,10,4);
+  const pack=[[1.052,.06],[1.077,.8],[1.13,.99],[1.29,1],[1.365,.94],[1.41,.72],[1.426,.05]];
+  wrap(body,4,far?10:16,pack,(y,r,a,x,z)=>[
+    [.19*x,y,-.294-.128*z],.5+a/2.65,(1.426-y)/.374,.82+.18*z-.09*x
+  ]);
   // Unit-length sleeves and trouser legs stretch between the animated joints.
-  const sleeve=(m,r,rows,n)=>m.lathe([0,0,0],[r,1,r],rows,n,8);
-  sleeve(upper,.089,[[-.19,0],[-.09,.78],[.09,1],[.31,.97],[.44,.98,white],[.53,.98,orange],
+  const sleeve=(m,r,rows,n)=>m.lathe([0,0,0],[r,1,r],rows,n,far?8:9);
+  sleeve(upper,.103,[[-.19,0],[-.09,.78],[.09,1],[.31,.97],[.44,.98,white],[.53,.98,orange],
     [.79,.9],[.91,.92],[1,.89],[1.15,.57],[1.2,0]],teal);
-  sleeve(lower,.08,[[-.18,0],[-.105,.74],[.04,1],[.33,1],[.74,.74],[.79,.86],[.96,.76,deep],[1,0]],teal);
-  glove.lathe([0,0,0],[.079,1,.085],[[-.071,0],[-.058,.63],[-.023,.98],[.025,1],
-    [.059,.76,orange],[.073,0,orange]],dark,8);
-  glove.ball([0,-.014,.06],[.054,.033,.047],dark,7,3);
-  sleeve(thigh,.101,[[-.16,0],[-.02,1],[.38,.98],[.84,.85],[1,.84],[1.14,.6],[1.2,0]],denim);
-  sleeve(shin,.084,[[-.15,0],[-.02,.94],[.22,1,0x172846],[.44,.92],[.79,.7],
+  sleeve(lower,.092,[[-.18,0],[-.105,.74],[.04,1],[.33,1],[.74,.74],[.79,.86],[.96,.76,deep],[1,0]],teal);
+  glove.lathe([0,0,0],[.091,1,.097],[[-.071,0],[-.058,.63],[-.023,.98],[.025,1],
+    [.059,.76],[.077,0,0xffb326]],0xff7610,10);
+  glove.ball([0,-.014,.06],[.06,.038,.051],0xd44810,7,3);
+  if(!far)for(const x of [-.041,0,.041])glove.rod([x,.039,.067],[x,.001,.094],.005,0xbc4211,3);
+  sleeve(thigh,.11,[[-.16,0],[-.02,1],[.38,.98],[.84,.85],[1,.84],[1.14,.6],[1.2,0]],denim);
+  sleeve(shin,.094,[[-.15,0],[-.02,.94],[.22,1,0x172846],[.44,.92],[.79,.7],
     [.86,.75,0x405b7e],[.91,.65,white],[1,.64,orange]],denim);
-  shoe.lathe([0,0,.043],[.086,1,.153],[[-.087,0],[-.087,1],[-.066,1],[-.037,1,white],
-    [-.012,.99,0xfdf1d2],[.027,.86,orange],[.042,0,orange]],dark,10);
+  shoe.lathe([0,0,.043],[.095,1,.165],[[-.087,0],[-.083,.89],[-.066,1],[-.037,1,white],
+    [-.012,.99,0xfdf1d2],[.031,.86,orange],[.053,.59,0xff8210],[.061,0,orange]],dark,far?9:10);
   shoe.ball([0,.014,-.018],[.078,.075,.083],0xff7022,8,4);
   if(!far)for(let j=0;j<3;j++)shoe.box([0,.048-j*.007,.035+j*.032],.096,.014,.013,white);
   shoe.box([0,.016,-.103],.05,.063,.02,yellow);
 
-  // A round jaw, cheek volume and a swept fringe under the helmet lip.
-  head.lathe([0,0,.03],[.182,1,.171],[[.012,0],[.037,.55],[.083,.86],[.136,1],
-    [.212,.99],[.295,.91],[.33,0]],skin,16,0,.055);
-  head.ball([0,.205,-.055],[.192,.168,.156],hair,12,5);
+  const cheeks=far?[[-.024,0],[.027,.73],[.13,1],[.22,1.01],[.335,.88]]:
+    [[-.024,0],[-.005,.5],[.027,.75],[.071,.919],[.121,1],[.186,1.016],[.25,.99],[.294,.95],[.335,.88]];
+  wrap(head,1,far?12:20,cheeks,(y,r,a,x,z)=>{
+    const nose=.011*Math.max(0,1-Math.abs(.121-y)*21-Math.abs(a)*3);
+    const light=.82+.19*z-.055*x-.18*unit((.08-y)*10)-.13*unit((y-.244)*17);
+    const width=1.96-.31*unit((.13-y)*19);
+    return [[.202*x,y,.036+.187*z+nose],.5-a/width,(.276-y)/.281,light];
+  });
+  head.ball([0,.201,-.06],[.215,.21,.177],hair,12,5);
   for(const d of both){
     const at=(x,y,z)=>[d*x,y,z];
-    head.ball(at(.18,.151,.016),[.038,.053,.037],skin,7,4);
-    head.ball(at(.159,.233,.096),[.037,.078,.051],hair,7,4);
-    head.rod(at(.189,.29,.074),at(.17,.106,.074),.014,dark,5);
-    head.rod(at(.17,.106,.074),at(.075,.03,.083),.012,dark,5);
-    head.rod(at(.188,.26,-.113),at(.17,.106,.074),.012,dark,4);
-    head.box(at(.17,.115,.074),.026,.033,.029,orange);
-    head.ball(at(.073,.163,.188),[.026,.037,.014],0x311d2e,8,4);
-    if(far)continue;
-    head.ball(at(.194,.151,.039),[.018,.029,.018],0xf47d5a,6,3);
-    head.ball(at(.078,.161,.178),[.039,.044,.015],0xfff7e9,9,4);
-    head.ball([d*.073-.007,.178,.201],[.009,.011,.005],0xffffff,6,3);
-    head.rod(at(.043,.219,.197),at(.085,.23,.183),.011,hair,6);
-    head.rod(at(.085,.23,.183),at(.112,.216,.164),.009,hair,5);
-    head.ball(at(.112,.121,.163),[.023,.011,.009],0xff8460,6,3);
-    head.rod(at(.009,.077,.171),at(.045,.09,.176),.0065,0x81232b,5);
+    head.ball(at(.203,.15,.018),[.041,.058,.041],skin,7,4);
+    head.ball(at(.187,.237,.099),[.034,.082,.052],hair,7,4);
+    head.rod(at(.195,.31,.102),at(.177,.091,.118),.015,dark,5);
+    const buckle=at(.177,.091,.118),jaw=at(.139,.038,.109);
+    head.rod(buckle,jaw,.013,dark,4);
+    head.rod(jaw,at(.049,-.021,.086),.013,dark,4);
+    head.rod(at(.196,.26,-.115),at(.177,.091,.118),.013,dark,4);
+    if(!far){
+      head.ball(at(.218,.15,.044),[.017,.031,.017],0xec704a,6,3);
+      head.ball(at(.179,.091,.119),[.02,.021,.021],orange,6,3);
+    }
   }
+  // A curved, tapering lock under the rim, with one streak of reflected sky.
   if(!far){
-    head.rod([-.012,.077,.171],[.012,.077,.171],.0065,0x81232b,5);
-    head.ball([0,.127,.197],[.022,.019,.017],0xffa46c,7,4,.04);
-    for(let j=-1;j<=1;j++)head.ball([j*.063,.289,.176-j*j*.01],[.059,.046-j*.008,.033],hair,7,3);
+    const fringe=(x,y,z,dx,dy)=>{
+      let last;
+      for(let j=0;j<=5;j++){
+        const t=j/5,r=.044*(1-t*t);
+        const ring=[];
+        for(let i=0;i<6;i++){
+          const a=PI*i/3;
+          ring.push([x+dx*t-r*.29*cos(a),y+dy*t-.028*sin(PI*t)+r*cos(a),z-.045*t*t+r*sin(a)]);
+        }
+        if(last)for(let i=0;i<6;i++){
+          const k=(i+1)%6;
+          head.quad(last[i],last[k],ring[k],ring[i],i===1?0x444865:hair);
+        }
+        last=ring;
+      }
+    };
+    head.ball([0,.321,.16],[.165,.041,.051],hair,12,4);
+    fringe(-.079,.35,.195,.215,-.058);
+    fringe(.06,.316,.178,.214,-.058);
+    fringe(.15,.267,.134,.109,-.049);
   }
-  // Shell and inlaid racing stripes follow the same curved profile.
-  const shell=[[.265,0],[.265,.94],[.281,1],[.302,1.02,orange],[.326,1.02,yellow],
-    [.38,.955,yellow],[.436,.77,yellow],[.472,.48,yellow],[.487,0,yellow]];
-  head.lathe([0,0,.006],[.222,1,.236],shell,dark,20,0,.46);
-  head.lathe([0,.301,.179],[.183,1,.123],[[-.017,0],[-.011,.99],[.001,1,orange],[.018,.9,yellow],[.024,0,yellow]],orange,14,0,.26);
-  const path=shell.slice(3,-1).map(([y,r])=>[y,r]);
-  const arch=path.map(([y,r])=>[y,-r]).concat([[.487,0]],path.reverse());
-  const stripe=(i,x)=>{
-    const [y,r]=arch[i];
-    return [x,y+.002-.002*(x/.036)**2,.006+Math.sign(r)*(.237*Math.sqrt(Math.max(0,r*r-(x/.222)**2))+.002)];
-  };
-  for(let i=0;i<arch.length-1;i++)for(const d of both){
-    head.quad(stripe(i,d*.036),stripe(i,d*.009),stripe(i+1,d*.009),stripe(i+1,d*.036),white);
-  }
+  head.lathe([0,0,.006],[.248,1,.257],[[.303,0],[.303,.95],[.316,1],[.325,1]],dark,20);
+  const shell=far?[[.32,1],[.382,.99],[.451,.78],[.485,.43],[.496,0]]:
+    [[.32,1],[.343,1.016],[.375,.995],[.408,.934],[.441,.811],[.469,.637],[.487,.426],[.496,0]];
+  // Project the racing stripes from above so they meet across the crown.
+  wrap(head,2,far?14:20,shell,(y,r,a,x,z)=>[
+    [.25*x,y,.006+.26*z],.5-.49*x,(.496-y)/.176,.95-.09*x+.045*z
+  ]);
+  head.lathe([0,.322,.191],[.202,1,.129],[[-.015,0],[-.009,.99],[.003,1,orange],[.015,.93,yellow],[.019,0,yellow]],orange,16,0,.26);
   for(const d of both){
-    head.ball([d*.102,.352,-.199],[.044,.014,.027],dark,7,3);
-    head.ball([d*.215,.345,-.024],[.017,.014,.079],dark,7,3);
-    if(!far)head.ball([d*.199,.391,-.014],[.012,.012,.046],0x964212,7,3);
+    head.ball([d*.117,.371,-.217],[.047,.014,.025],dark,7,3);
+    head.ball([d*.241,.371,-.024],[.017,.015,.08],dark,7,3);
+    if(!far)head.ball([d*.225,.41,-.014],[.012,.012,.046],0x964212,7,3);
   }
   for(let j=0;j<16;j++){
     const edge=i=>[sin(i*PI/8)*.51,0,cos(i*PI/8)*.91];

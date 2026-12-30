@@ -9,6 +9,7 @@
 <body>
   <canvas id="island" aria-label="万物皆可速降三维赛道"></canvas>
   <canvas hidden id="trail" aria-label="兼容模式赛道"></canvas>
+  <img hidden id="riderPaint" src="./rider.webp" alt="">
   <img hidden id="trailGround" src="./trail-ground.jpg" alt="">
   <img hidden id="routeGround" src="./routes.webp" alt="">
   <img hidden id="routeTrees" src="./trees.webp" alt="">
@@ -24,6 +25,13 @@
     </svg>
   </button>
   <button id="book" aria-label="操作引导">?</button>
+  <button id="rankOpen" hidden aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M7 5H2c0 5 2 7 7 7m8-7h5c0 5-2 7-7 7M12 14v5m-5 2h10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M5 2h14c0 8-1 14-7 14S5 10 5 2" fill="currentColor"/>
+      <path d="m12 4 1.1 2.6 2.9.3-2.2 1.9.6 2.8-2.4-1.5-2.4 1.5.6-2.8L8 6.9l2.9-.3Z" fill="#ffda40"/>
+    </svg><span id="rankLabel">总分</span>
+  </button>
   </div>
   <header id="title">
     <h1 aria-label="万物皆可速降"><span>万物皆可</span><span>速降</span></h1>
@@ -89,6 +97,7 @@
     <div id="medal" hidden></div>
     <p id="reward" hidden></p>
     <p id="record"></p>
+    <div id="rankResult" hidden><button id="rankFinish" aria-haspopup="dialog"></button></div>
     <small id="meter"></small>
     <button id="home">回车库</button>
     <button id="retry" hidden>重玩</button>
@@ -107,6 +116,20 @@
     <div id="legend" hidden><span>沿线骑行</span><span>准备减速</span><span>下拉刹车</span></div>
     <p id="tip">左右拖动转向 · 冲上橙色跳台</p>
   </footer>
+  <section id="rankView" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rankTitle">
+    <div class="sheet podium">
+      <div class="mapTop"><h2 id="rankTitle">速降总榜</h2><button id="rankClose" aria-label="关闭排行榜">×</button></div>
+      <div class="rankHero">
+        <div><small>我的本机总分</small><strong id="rankTotal"></strong></div>
+        <div><small id="rankCaption"></small><strong id="rankMine"></strong></div>
+      </div>
+      <p id="rankRule">11 关各取最高单局分相加。每星 1000 分，120 秒内每快 0.01 秒加 1 分，再加特技分。</p>
+      <div id="rankHead"><span id="rankKind"></span><span id="rankValue"></span></div>
+      <div id="rankRows" tabindex="0" aria-label="上下滑动查看成绩"></div>
+      <p id="rankNote" role="status"></p>
+      <button id="rankRetry" hidden>重新加载</button>
+    </div>
+  </section>
   <section id="guide" class="overlay" hidden role="dialog" aria-label="操作引导">
     <div class="sheet manual">
       <div class="mapTop"><h2>操作引导</h2><button id="closeGuide" aria-label="关闭引导">×</button></div>
@@ -167,13 +190,15 @@
   <script src="./forest.js"></script>
   <script src="./materials.js"></script>
   <script src="./gl.js"></script>
-  <audio id="wind" src="./audio/wind.wav" preload="auto"></audio>
-  <audio id="tread" src="./audio/tread.wav" preload="auto"></audio>
-  <audio id="launch" src="./audio/launch.wav" preload="auto"></audio>
-  <audio id="landing" src="./audio/landing.wav" preload="auto"></audio>
-  <audio id="crash" src="./audio/crash.wav" preload="auto"></audio>
+  <audio id="wind" src="./audio/wind.mp3" preload="none"></audio>
+  <audio id="tread" src="./audio/tread.mp3" preload="none"></audio>
+  <audio id="launch" src="./audio/launch.mp3" preload="none"></audio>
+  <audio id="landing" src="./audio/landing.mp3" preload="none"></audio>
+  <audio id="crash" src="./audio/crash.mp3" preload="none"></audio>
+  <script src="./samples.js"></script>
   <script src="./sound.js"></script>
   <script src="./poster.js"></script>
+  <script src="./ranking.js"></script>
   <script src="./game.js"></script>
 </body>
 </html>

@@ -58,7 +58,7 @@ test('十一关的路面按赛段铺设，积水边缘和物理边界一致',()=
 });
 
 test('赛道切换复用贴图，延迟解码后补传，WebGL 上下文恢复后重建',()=>{
-  const images={trailGround:{complete:true,naturalWidth:1024},trailPlants:{complete:false,naturalWidth:512},
+  const images={riderPaint:{complete:false,naturalWidth:1024},trailGround:{complete:true,naturalWidth:1024},trailPlants:{complete:false,naturalWidth:512},
     routeGround:{complete:true,naturalWidth:1024},routeTrees:{complete:false,naturalWidth:512}};
   const {Island,makeIslandScene}=setup(images);
   const events={},uploads=[],states=[];
@@ -75,14 +75,15 @@ test('赛道切换复用贴图，延迟解码后补传，WebGL 上下文恢复�
   assert.equal(uploads.length,2);
   draw(7);
   assert.deepEqual(states,[[0,0],[1,0]]);
-  images.routeTrees.complete=images.trailPlants.complete=true;
+  images.riderPaint.complete=images.routeTrees.complete=images.trailPlants.complete=true;
   draw(7);draw(5);draw(7);
-  assert.deepEqual(uploads,[images.trailGround,images.routeGround,images.trailPlants,images.routeTrees]);
+  assert.deepEqual(uploads,[images.trailGround,images.routeGround,images.trailPlants,images.routeTrees,images.riderPaint]);
   events.webglcontextlost({preventDefault(){}});
   events.webglcontextrestored();
   draw(7);
   assert.deepEqual(states.slice(-4),[[0,0],[0,0],[1,0],[1,1]]);
-  assert.equal(uploads.length,8);
+  assert.equal(uploads.length,10);
+  assert.equal(uploads.at(-1),images.riderPaint);
 });
 
 // Reassemble the same partial row uploads that the renderer sends to WebGL.
@@ -140,13 +141,22 @@ test('车辙沿实际转向弯曲，飞跃和摔车处断开，重开清空',()=
   assert.ok(!pixels.some(Boolean));
 });
 test('第七关五车过泥加速时镜像和运动模糊共两次屏幕复制，低画质均关闭',()=>{
-  const {Island,makeIslandScene}=setup();
+  const riderPaint={complete:true,naturalWidth:1024};
+  const {Island,makeIslandScene}=setup({riderPaint});
   const copies=[];
-  let layer=0,count=0;
+  let layer=0,count=0,unit,bound,atlas;
   const gl=new Proxy({
     TEXTURE0:33984,getProgramParameter:()=>true,getUniformLocation:(_,n)=>n,
     uniform1f(name,v){if(name==='layer')layer=v;},
-    drawArrays(_,start,n){if(layer===4)count=n;},
+    createTexture:()=>({}),
+    activeTexture(n){unit=n-33984;assert.ok(unit>=0 && unit<8);},
+    bindTexture(_,texture){if(unit===4)bound=texture;},
+    texImage2D(...args){if(args.at(-1)===riderPaint)atlas=bound;},
+    drawArrays(_,start,n){
+      if(layer===4)count=n;
+      if(layer===4 || layer===5.25)assert.ok(atlas && bound===atlas);
+      if(layer===6)assert.notEqual(bound,atlas);
+    },
     copyTexSubImage2D(...args){copies.push(args.slice(-2));}
   },{get:(o,k)=>o[k] || (()=>{})});
   const scene=makeIslandScene({clientWidth:390,clientHeight:844,addEventListener(){},getContext:()=>gl},()=>{});
@@ -194,4 +204,46 @@ test('浅水、蓝冰和湿天桥开启倒影，干地与普通雪面不复制�
     r.air=1;copies=0;scene.draw(r,2,false);
     assert.equal(copies,0);
   }
+});
+
+test('持续慢帧分级减负，先关闭全屏模糊并保留水面倒影',()=>{
+  const {Island,makeIslandScene}=setup();
+  let copies=0;
+  const gl=new Proxy({getProgramParameter:()=>true,getUniformLocation:(_,n)=>n,
+    copyTexSubImage2D(){copies++;}}, {get:(o,k)=>o[k] || (()=>{})});
+  const canvas={clientWidth:390,clientHeight:844,addEventListener(){},getContext:()=>gl};
+  const scene=makeIslandScene(canvas,()=>{});
+  const r=Island.create(false,0,10);
+  r.s+=10;r.x=-.8;r.v=23;r.y=Island.height(r.s);
+  function measure(ms,n){
+    copies=0;
+    for(let j=0;j<n;j++)scene.sample(ms);
+    scene.draw(r,1,false);
+    return [canvas.width,copies];
+  }
+  assert.deepEqual(measure(78,1),[488,2]);
+  assert.deepEqual(measure(17,20),[488,2]);
+  assert.deepEqual(measure(33,18),[390,1]);
+  assert.deepEqual(measure(52,13),[351,0]);
+});
+
+test('车库每帧最多预备一个远处区块，起步时复用路面几何',()=>{
+  const {Island,Coast,makeIslandScene}=setup();
+  let builds=0;
+  const section=Coast.section;
+  Coast.section=(...args)=>{builds++;return section(...args);};
+  const gl=new Proxy({getProgramParameter:()=>true,getUniformLocation:(_,n)=>n},
+    {get:(o,k)=>o[k] || (()=>{})});
+  const scene=makeIslandScene({clientWidth:390,clientHeight:844,addEventListener(){},getContext:()=>gl},()=>{});
+  const r=Island.create(false,0,5);
+  r.showcase=true;
+  for(let n=0;n<8;n++){
+    const before=builds;
+    scene.draw(r,n/20,true);
+    assert.ok(builds-before<=(n?1:2));
+  }
+  assert.equal(builds,6);
+  r.showcase=false;
+  scene.draw(r,.5,false);
+  assert.equal(builds,6);
 });

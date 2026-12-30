@@ -166,7 +166,7 @@ function makeIslandScene(canvas, status) {
       }else if(layer>4.5){
         gl_FragColor=detail.w>.5?vec4(tint,opacity):vec4(vehicleLight(),1.);
       }else if(layer>3.5){
-        gl_FragColor=vec4(max(tint,vec3(.09)),1.);
+        gl_FragColor=vec4(max(riderColour(),vec3(.09)),1.);
       }else if(layer>2.5){
         vec3 shade=tint.b<0.?(detail.z>6.5?routeMaterial(detail):woodland(detail)):tint;
         gl_FragColor=vec4(grade(airLight(mix(shade,haze,mist))),1.);
@@ -180,7 +180,7 @@ function makeIslandScene(canvas, status) {
     }`;
   let program,loc,world,sky,failures=0,lost=false;
   let line,lookout,stream,effects,models,firstBlock,lastBlock;
-  let calls=0,triangles=0,low=false,slow=0;
+  let calls=0,triangles=0,low=false,balanced=false,slow=0,late=0;
   const basis=new Float32Array(9);
   function upload(data) {
     const buffer=gl.createBuffer();
@@ -197,6 +197,7 @@ function makeIslandScene(canvas, status) {
     reliefMap=texture(2,'reliefMap');
     mirrorMap=texture(3,'mirrorMap',gl.RGB);
     scenery=texture(4,'scenery',gl.RGB);
+    avatar=texture(4,'scenery');
     trackMap=texture(5,'trackMap');
     specks=texture(6,'specks');
     const leaves=texture(1,'plants');
@@ -205,7 +206,8 @@ function makeIslandScene(canvas, status) {
       [texture(0,'groundMap'),'trailGround'],
       [leaves,'trailPlants',0],
       [texture(7,'routeMap'),'routeGround'],
-      [leaves,'routeTrees',512]
+      [leaves,'routeTrees',512],
+      [avatar,'riderPaint']
     ].map(([map,id,y])=>({map,img:document.getElementById(id),y,ready:false}));
   }
   function loadMaps(){
@@ -219,13 +221,21 @@ function makeIslandScene(canvas, status) {
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
       entry.ready=true;
+      if(map===avatar){gl.uniform1f(loc.painted,1);continue;}
       gl.uniform2f(loc.loaded,+maps[0].ready,+maps[1].ready);
       gl.uniform2f(loc.routeLoaded,+maps[2].ready,+maps[3].ready);
     }
   }
+  // Unit 4 holds the background only during blurTerrain. Rebind the atlas
+  // for the mirrored pose and the foreground without a ninth sampler.
+  function bindRider(){
+    if(!avatar)return;
+    gl.activeTexture(gl.TEXTURE0+avatar.unit);
+    gl.bindTexture(gl.TEXTURE_2D,avatar.handle);
+  }
   // Forest texture units 2..6. Both screen copies use the current canvas.
   // Neither requires readPixels, a second canvas or a second WebGL context.
-  let reliefMap,mirrorMap,scenery,trackMap,specks,traces,mirror,collecting=false;
+  let reliefMap,mirrorMap,scenery,avatar,trackMap,specks,traces,mirror,collecting=false;
   const translation=new Float32Array(3);
   function texture(unit,name,format=gl.RGBA){
     const handle=gl.createTexture();
@@ -273,7 +283,7 @@ function makeIslandScene(canvas, status) {
     }
     const a=yaw(r.s)+r.turn*.54+r.drift*.46;
     const base=point(r.s,r.x,r.y-height(r.s));
-    const blur=ready || low || !scenery || r.fall || Math.max(canvas.width,canvas.height)>2048?0:
+    const blur=ready || balanced || !scenery || r.fall || Math.max(canvas.width,canvas.height)>2048?0:
       Math.min(1,.59*Island.smooth((r.v-17)/7)+.74*Math.max(r.boost||0,r.jet||0));
     gl.uniform3fv(loc.anchor,sub(base,view.eye));
     gl.uniform3f(loc.trail,cos(a),-sin(a),1-Island.smooth(r.air/1.2));
@@ -314,6 +324,7 @@ function makeIslandScene(canvas, status) {
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT);
     pose(origin,right,up,front);
+    bindRider();
     gl.uniform1f(loc.layer,4);
     paint(mirror);
     gl.uniform1f(loc.layer,0);
@@ -347,7 +358,7 @@ function makeIslandScene(canvas, status) {
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     loc={};
-    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','loaded','routeLoaded','trail','weather','anchor','shaftA','shaftB','reflected','station'])loc[name]=gl.getUniformLocation(program,name);
+    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','painted','loaded','routeLoaded','trail','weather','anchor','shaftA','shaftB','reflected','station'])loc[name]=gl.getUniformLocation(program,name);
     for(const name of ['pos','colour']){
       loc[name]=gl.getAttribLocation(program,name);
       gl.enableVertexAttribArray(loc[name]);
@@ -378,7 +389,7 @@ function makeIslandScene(canvas, status) {
   function resize() {
     if(lost || canvas.clientWidth===0) return;
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    const dpr=Math.min(window.devicePixelRatio||1,low?1:1.25,Math.sqrt((low?680000:1150000)/(w*h)));
+    const dpr=Math.min(window.devicePixelRatio||1,low?.9:balanced?1:1.25,Math.sqrt((low?430000:balanced?680000:1150000)/(w*h)));
     const width=Math.round(w*dpr),height=Math.round(h*dpr);
     if(canvas.width!==width)canvas.width=width;
     if(canvas.height!==height)canvas.height=height;
@@ -553,9 +564,10 @@ function makeIslandScene(canvas, status) {
     const spine=rotate(v,forward,bend),chest=rotate(forward,v,-bend);
     const torso=(x,y,z)=>add(hip,add(mul(u,x),add(mul(spine,y-1),mul(chest,z+.15))));
     pose(torso(0,0,0),u,spine,chest);
+    if(!collecting)gl.uniform1f(loc.layer,5.25);
     paint(rider.body);
     // Look through the bend and hold the horizon while pumping the suspension.
-    const lift=Math.min(.73,bend*.72-pitch*.74)-.09*t.tuck+(r.showcase?.105:0);
+    const lift=Math.min(.73,bend*.72-pitch*.74)-.09*t.tuck+(r.showcase?.175:0);
     const neckUp=rotate(spine,chest,-lift),gaze=rotate(chest,spine,lift);
     const look=r.showcase?-.61+.18*sin(time*.71):r.turn*.63+r.drift*.27;
     pose(torso(0,1.51,-.076),rotate(u,gaze,-look),neckUp,rotate(gaze,u,look));
@@ -632,7 +644,8 @@ function makeIslandScene(canvas, status) {
       if(blocks[mid].end<r.s-10)lo=mid+1;
       else hi=mid;
     }
-    const limit=r.s+(r.showcase?12:165);
+    const limit=r.s+(low?115:balanced?145:165);
+    const detailLimit=r.s+(low?46:balanced?72:100);
     for(let i=firstBlock;i<lastBlock;i++){
       const b=blocks[i];
       if(i>=lo && b.start<=limit)continue;
@@ -641,20 +654,27 @@ function makeIslandScene(canvas, status) {
       b.ground=b.detail=b.pending=null;
     }
     firstBlock=lastBlock=lo;
+    // Build one future section per garage frame so the first ride frame
+    // doesn't have to allocate the entire visible descent at once.
+    let warmed=false;
     while(lastBlock<blocks.length && blocks[lastBlock].start<=limit) {
-      const b=blocks[lastBlock++];
+      const b=blocks[lastBlock];
+      const ahead=r.showcase && b.start>r.s+12;
+      if(ahead && warmed && !b.ground)break;
+      lastBlock++;
       if(!b.ground) {
         const geometry=Coast.section(b.start,b.end,r.finish);
         b.ground=upload(geometry.ground);
         b.pending=geometry.detail;
+        if(ahead)warmed=true;
       }
-      paint(b.ground);
-      if(b.start<r.s+(low?46:100)){
+      if(!ahead)paint(b.ground);
+      if(b.start<detailLimit){
         if(!b.detail) {
           b.detail=upload(b.pending);
           b.pending=null;
         }
-        if(b.detail.count)paint(b.detail);
+        if(!ahead && b.detail.count)paint(b.detail);
       }
     }
     gl.uniform1f(loc.layer,0);
@@ -677,6 +697,7 @@ function makeIslandScene(canvas, status) {
       if(line.count)paint(line);
     }
     foot=ready || r.preview?null:point(r.s,r.x,r.y-height(r.s));
+    bindRider();
     gl.uniform1f(loc.layer,5);
     const rig=drawBike(r,time);
     gl.uniform1f(loc.layer,0);
@@ -701,8 +722,12 @@ function makeIslandScene(canvas, status) {
   }
   function sample(dt) {
     if(low) return;
+    // Ignore isolated stalls. At sustained 30 fps remove the full-screen
+    // copy first, keeping reflections, shafts, the rider and the DOM sharp.
     slow=Math.max(0,slow+(dt>40?1:-.4));
-    if(slow>=12) { low=true; resize(); }
+    late=Math.max(0,late+(dt>26?1:-.6));
+    if(slow>=12) { balanced=low=true;resize(); }
+    else if(!balanced && late>=16) { balanced=true;resize(); }
   }
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
