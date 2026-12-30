@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>万物皆可速降</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="island" aria-label="万物皆可速降三维赛道"></canvas>
+  <canvas hidden id="trail" aria-label="兼容模式赛道"></canvas>
+  <img hidden id="trailGround" src="./trail-ground.jpg" alt="">
+  <img hidden id="trailPlants" src="./trail-plants.png" alt="">
+  <div id="tools">
+  <button id="sound" aria-label="关闭音效" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <path class="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+        <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+      </g>
+    </svg>
+  </button>
+  <button id="book" aria-label="操作引导">?</button>
+  </div>
+  <header id="title">
+    <h1 aria-label="万物皆可速降"><span>万物皆可</span><span>速降</span></h1>
+    <div class="route"><span id="route"></span><button id="switch">地图
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 3l5-2v12l-5 2zM6 1l4 2v12l-4-2zM11 3l5-2v12l-5 2z"/></svg>
+    </button></div>
+  </header>
+  <section id="garage" hidden>
+    <button id="prevRide" aria-label="上一辆"></button>
+    <div class="card"><h2 id="rideName"></h2><p id="trait"></p><div id="dots"></div></div>
+    <button id="nextRide" aria-label="下一辆"></button>
+  </section>
+  <section id="hud" hidden>
+    <div class="speed"><b id="speed">0</b> km/h</div>
+    <div class="progress"><strong id="clock"></strong><div><i id="bar"></i></div><small id="remain"></small></div>
+    <button id="pause" aria-label="暂停"><i></i><i></i></button>
+  </section>
+  <div id="rigState" hidden></div>
+  <div id="trickScore" hidden></div>
+  <div id="trickPad" hidden>
+    <div id="dial" role="img">
+      <svg class="rim" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="45"/>
+        <circle id="routeArc" cx="50" cy="50" r="45"/>
+      </svg>
+      <svg id="symbol" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+        <path id="glyph"/>
+      </svg>
+      <div class="reading"><b id="value"></b><small id="unit"></small></div>
+      <strong id="caption"></strong>
+    </div>
+    <div id="flightClock" role="img" hidden>
+      <svg class="rim" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="45"/>
+        <circle id="timeArc" cx="50" cy="50" r="45"/>
+      </svg>
+      <div class="airReadout"><b id="seconds"></b> 秒 <strong id="range"></strong></div>
+    </div>
+  </div>
+  <section id="gallery" hidden>
+    <h2 id="moveName"></h2>
+    <div id="moves"><p id="moveRule">贴合坡面落地 · 偏转过大会摔车</p><div id="choices"></div></div>
+    <div class="moveActions"><button id="backGuide">返回引导</button><button id="useMove">设为滑动提示</button></div>
+  </section>
+  <div id="hint" hidden></div>
+  <div id="steering" hidden role="img" aria-label="方向摇杆，前推加速，后拉刹车，左右转向">
+    <span></span>
+    <i class="north"></i><i class="east"></i><i class="south"></i><i class="west"></i>
+    <b>加速</b><b>刹车</b>
+    <svg class="rim" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="45"/>
+      <circle id="powerArc" cx="50" cy="50" r="45"/>
+    </svg>
+  </div>
+  <section id="panel" hidden>
+    <h2 id="heading"></h2>
+    <strong id="result"></strong>
+    <div id="stats"></div>
+    <div id="summary"></div>
+    <div id="turns"></div>
+    <div id="bestJump"></div>
+    <div id="vehicleStats"></div>
+    <div id="medal" hidden></div>
+    <p id="reward" hidden></p>
+    <p id="record"></p>
+    <small id="meter"></small>
+    <button id="home">回车库</button>
+    <button id="retry" hidden>重玩</button>
+    <button id="replay">看翻车</button>
+    <button id="poster">晒战绩</button>
+    <button id="reset">重新出发</button>
+  </section>
+  <div id="replayBar" hidden><strong>翻车回放 · 0.5×</strong><button id="skip">跳过</button></div>
+  <section id="postView" hidden>
+    <canvas id="print" width="720" height="960" aria-label="本局战绩海报"></canvas>
+    <p id="saveTip"></p>
+    <div><button id="closePost">返回</button><button id="savePost">保存海报</button></div>
+  </section>
+  <footer>
+    <button id="go"><span id="action">开始速降</span><i></i><i></i></button>
+    <div id="legend" hidden><span>沿线骑行</span><span>准备减速</span><span>下拉刹车</span></div>
+    <p id="tip">左右拖动转向 · 冲上橙色跳台</p>
+  </footer>
+  <section id="guide" class="overlay" hidden role="dialog" aria-label="操作引导">
+    <div class="sheet manual">
+      <div class="mapTop"><h2>操作引导</h2><button id="closeGuide" aria-label="关闭引导">×</button></div>
+      <div class="lesson"><i id="lessonSteer" aria-hidden="true"></i><div><strong>左手操控摇杆</strong><p>前推加速，后拉刹车。左右转向，松手回中。</p></div></div>
+      <div class="lesson"><i id="lessonDrift" aria-hidden="true"></i><div><strong>看箭头过弯</strong><p id="rideAdvice"></p></div></div>
+      <div id="airGuide">
+        <div class="lesson"><i id="lessonJump" aria-hidden="true"></i><div><strong>压车起跳</strong><p>对准橙色加速带，前推蓄力。坡沿提示「松手」时放开，飞得更远。</p></div></div>
+        <div class="lesson"><i id="lessonSwipe" aria-hidden="true"></i><div><strong>右手滑动出招</strong><p>腾空后在空白处上滑做前空翻，下滑做后空翻。滑一下松一次，连续滑动能连招。</p></div></div>
+        <div class="lesson"><i id="lessonLand" aria-hidden="true"></i><div><strong>留时间落地</strong><p>左手可以一直控方向。倒计时变红就收招，车轮没转正容易摔车。</p></div></div>
+      </div>
+      <div class="guideActions"><button id="showMoves">看 10 招演示</button><button id="dismiss">知道了</button></div>
+    </div>
+  </section>
+  <section id="atlas" class="overlay" hidden role="dialog" aria-label="选择赛道">
+    <div class="world">
+      <div class="mapHead">
+        <div class="mapTop"><h2>速降地图</h2><span id="mapProgress"></span><button id="closeAtlas" aria-label="关闭地图">×</button></div>
+        <div class="prize"><strong id="totalStars"></strong><span id="nextPrize"></span></div>
+        <p class="distances">第 1–10 关每关 960 米 · 第 11 关 1.2 公里</p>
+      </div>
+      <div id="mapScroll" tabindex="0" aria-label="上下滑动浏览十一关">
+        <div class="land">
+          <img src="./map.svg" alt="" draggable="false">
+        <button class="course" id="course3"><em id="stars0"></em></button>
+        <button class="course" id="course4"><em id="stars1"></em></button>
+        <button class="course" id="course7"><em id="stars2"></em></button>
+        <button class="course" id="course1"><em id="stars3"></em></button>
+        <button class="course" id="course8"><em id="stars4"></em></button>
+        <button class="course" id="course9"><em id="stars5"></em></button>
+        <button class="course" id="course5"><em id="stars6"></em></button>
+        <button class="course" id="course10"><em id="stars7"></em></button>
+        <button class="course" id="course6"><em id="stars8"></em></button>
+        <button class="course" id="course11"><em id="stars9"></em></button>
+        <button class="course" id="course0"><em id="stars10"></em></button>
+        </div>
+        <div class="coming">后续关卡开发中</div>
+      </div>
+      <div class="mapFoot">
+        <div class="pageMap">
+          <button id="mapUp" aria-label="向上翻地图"></button>
+          <p id="mapTip" role="status"></p>
+          <button id="mapDown" aria-label="向下翻地图"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./race.js"></script>
+  <script src="./scene.js"></script>
+  <script src="./tricks.js"></script>
+  <script src="./fleet.js"></script>
+  <script src="./island.js"></script>
+  <script src="./mesh.js"></script>
+  <script src="./coast.js"></script>
+  <script src="./rider.js"></script>
+  <script src="./vehicles.js"></script>
+  <script src="./effects.js"></script>
+  <script src="./gl.js"></script>
+  <audio id="wind" src="./audio/wind.wav" preload="auto"></audio>
+  <audio id="tread" src="./audio/tread.wav" preload="auto"></audio>
+  <audio id="launch" src="./audio/launch.wav" preload="auto"></audio>
+  <audio id="landing" src="./audio/landing.wav" preload="auto"></audio>
+  <audio id="crash" src="./audio/crash.wav" preload="auto"></audio>
+  <script src="./sound.js"></script>
+  <script src="./poster.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

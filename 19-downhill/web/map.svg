@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="1352" viewBox="0 0 360 1352">
+<defs>
+  <linearGradient id="land" x2="0" y2="1">
+    <stop stop-color="#bce986"/><stop offset=".25" stop-color="#e2ef9e"/><stop offset=".39" stop-color="#ffca79"/>
+    <stop offset=".53" stop-color="#ffdd8a"/><stop offset=".62" stop-color="#b6e498"/><stop offset=".75" stop-color="#a4dfea"/>
+    <stop offset=".85" stop-color="#eafaff"/><stop offset="1" stop-color="#98daff"/>
+  </linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#39bffc"/><stop offset=".55" stop-color="#fffde0"/></linearGradient>
+  <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#f86d52"/><stop offset=".6" stop-color="#ffdf78"/></linearGradient>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#212269"/><stop offset=".57" stop-color="#fe77bf"/></linearGradient>
+  <linearGradient id="lights" x2=".7" y2=".5"><stop stop-color="#142467"/><stop offset=".5" stop-color="#5e5afe"/><stop offset=".8" stop-color="#4af2cb"/><stop offset="1" stop-color="#11639b"/></linearGradient>
+  <g id="fir">
+    <ellipse cy="2" rx="9" ry="4" fill="#175654" opacity=".22"/>
+    <path d="M0 3v-12" stroke="#71533d" stroke-width="4"/>
+    <path fill="#269569" d="M-9-4l5-11h-3l7-14 7 14H4L9-4z"/>
+    <path fill="#68c756" d="M-9-5l5-10h-3l7-14v19z"/>
+  </g>
+  <g id="grove"><use xlink:href="#fir" x="-10"/><use xlink:href="#fir" transform="translate(5 -8) scale(1.35)"/><use xlink:href="#fir" transform="translate(15 2) scale(.8)"/></g>
+  <g id="cloud" fill="#fff"><path d="M-28 0a10 10 0 0 1 13-10 16 16 0 0 1 31-2A12 12 0 0 1 30 0z"/></g>
+  <g id="bloom"><ellipse rx="13" ry="4" fill="#ae7957" opacity=".32"/><path d="M0 0v-19m0 14l10-9" stroke="#765050" stroke-width="4"/>
+    <circle cy="-19" r="13" fill="#ef6793"/><circle cx="9" cy="-17" r="9" fill="#ff8fb0"/><circle cx="-7" cy="-23" r="10" fill="#ffb7ca"/><circle cy="-30" r="7" fill="#ffc9d3"/>
+  </g>
+  <g id="mesa"><ellipse rx="23" ry="6" fill="#dc9856"/><path d="M-20 0l7-11 3-20 18-3 5 21 8 14z" fill="#dc7045"/><path d="M-20 0l7-11 3-20 11 2-4 20-6 10z" fill="#fc9b4b"/><path d="M-10-31l6-5 12 2-7 5z" fill="#ffd77b"/></g>
+  <g id="cactus" fill="none" stroke="#30866d" stroke-width="5" stroke-linecap="round"><path d="M0 0v-29m0 17q-10 0-9-9m10 15q9 1 8-10"/></g>
+  <g id="peak"><path d="M-35 0L-4-52 35 0z" fill="#75bbdc"/><path d="M-4-52L35 0H5z" fill="#537ead"/><path fill="#fff" d="M-21-23l17-29 21 28-14-7-5 10-4-12z"/></g>
+  <g id="boat"><path fill="#fff" d="M-11 0h11v-20zm14-14V0h8z"/><path d="M-13 3h26l-5 5H-7z" fill="#ee5946"/></g>
+  <g id="house"><path fill="#fffbdb" d="M-12 0v-16h24V0z"/><path d="M-16-14L-4-26H8l8 12z" fill="#fa8159"/><path d="M-6-10v5m9-5v10" stroke="#596379" stroke-width="5"/></g>
+  <g id="tower"><path fill="#516789" d="M-11 0v-55l14-4 9 4V0z"/><path fill="#86c9ea" d="M-11 0v-55l14-4V0z"/><path stroke="#c5f5ff" stroke-width="8" stroke-dasharray="4 4" d="M-4-51V0"/></g>
+  <g id="pinehill"><path fill="#78c96b" d="M0 66Q21 27 61 54Q77 36 100 41V100H0Z"/><path fill="#b6de55" d="M0 51Q36 47 100 64V100H0Z"/><use xlink:href="#grove" transform="translate(24 63) scale(.62)"/></g>
+  <g id="bend"><path fill="#fff7ce" d="M50 49C127 62 8 66 88 100H8C-16 64 111 63 50 49"/><path fill="#49536b" d="M50 49C119 62 16 66 82 100H13C-10 64 109 63 50 49"/><path d="M50 49C111 61 16 70 47 100" fill="none" stroke="#ffde63" stroke-width="2" stroke-dasharray="6 4"/></g>
+  <g id="day"><path fill="url(#sky)" d="M0 0h100v100H0z"/><circle cx="68" cy="26" r="11" fill="#ffe971"/><use xlink:href="#cloud" transform="translate(21 27) scale(.64)"/><use xlink:href="#cloud" transform="translate(84 37) scale(.46)"/></g>
+  <g id="ocean"><path fill="#2dbbe7" d="M0 43h100v57H0z"/><path fill="#0a9ace" d="M0 69l100-10v41H0z"/><path stroke="#fff" stroke-width="2" d="M6 52h13m16-4h11m9 19h24m-47 9h20m31-21h9M11 63h11"/></g>
+  <clipPath id="round"><circle cx="50" cy="50" r="46"/></clipPath>
+  <path id="route" d="M100-20V76c0 72 160 48 160 120s-160 48-160 120 160 48 160 120-160 48-160 120 160 48 160 120-160 48-160 120 160 48 160 120-160 48-160 120 160 48 160 120-160 48-160 120v94"/>
+  <pattern id="grass" width="73" height="61" patternUnits="userSpaceOnUse"><path fill="none" stroke="#448e66" stroke-width="2" opacity=".25" stroke-linecap="round" d="M9 9l3 4 2-6m39 32 3 3 1-5"/><circle r="2" cx="30" cy="35" fill="#fff" opacity=".7"/></pattern>
+  <path id="river" d="M400-20C301 62 399 143 260 166S-19 186 43 310s296 11 342 96-45 144-57 226S42 639-25 756"/>
+</defs>
+<!-- A single vertical trail, from the foothills to the glacier. -->
+<path fill="url(#land)" d="M0 0h360v1352H0z"/>
+<path fill="#96d975" d="M0 0h360v27C287-2 215 62 161 48S69 12 0 84zm0 201c84 86 184-55 276 64S126 342 0 374z"/>
+<path fill="#ffb567" d="M0 448l35 39 23 103-58 42zm360 12-63 36-81 2-76 46 53-7 72-23 95 6z"/>
+<path fill="#80cf96" d="M0 663q54 44 121 27t140 60Q54 725 0 874z"/>
+<path fill="url(#grass)" d="M0 0h360v1352H0z"/>
+<g fill="none" stroke-linecap="round">
+  <use xlink:href="#river" stroke="#fff3be" stroke-width="53"/>
+  <use xlink:href="#river" stroke="#78e1e9" stroke-width="41"/>
+  <use xlink:href="#river" stroke="#46c4e0" stroke-width="28"/>
+  <use xlink:href="#river" stroke="white" opacity=".6" stroke-width="2" stroke-dasharray="16 28"/>
+</g>
+<use xlink:href="#grove" x="19" y="103"/><use xlink:href="#grove" x="179" y="34"/><use xlink:href="#house" x="218" y="28"/>
+<use xlink:href="#house" x="61" y="140"/><use xlink:href="#grove" x="26" y="162"/><use xlink:href="#tower" x="322" y="201"/>
+<use xlink:href="#tower" x="345" y="212"/><use xlink:href="#grove" x="330" y="240"/>
+<use xlink:href="#bloom" x="25" y="240"/><use xlink:href="#bloom" x="52" y="270"/><use xlink:href="#bloom" x="308" y="284"/>
+<use xlink:href="#bloom" x="334" y="295"/><use xlink:href="#bloom" x="25" y="375"/><use xlink:href="#bloom" x="62" y="401"/>
+<use xlink:href="#boat" x="305" y="371"/><use xlink:href="#grove" x="340" y="476"/>
+<use xlink:href="#mesa" x="42" y="516"/><use xlink:href="#mesa" x="14" y="529"/><use xlink:href="#cactus" x="26" y="606"/>
+<use xlink:href="#mesa" x="317" y="527"/><use xlink:href="#cactus" x="330" y="539"/><use xlink:href="#mesa" x="351" y="533"/>
+<use xlink:href="#boat" x="110" y="687"/><use xlink:href="#grove" x="30" y="791"/><use xlink:href="#grove" x="340" y="803"/>
+<use xlink:href="#grove" x="309" y="759"/><use xlink:href="#grove" x="40" y="881"/><use xlink:href="#house" x="74" y="875"/>
+<use xlink:href="#tower" x="342" y="923"/><use xlink:href="#tower" x="318" y="953"/>
+<path fill="#fff" d="M0 957q70 78 190 31t170-25v111l-93-78-101 68L0 1133z"/>
+<use xlink:href="#peak" x="21" y="1045"/><use xlink:href="#peak" x="306" y="1014"/><use xlink:href="#peak" x="345" y="1028"/>
+<use xlink:href="#peak" x="94" y="1119"/><use xlink:href="#peak" x="36" y="1110"/><use xlink:href="#peak" x="333" y="1205"/>
+<g fill="none">
+  <use xlink:href="#route" stroke="#417073" opacity=".32" stroke-width="35" y="4"/>
+  <use xlink:href="#route" stroke="#fff9ce" stroke-width="31"/>
+  <use xlink:href="#route" stroke="#59758a" stroke-width="23"/>
+  <use xlink:href="#route" stroke="#fffad9" stroke-dasharray="10 8" stroke-width="3"/>
+</g>
+<g fill="#fff" opacity=".88"><use xlink:href="#cloud" x="265" y="139"/><use xlink:href="#cloud" x="164" y="288"/><use xlink:href="#cloud" x="53" y="625"/><use xlink:href="#cloud" x="338" y="888"/><use xlink:href="#cloud" x="23" y="977"/><use xlink:href="#cloud" x="160" y="1216"/></g>
+<use xlink:href="#peak" x="32" y="1280"/><use xlink:href="#peak" x="338" y="1321"/>
+<use xlink:href="#cloud" x="205" y="1328"/><use xlink:href="#cloud" x="268" y="1230"/>
+<!-- Original scene miniatures. -->
+<g transform="translate(50 26)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#peak" transform="translate(45 55) scale(.68)"/><use xlink:href="#pinehill"/>
+  <use xlink:href="#bend"/><use xlink:href="#grove" transform="translate(86 73) scale(.8)"/>
+</g>
+<g transform="translate(210 146)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#tower" x="21" y="65"/><use xlink:href="#tower" x="46" y="79"/><use xlink:href="#tower" x="76" y="68"/>
+  <path fill="#626c86" d="M0 54h100v46H0z"/><path stroke="#fff8d3" stroke-width="2" d="M10 67h80M0 76l29-22M100 80L70 54M45 55l-9 45m23-45 4 45"/>
+  <path stroke="#193c64" stroke-width="4" d="M59 55V23"/><rect x="43" y="19" width="32" height="30" rx="4" fill="#1569b4" stroke="white" stroke-width="2"/>
+  <path fill="none" stroke="#fff" stroke-width="4" d="M55 43V26h6a5 5 0 1 1 0 10h-6"/>
+</g>
+<g transform="translate(50 266)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#ocean"/>
+  <path fill="#90c455" d="M0 43l66 3-9 8 17 7-25 39H0z"/><path fill="#ffdeb1" d="M61 46C26 62 105 61 53 100H7c75-46 6-30 54-54"/>
+  <use xlink:href="#bloom" transform="translate(23 73) scale(1.8)"/><use xlink:href="#bloom" transform="translate(81 54) scale(1.4)"/><use xlink:href="#bloom" transform="translate(43 50) scale(.8)"/>
+  <path stroke="#fa74a7" stroke-width="3" d="M41 74l3 2m9-46 4 2m19 28 3 2M41 64l3-2"/>
+</g>
+<g transform="translate(210 386)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#ocean"/><use xlink:href="#boat" x="65" y="51"/>
+  <path fill="#ffdb82" d="M0 40l28 28 72 9v23H0z"/><path fill="none" stroke="#9a5c43" stroke-width="5" d="M32 74Q48 34 26 21"/>
+  <path fill="#188058" d="M34 35Q9 56 8 45q-4-12 26-10-18-18-23-9 2-16 23 7-1-23 16-20L36 34q23-12 26 6L36 35q16 9 7 20z"/>
+</g>
+<g transform="translate(50 506)" clip-path="url(#round)">
+  <path fill="url(#sunset)" d="M0 0h100v100H0z"/><circle cx="56" cy="36" r="16" fill="#fff0a4"/>
+  <path fill="#dd5a31" d="M0 56h100v44H0z"/><use xlink:href="#mesa" transform="translate(22 67) scale(1.6)"/><use xlink:href="#mesa" transform="translate(82 57) scale(1.2)"/>
+  <path fill="#ffbd69" d="M58 53L35 64l29 8-54 28h69l-2-31-30-6z"/><use xlink:href="#cactus" x="23" y="73"/>
+</g>
+<g transform="translate(210 626)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#ocean"/>
+  <path stroke="#243f61" fill="none" stroke-width="3" d="M20 63l11-48 42 16-2 14m-24-1v-8"/>
+  <path fill="none" stroke="#ee802a" stroke-width="6" d="M29 59V31h52M39 60V32"/><path fill="#29547b" d="M5 70h86L73 88H24z"/>
+  <path stroke-width="14" stroke="#ff5944" d="M25 61h28"/><path stroke="#ffd02c" stroke-width="14" d="M55 61h28"/>
+  <path stroke="#912d22" opacity=".5" stroke-width="10" stroke-dasharray="2 4" d="M29 61h51"/>
+</g>
+<g transform="translate(50 746)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#peak" x="51" y="65"/><use xlink:href="#pinehill"/>
+  <path fill="#c7884a" d="M45 46q45 10-39 42l93 10Q34 72 69 62z"/><use xlink:href="#grove" x="80" y="57"/><use xlink:href="#grove" x="16" y="56"/>
+  <g fill="#73402d"><ellipse cx="48" cy="72" rx="14" ry="5"/><ellipse cx="59" cy="60" rx="7" ry="3"/><circle cx="33" cy="60" r="3"/><circle cx="70" cy="72" r="4"/></g>
+</g>
+<g transform="translate(210 866)" clip-path="url(#round)">
+  <path fill="url(#dusk)" d="M0 0h100v100H0z"/><circle cx="58" cy="33" r="11" fill="#ffb57b"/>
+  <path fill="#28225d" d="M0 19h28v23h7V30h9v22h18V36h7V17h20v22h11v61H0z"/>
+  <path stroke="#44ebff" stroke-width="7" stroke-dasharray="3 3" d="M20 19v40m63-37v28M39 32v14"/>
+  <path stroke="#ff58d4" stroke-width="3" fill="none" d="M29 27v30M71 18v31L54 55l50 21M0 79l45-24-45 5"/>
+  <path stroke="#66fbff" stroke-width="3" d="M18 87l29-30m5 0 26 29"/>
+</g>
+<g transform="translate(50 986)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#peak" x="22" y="69"/><use xlink:href="#peak" transform="translate(54 80) scale(1.38)"/>
+  <path fill="#faffff" d="M0 50Q66 83 100 45v55H0z"/><path fill="#a4ddff" d="M56 61l-22 9 39 12-35-15z"/>
+  <use xlink:href="#grove" transform="translate(16 71) scale(.75)"/><use xlink:href="#grove" transform="translate(83 78) scale(.76)"/>
+</g>
+<g transform="translate(210 1106)" clip-path="url(#round)">
+  <path fill="url(#lights)" d="M0 0h100v100H0z"/>
+  <path fill="#56fdbf" d="M0 38Q47 9 45 27T98 8Q48 66 37 33T0 38"/><path fill="#523677" d="M0 60l20-21 16 15 13-12 8 8 17-17 26 22v45H0z"/>
+  <path fill="#75eaff" d="M0 54h100v46H0z"/><path fill="#5398ff" d="M76 53L29 64l19 6-26 13 35-12-13-8z"/>
+  <path fill="#efffff" d="M5 45l13 8 5-26 12 35-27 9zm52 30 17-25 2 9 14-20 4 35z"/>
+  <path stroke="#fff" stroke-width="2" d="M64 15v8m-4-4h8m-38 3v4m-2-2h4"/>
+</g>
+<g transform="translate(50 1226)" clip-path="url(#round)">
+  <use xlink:href="#day"/><use xlink:href="#peak" x="35" y="60"/><use xlink:href="#pinehill"/><use xlink:href="#bend"/>
+  <path d="M52 76V19" stroke="#193650" stroke-width="4"/>
+  <path fill="white" d="M54 19h32v24H54z"/>
+  <path fill="#172641" d="M54 19h8v8h-8zM70 19h8v8h-8zM62 27h8v8h-8zM78 27h8v8h-8zM54 35h8v8h-8zM70 35h8v8h-8z"/>
+  <circle cx="52" cy="18" r="4" fill="#ffc421"/>
+  <use xlink:href="#cloud" transform="translate(77 74) scale(.68)"/>
+</g>
+</svg>

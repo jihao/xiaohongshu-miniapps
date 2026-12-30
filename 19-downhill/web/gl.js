@@ -1,0 +1,619 @@
+'use strict';
+function makeIslandScene(canvas, status) {
+  const gl=canvas.getContext('webgl',{alpha:false,antialias:true,depth:true,stencil:false});
+  if(!gl) return null;
+  const {sin,cos}=Math;
+  const {add,mul,cross,norm,sub,right,up,front}=Mesh;
+  const origin=[0,0,0],neutral=Tricks.pose(0,0);
+  const {point,yaw,height,slope}=Island;
+  const vertex=`
+    attribute vec3 pos;
+    attribute vec3 colour;
+    attribute vec4 stamp;
+    uniform mat3 model;
+    uniform float shadow;
+    uniform vec3 offset;
+    uniform vec3 eye;
+    uniform mat3 view;
+    uniform vec2 focal;
+    uniform mediump float sky;
+    uniform mediump float layer;
+    varying mediump vec4 detail;
+    varying mediump float opacity;
+    varying mediump vec3 tint;
+    varying mediump float mist;
+    void main(){
+      opacity=1.;
+      detail=stamp;
+      if(layer>2.5 && colour.b<0.)
+        detail=vec4(colour.xy,floor(-colour.b),2.*fract(-colour.b));
+      if(layer>.5 && layer<1.5)detail=vec4(pos.xz*.24,step(.1,pos.y),0.);
+      if(shadow>0.5)opacity=.55*(1.-smoothstep(.05,1.,length(pos.xz/vec2(.51,.91))));
+      if(sky>0.5){
+        gl_Position=vec4(pos.xy,1.,1.);
+        tint=vec3(0.);
+        mist=0.;
+      }else{
+        vec3 p=view*(model*pos+offset-eye);
+        gl_Position=vec4(p.xy*focal,p.z*1.00051-.32,p.z);
+        tint=colour;
+        if(layer>2.5 && detail.z==3.)tint.r=1.-clamp(abs(pos.y-eye.y)/length(p),0.,1.);
+        mist=layer>2.5?smoothstep(12.,153.,p.z)*.94:smoothstep(26.,285.,p.z)*.77;
+      }
+    }`;
+  const fragment=`
+    precision mediump float;
+    uniform mediump float layer;
+    varying mediump vec4 detail;
+    varying mediump float opacity;
+    varying mediump vec3 tint;
+    varying mediump float mist;
+    uniform mediump float sky;
+    uniform vec2 size;
+    uniform float seconds;
+    uniform float biome;
+    uniform sampler2D groundMap;
+    uniform sampler2D plants;
+    uniform vec2 loaded;
+    // Mirror the four quadrants independently. Inset keeps adjacent materials
+    // out of the first mip levels. All coordinates are in local metres.
+    vec3 tile(vec2 uv,vec2 cell){
+      vec2 t=abs(fract(uv*.5)*2.-1.);
+      return texture2D(groundMap,cell*.5+.012+.476*t).rgb;
+    }
+    vec3 woodland(vec4 m){
+      vec2 p=m.xy;
+      float id=m.z;
+      if(id>3.5){
+        if(loaded.y<.5)discard;
+        vec2 uv=id<4.5?vec2(.445*p.x+.004,p.y):
+          vec2(.471+.525*p.x,.01+.475*p.y+step(5.5,id)*.505);
+        vec4 leaf=texture2D(plants,uv);
+        if(leaf.a<.47)discard;
+        vec3 green=leaf.rgb*vec3(.89,1.02,.95)+vec3(.012,.035,.038);
+        return green*m.w;
+      }
+      if(loaded.x<.5){
+        if(id>2.5)return vec3(.32,.19,.12);
+        if(id>1.5)return vec3(.47,.46,.41)*m.w;
+        return mix(vec3(.68,.46,.29),vec3(.38,.51,.19),smoothstep(2.65,3.,abs(p.x)));
+      }
+      if(id>1.5 && id<2.5){
+        vec3 crag=tile((p+.34*sin(p.yx*.785398))/8.,vec2(0.,1.));
+        vec3 lichen=tile(p/4.,vec2(1.,0.));
+        float moss=smoothstep(.48,.65,lichen.g+.29*crag.g);
+        return mix(crag,lichen,.64*moss)*m.w*vec3(.98,1.02,1.04);
+      }
+      // Project the conifer silhouette across the track. Vary the length
+      // of each shadow and keep light on the centre of the racing line.
+      float sway=sin(p.y*.392699);
+      vec2 shadowUV=vec2(fract((p.y+p.x*.57+.43*sway)/8.)*.445,
+                          clamp(.39-.1*p.x+.23*sway,0.,1.));
+      float shade=texture2D(plants,shadowUV,1.6).a*loaded.y;
+      vec3 light=mix(vec3(1.19,1.13,1.02),vec3(.75,.78,.84),shade);
+      vec3 dust=tile(p/4.,vec2(0.));
+      vec3 broad=tile(p/8.+.18,vec2(0.));
+      float grain=broad.r-.55;
+      float x=abs(p.x+.075*sway+.23*grain);
+      if(id>2.5){
+        vec3 mud=tile(p/4.,vec2(1.));
+        // Broken sky reflections collect in the low spots. Fade them on
+        // the dry rim, and brighten them at grazing viewing angles.
+        float basin=sin(1.374447*p.y+1.7*sin(3.1*p.x))+.64*sin(p.y*3.33794-1.9*p.x);
+        float film=smoothstep(.43,1.26,basin+2.88*(.32-mud.r)+4.8*grain)
+                   *(1.-smoothstep(.93,1.19,m.w));
+        vec3 wet=mud*vec3(.86,.67,.57)*m.w*mix(light,vec3(1.),.36);
+        float glint=smoothstep(.39,.59,mud.r)*(.23+.77*film);
+        vec3 reflected=mix(vec3(.36,.33,.27),vec3(.79,.89,.94),tint.r);
+        return mix(wet,reflected,film*(.48-.20*shade))+.29*glint;
+      }
+      float rut=1.-smoothstep(.09,.34,abs(x-1.04)+grain*.31);
+      vec3 path=mix(dust,broad,.28)*vec3(.99,.99,1.05)*(1.-.23*rut);
+      vec3 grass=tile(p/2.,vec2(1.,0.))*vec3(.97,1.13,1.1);
+      float verge=smoothstep(2.38,2.98,x+1.15*grain+.56*(grass.g-.4));
+      return mix(path,grass,verge)*light*m.w;
+    }
+    vec4 effect(vec4 d,vec3 c) {
+      vec2 uv=vec2(d.x,d.y*2.-1.);
+      float a=d.z;
+      float r=dot(uv,uv);
+      float style=d.w;
+      if(style<.5) {
+        a*=pow(max(0.,1.-r),2.);
+      }else if(style<1.5) {
+        if(c.r>.85 && c.b>.91)c=mix(c,vec3(.46,.81,1.),.75*smoothstep(.35,.83,r));
+        a*=1.-smoothstep(.62,1.,r);
+      }else if(style<2.5) {
+        a*=(1.-abs(d.x))*smoothstep(0.,.16,d.y)*(1.-smoothstep(.58,1.,d.y));
+      }else if(style<3.5) {
+        a*=(1.-smoothstep(.28,1.,abs(d.x)))*smoothstep(0.,.21,d.y)*(1.-smoothstep(.62,1.,d.y));
+      }else if(style<4.5) {
+        float wave=sin(d.y*13.-seconds*27.)*.17*d.y+sin(d.y*21.+seconds*14.)*.12;
+        float core=1.-smoothstep(.06,.98,abs(d.x+wave));
+        a*=core*(1.-smoothstep(.72,1.,d.y));
+        c+=vec3(.22,.17,.035)*core;
+      }else if(style<5.5) {
+        float glint=1.-smoothstep(.015,.19,dot(uv-vec2(-.26,.34),uv-vec2(-.26,.34)));
+        c=mix(c,vec3(.93,1.,1.),glint+.28*smoothstep(.44,.94,r));
+        a*=.89*(1.-smoothstep(.74,1.,r));
+      }else if(style<6.5) {
+        a*=1.-smoothstep(.71,1.,abs(d.x)+abs(uv.y));
+      }else {
+        a*=1.-smoothstep(.51,1.,abs(d.x));
+      }
+      return vec4(c,clamp(a,0.,1.));
+    }
+    vec3 surface(vec3 c,vec3 water) {
+      vec2 p=water.xy;
+      p+=vec2(.41*cos(p.y*.76+seconds*.35),.35*sin(p.x*.87+seconds*.25));
+      float a=sin(p.x*1.23+seconds*.85)+.66*cos(p.y*2.1-seconds*.53);
+      float b=sin(5.4*p.y+1.3*a+seconds*1.5);
+      float ripple=cos(p.x*3.61+a+seconds*.67)+b+.19*sin(7.21*p.x-3.7*p.y+seconds);
+      float glints=smoothstep(1.66,1.97,ripple);
+      vec3 sea=mix(vec3(.036,.53,.77),vec3(.084,.86,.83),.5+.28*a+.075*b);
+      vec3 pool=mix(vec3(.21,.60,.80),vec3(.62,.91,1.),.52+.35*b);
+      if(c.r>.7)pool=vec3(.82,.96,1.);
+      return mix(mix(sea,pool,water.z),vec3(.94,1.,1.),glints*.82);
+    }
+    void main(){
+      vec3 haze=biome==7.?vec3(.90,.93,.86):biome>11.5?vec3(.36,.84,.88):biome>10.5?vec3(.82,.33,.65):
+        biome==9.?vec3(1.,.82,.56):vec3(.80,.947,1.);
+      if(sky>0.5){
+        float h=gl_FragCoord.y/size.y;
+        vec3 top=biome==7.?vec3(.29,.61,.79):biome>10.5?vec3(.065,.068,.265):biome==9.?vec3(.99,.38,.24):vec3(.18,.65,1.);
+        vec3 colour=mix(haze,top,smoothstep(.48,.97,h));
+        if(biome==7.){
+          float x=gl_FragCoord.x/size.x;
+          float ridge=.659+.041*sin(x*5.+.6)+.011*sin(19.*x)+.004*sin(41.*x);
+          vec3 mountain=mix(haze,vec3(.58,.71,.72),smoothstep(.58,ridge,h));
+          colour=mix(mountain,colour,smoothstep(ridge-.003,ridge,h));
+          colour+=vec3(.22,.16,.08)*smoothstep(.51,1.,x)*smoothstep(.54,.98,h);
+        }
+        if(biome>11.5) {
+          float x=gl_FragCoord.x/size.x;
+          float wave=.74+.057*sin(x*6.+seconds*.59)+.032*sin(x*12.-seconds*.52);
+          float ribbon=(1.-smoothstep(.0,.125,abs(h-wave)))*(.48+.16*cos(x*39.+seconds));
+          colour+=ribbon*mix(vec3(.13,.95,.57),vec3(.61,.27,.83),x);
+        }
+        gl_FragColor=vec4(colour,1.);
+      }else if(layer>2.5){
+        vec3 shade=tint.b<0.?woodland(detail):tint;
+        gl_FragColor=vec4(mix(shade,haze,mist),1.);
+      }else if(layer>1.5) {
+        gl_FragColor=effect(detail,tint);
+      }else{
+        vec3 shade=tint;
+        if(layer>.5)shade=surface(tint,detail.xyz);
+        gl_FragColor=vec4(mix(shade,haze,mist),opacity);
+      }
+    }`;
+  let program,loc,world,sky,failures=0,lost=false;
+  let line,lookout,stream,effects,models,firstBlock,lastBlock;
+  let calls=0,triangles=0,low=false,slow=0;
+  const basis=new Float32Array(9);
+  function upload(data,packed=false) {
+    const buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    return {buffer,packed,count:data.byteLength/(packed?16:24)};
+  }
+  // Section arrays are transient. Pack the flat terrain colours in place
+  // after generation. The rider keeps float highlights and effects keep UVs.
+  function uploadTerrain(data) {
+    const count=data.length/6;
+    const bytes=new Uint8ClampedArray(data.buffer,data.byteOffset,count*16);
+    for(let i=0,j=0;i<data.length;i+=6,j+=4) {
+      data[j]=data[i];data[j+1]=data[i+1];data[j+2]=data[i+2];
+      bytes[j*4+12]=data[i+3]*255;
+      bytes[j*4+13]=data[i+4]*255;
+      bytes[j*4+14]=data[i+5]*255;
+      bytes[j*4+15]=255;
+    }
+    return upload(new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.length),true);
+  }
+  // Only allocate the full textures when this trail is visible. Rebuild
+  // from the page's local images after WebGL context restoration.
+  let maps=[];
+  function prepareMaps(){
+    maps=[];
+    if(typeof document==='undefined')return;
+    for(const [i,name] of ['groundMap','plants'].entries()){
+      const texture=gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0+i);
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.uniform1i(gl.getUniformLocation(program,name),i);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      const img=document.getElementById(i?'trailPlants':'trailGround');
+      maps.push({texture,img,ready:false});
+    }
+  }
+  function loadMaps(){
+    for(let i=0;i<maps.length;i++){
+      const map=maps[i];
+      if(map.ready || !map.img || !map.img.complete || !map.img.naturalWidth)continue;
+      gl.activeTexture(gl.TEXTURE0+i);
+      gl.bindTexture(gl.TEXTURE_2D,map.texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,map.img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      map.ready=true;
+      gl.uniform2f(loc.loaded,+maps[0].ready,+maps[1].ready);
+    }
+  }
+  function init() {
+    program=gl.createProgram();
+    for(const pair of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
+      const shader=gl.createShader(pair[0]);
+      gl.shaderSource(shader,pair[1]);
+      gl.compileShader(shader);
+      gl.attachShader(program,shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    loc={};
+    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','loaded'])loc[name]=gl.getUniformLocation(program,name);
+    for(const name of ['pos','colour']){
+      loc[name]=gl.getAttribLocation(program,name);
+      gl.enableVertexAttribArray(loc[name]);
+    }
+    sky=upload(new Float32Array([-1,-1,0,0,0,0,3,-1,0,0,0,0,-1,3,0,0,0,0]));
+    loc.stamp=gl.getAttribLocation(program,'stamp');
+    prepareMaps();
+    world=Coast.create();
+    world.blocks.sort((a,b)=>a.start-b.start);
+    firstBlock=lastBlock=0;
+    world.water=upload(world.water);
+    world.ocean=upload(world.ocean);
+    effects=RideEffects.create();
+    stream={buffer:gl.createBuffer(),count:0};
+    gl.bindBuffer(gl.ARRAY_BUFFER,stream.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,effects.data.byteLength,gl.DYNAMIC_DRAW);
+    line={buffer:gl.createBuffer(),data:Coast.guideData(),count:0};
+    gl.bindBuffer(gl.ARRAY_BUFFER,line.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,line.data.byteLength,gl.DYNAMIC_DRAW);
+    world.skyline=upload(world.skyline);
+    world.mist=upload(world.mist);
+    lookout=null;
+    models=[[],[]];
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    resize();
+  }
+  function resize() {
+    if(lost || canvas.clientWidth===0) return;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const dpr=Math.min(window.devicePixelRatio||1,low?1:1.25,Math.sqrt((low?680000:1150000)/(w*h)));
+    const width=Math.round(w*dpr),height=Math.round(h*dpr);
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(loc.size,canvas.width,canvas.height);
+  }
+  // Scale the rig, including its shadow, about the contact patch. Steering,
+  // joints, and the chase camera stay in unscaled trail coordinates.
+  let foot=null;
+  const rigScale=.82;
+  function pose(p,u,v,w) {
+    basis.set(u); basis.set(v,3); basis.set(w,6);
+    if(foot) {
+      for(let i=0;i<9;i++)basis[i]*=rigScale;
+      gl.uniform3f(loc.offset,
+        foot[0]+(p[0]-foot[0])*rigScale,
+        foot[1]+(p[1]-foot[1])*rigScale,
+        foot[2]+(p[2]-foot[2])*rigScale);
+    } else gl.uniform3fv(loc.offset,p);
+    gl.uniformMatrix3fv(loc.model,false,basis);
+  }
+  function paint(mesh,bytes=mesh.packed?16:24) {
+    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
+    gl.vertexAttribPointer(loc.pos,3,gl.FLOAT,false,bytes,0);
+    if(mesh.packed)gl.vertexAttribPointer(loc.colour,3,gl.UNSIGNED_BYTE,true,bytes,12);
+    else gl.vertexAttribPointer(loc.colour,3,gl.FLOAT,false,bytes,12);
+    gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+    calls++; triangles+=mesh.count/3;
+  }
+  function camera(r,ready,time) {
+    const s=r.s, a=yaw(s), jump=Math.min(1,r.air*.18);
+    const t=r.flight ? r.flight.time/r.flight.duration : 0;
+    const arc=r.preview?1:Island.smooth(Math.min(t,1-t)/.36);
+    // Keep the trail open on approach, retaining a closer side shot in flight.
+    const speed=Island.smooth((r.v-10)/14);
+    const back=r.preview?4.25:ready?(r.portrait?5.6:4.86):r.replaying?5.4:8.52+.52*speed-arc*2.5;
+    const lift=r.preview?2.39:ready?1.93:r.replaying?3.4:6.2-.32*speed-arc*2.8-.21*r.impact-.46*r.heave-(r.braking?.08:0);
+    const orbit=ready?2.48+.23*sin(time*.71):r.replaying?.82:arc*(r.preview ? 1.19 : .95);
+    let angle=ready?a+orbit:a+(yaw(s+10)-a)*.21*(1-arc)+orbit,range=back;
+    const eye=add(point(s,ready?r.x:r.x*(.83+.17*arc),0),[-sin(a+orbit)*back,r.y-height(s)+lift,-cos(a+orbit)*back]);
+    // On the forest trail the outside of a turn can rise above the camera.
+    // Keep the airborne side view inside the corridor and follow its bend.
+    if(Island.stage(s)===7 && !r.showcase){
+      const station=s-back*cos(orbit);
+      const lateral=2.38*Math.tanh((r.x*.83-back*sin(orbit))/2.38);
+      const rail=point(station,lateral,0),target=point(s,r.x,0);
+      eye[0]=rail[0];eye[2]=rail[2];
+      angle=Math.atan2(target[0]-eye[0],target[2]-eye[2]);
+      range=Math.hypot(target[0]-eye[0],target[2]-eye[2]);
+    }
+    if(!ready)eye[1]=Math.max(eye[1],height(s-back)+1.32);
+    // Frame the rider low while still looking through the next turn.
+    const framing=r.preview?.105:ready?(r.portrait?.157:.138):.226-.037*arc;
+    const pitch=Math.atan2(eye[1]-r.y,range)-framing-r.kick*.024;
+    const forward=[sin(angle)*cos(pitch),-sin(pitch),cos(angle)*cos(pitch)];
+    const level=[cos(angle),0,-sin(angle)];
+    const u=norm(add(level,mul(cross(forward,level),r.lean*.16+r.sway*.086)));
+    const v=cross(forward,u);
+    basis.set([u[0],v[0],forward[0],u[1],v[1],forward[1],u[2],v[2],forward[2]]);
+    gl.uniformMatrix3fv(loc.view,false,basis);
+    gl.uniform3fv(loc.eye,eye);
+    const focal=ready?1.51:(r.preview?1.51:1.39-.08*speed+.095*arc)-.006*r.v-.075*jump-.055*r.boost;
+    const fx=focal*canvas.height/canvas.width;
+    gl.uniform2f(loc.focal,fx,focal);
+    return {eye,right:u,up:v,forward,fx,fy:focal};
+  }
+  const rotate=(u,v,angle)=>add(mul(u,cos(angle)),mul(v,sin(angle)));
+  function limb(mesh,a,b) {
+    const y=sub(b,a),dir=norm(y);
+    const x=norm(cross(dir,Math.abs(dir[2])>.94?right:front));
+    pose(a,x,y,cross(x,dir));
+    paint(mesh);
+  }
+  // Two fixed views, five rides. Reuse buffers on retries and garage switches.
+  function model(id,far) {
+    const cache=models[far?1:0];
+    if(!cache[id]) {
+      const parts=id?makeVehicle(id,far):makeRider(far);
+      for(const name of Object.keys(parts))parts[name]=upload(parts[name]);
+      cache[id]=parts;
+    }
+    return cache[id];
+  }
+  function drawBike(r,time) {
+    const rider=model(0,!!foot);
+    const base=point(r.s,r.x,r.y-height(r.s));
+    const a=yaw(r.s)+r.turn*.54+r.drift*.46, f=[sin(a),0,cos(a)], lateral=[cos(a),0,-sin(a)];
+    const active=r.flight && Tricks.active(r.flight);
+    const t=r.fall?Tricks.tumble(r.fall):active?Tricks.pose(active.id,active.p):r.settle?r.settle.pose:neutral;
+    if(t.drop)base[1]-=t.drop;
+    const frontTravel=r.front.travel,rearTravel=r.rear.travel;
+    const pitch=r.pitch+Math.atan2(rearTravel-frontTravel,1.28);
+    const road=rotate(f,up,pitch), normal=cross(road,lateral);
+    const side=rotate(lateral,normal,-r.lean),vertical=rotate(normal,lateral,r.lean);
+    if(!r.air) {
+      const floor=norm(add(f,mul(up,slope(r.s))));
+      pose(add(base,[.025,.034+(t.drop||0),0]),mul(lateral,r.vehicle?1.25:.77),cross(floor,lateral),floor);
+      gl.enable(gl.BLEND);
+      gl.uniform1f(loc.shadow,1);
+      paint(rider.shadow);
+      gl.uniform1f(loc.shadow,0);
+      gl.disable(gl.BLEND);
+    }
+    // Yaw about the local up axis, then pitch and roll around the rider's centre.
+    const spill=r.fall?sin(Math.PI*r.fall.time/Tricks.recovery):0;
+    const swivel=r.vehicle===1?r.swivel+t.bar+spill*2.7:0;
+    const across=rotate(side,road,-t.yaw-swivel), along=rotate(road,side,t.yaw+swivel);
+    const forward=rotate(along,vertical,t.pitch), upright=rotate(vertical,along,-t.pitch);
+    const u=rotate(across,upright,-t.roll),v=rotate(upright,across,t.roll);
+    const chassis=add(base,mul(vertical,-.5*(frontTravel+rearTravel)));
+    const origin=add(chassis,mul(sub(vertical,v),1.04));
+    const local=(p,x,y,z)=>add(p,add(mul(u,x),add(mul(v,y),mul(forward,z))));
+    const frameX=rotate(u,v,-t.table*1.12),frameY=rotate(v,u,t.table*1.12);
+    const axle=add(origin,mul(sub(v,frameY),.9));
+    const frame=(x,y,z)=>add(axle,add(mul(frameX,x),add(mul(frameY,y),mul(forward,z))));
+    let handle,fork;
+    let jetX=frameX,jetZ=forward;
+    if(!r.vehicle) {
+      pose(axle,frameX,frameY,forward);
+      paint(rider.bicycle);
+      // Pivot the rear triangle around the bottom bracket as the shock compresses.
+      const arm=-Math.asin(rearTravel/.64);
+      const swingZ=rotate(forward,frameY,arm),swingY=rotate(frameY,forward,-arm);
+      const pivot=frame(0,.35,0);
+      pose(add(pivot,mul(swingY,-.35)),frameX,swingY,swingZ);
+      paint(rider.swing);
+      handle=frame(0,.93,.46);
+      fork=steeringPose(frameX,frameY,forward,t.bar-.26*r.drift);
+      const telescope=mul(fork.y,1-frontTravel/.567);
+      pose(handle,fork.x,telescope,fork.z);
+      paint(rider.bar);
+      const spin=r.s/(.365*(foot?rigScale:1));
+      pose(add(pivot,add(mul(swingZ,-.64),mul(swingY,.013))),frameX,rotate(frameY,forward,spin),rotate(forward,frameY,-spin));
+      paint(rider.wheel);
+      pose(add(handle,add(fork.offset,mul(fork.y,frontTravel))),fork.x,rotate(fork.y,fork.z,spin),rotate(fork.z,fork.y,-spin));
+      paint(rider.wheel);
+    } else {
+      const vehicle=model(r.vehicle,!!foot);
+      const spin=r.vehicle===1?-swivel:t.bar;
+      const x=rotate(frameX,forward,-spin),z=rotate(forward,frameX,spin);
+      jetX=x;jetZ=z;
+      pose(axle,x,frameY,z);
+      paint(vehicle.base);
+      if(r.vehicle===1) {
+        pose(axle,frameX,frameY,forward);
+        paint(vehicle.part);
+      } else if(r.vehicle===2) {
+        const lift=.4*r.bounce*sin(3.14*r.bounce)+spill*.92;
+        pose(frame(spill*.49,lift,-spill*.38),x,frameY,z);
+        paint(vehicle.part);
+      } else if(r.vehicle===3 && r.water>0) {
+        const wave=Math.max(-1,Math.min(1,r.wave+spill+(r.showcase?.17*sin(time*3):0)));
+        const tilt=.33*wave;
+        const slosh=.1*sin(time*13)*r.impact+.05*r.heave;
+        pose(frame(0,.53+.35*r.water+slosh,0),rotate(x,frameY,tilt),rotate(frameY,x,-tilt),z);
+        paint(vehicle.part);
+      } else if(r.vehicle===4) {
+        pose(frame(0,r.jet?-.05:0,0),x,frameY,z);
+        paint(vehicle.part);
+      }
+    }
+    const bob=.013*sin(time*5)-.035*r.kick-.79*r.heave-.135*r.charge-.06*Math.min(1,r.air);
+    const hip=local(origin,-.18*r.sway,1+bob+.27*t.dive+.17*t.feet-.11*t.tuck,-.15-.48*t.dive-(r.braking?.13:0));
+    const bend=(r.showcase?(r.vehicle?.025:.22):r.vehicle?.105:.405)+.34*r.charge+.45*r.heave-.12*r.brakePower+.89*t.dive+.30*t.tuck-.21*t.hands;
+    const spine=rotate(v,forward,bend),chest=rotate(forward,v,-bend);
+    const torso=(x,y,z)=>add(hip,add(mul(u,x),add(mul(spine,y-1),mul(chest,z+.15))));
+    pose(torso(0,0,0),u,spine,chest);
+    paint(rider.body);
+    // Look through the bend and hold the horizon while pumping the suspension.
+    const lift=Math.min(.73,bend*.72-pitch*.74)-.09*t.tuck+(r.showcase?.105:0);
+    const neckUp=rotate(spine,chest,-lift),gaze=rotate(chest,spine,lift);
+    const look=r.showcase?-.61+.18*sin(time*.71):r.turn*.63+r.drift*.27;
+    pose(torso(0,1.51,-.076),rotate(u,gaze,-look),neckUp,rotate(gaze,u,look));
+    paint(rider.head);
+    for(const d of [-1,1]) {
+      const shoulder=torso(d*.196,1.386,-.094);
+      const grip=r.vehicle===3?frame(d*.515,1.104,.20):
+        r.vehicle===4?frame(d*.412,1.104,.20):
+        r.vehicle===2?frame(d*.456,1.098,.20):
+        r.vehicle===1?frame(d*.4,1.169,.182):r.drift?add(handle,add(mul(fork.x,d*.49),add(mul(fork.y,.04),mul(fork.z,-.035)))):frame(d*.49,.97,.425);
+      const open=torso(d*.85,1.55,.035);
+      const hand=add(grip,mul(sub(open,grip),t.hands));
+      const elbow=local(mul(add(shoulder,hand),.5),d*(.093+.08*r.charge)*(1-t.hands),-.073*(1-t.dive),-.05);
+      limb(rider.upper,shoulder,elbow);
+      limb(rider.lower,elbow,hand);
+      pose(hand,u,v,forward);
+      paint(rider.glove);
+      const pedal=r.air?0:d*.085;
+      const foot=r.vehicle===4?frame(d*.275,.471,.528):r.vehicle?frame(d*.223,.54,.36):frame(d*.212,.531+sin(r.s*1.36)*pedal,-.048+cos(r.s*1.36)*pedal);
+      const kick=local(hip,d*(.26+.6*t.feet),.08+.085*t.dive,-.86*t.dive);
+      const boot=add(foot,mul(sub(kick,foot),t.feet+t.dive));
+      const joint=add(hip,mul(u,.115*d));
+      const seated=r.vehicle===4 || r.vehicle===1;
+      const knee=local(mul(add(joint,boot),.5),d*(r.vehicle===4?.13:.048),seated?.212:.095,(r.vehicle===4?.296:.215)*(1-t.dive));
+      limb(rider.thigh,joint,knee);
+      limb(rider.shin,knee,boot);
+      pose(boot,frameX,frameY,forward);
+      paint(rider.shoe);
+    }
+    // Exhaust inherits all trick rotations, including a spinning chassis.
+    const scale=foot?rigScale:1;
+    const centre=foot?add(foot,mul(sub(axle,foot),scale)):axle;
+    return {
+      at:(x,y,z)=>add(centre,mul(add(mul(jetX,x),add(mul(frameY,y),mul(jetZ,z))),scale)),
+      back:mul(jetZ,-scale),x:jetX,y:frameY
+    };
+  }
+  function draw(r,time,ready) {
+    if(lost) return;
+    calls=triangles=0;
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(loc.biome,Island.stage(r.s));
+    gl.uniform1f(loc.seconds,time%512);
+    gl.uniform1f(loc.sky,1);
+    paint(sky);
+    gl.uniform1f(loc.sky,0);
+    const view=camera(r,ready,time);
+    pose(origin,right,up,front);
+    const custom=Island.stage(r.s)>=5;
+    const bay=Island.ridge(r.s) && Island.stage(r.s)===4;
+    const coastal=bay?r.s>=Island.bay+Island.distance-Island.length-175:!custom && r.s>=-175;
+    if(r.showcase && !custom) {
+      if(!lookout)lookout=upload(Coast.lookout());
+      pose(point(r.s,0,0),right,up,front);
+      paint(lookout);
+      pose(origin,right,up,front);
+    } else if(coastal)paint(world.skyline);
+    if(custom) {
+      // Keep the valley floor under the entire descent, including the last kilometre.
+      pose([0,height(r.s)-70,0],right,up,front);
+      paint(world.mist);
+      pose(origin,right,up,front);
+    } else if(!bay && r.s<10)paint(world.mist);
+    // Fixed-length sections are sorted. Only retire and visit the visible window.
+    const forest=Island.stage(r.s)===7;
+    if(forest) {
+      loadMaps();
+      gl.uniform1f(loc.layer,3);
+    }
+    const terrain=forest?upload:uploadTerrain;
+    const blocks=world.blocks;
+    let lo=0,hi=blocks.length;
+    while(lo<hi) {
+      const mid=(lo+hi)>>1;
+      if(blocks[mid].end<r.s-10)lo=mid+1;
+      else hi=mid;
+    }
+    const limit=r.s+(r.showcase?12:165);
+    for(let i=firstBlock;i<lastBlock;i++){
+      const b=blocks[i];
+      if(i>=lo && b.start<=limit)continue;
+      gl.deleteBuffer(b.ground.buffer);
+      if(b.detail)gl.deleteBuffer(b.detail.buffer);
+      b.ground=b.detail=b.pending=null;
+    }
+    firstBlock=lastBlock=lo;
+    while(lastBlock<blocks.length && blocks[lastBlock].start<=limit) {
+      const b=blocks[lastBlock++];
+      if(!b.ground) {
+        const geometry=Coast.section(b.start,b.end,r.finish);
+        b.ground=terrain(geometry.ground);
+        b.pending=geometry.detail;
+      }
+      paint(b.ground);
+      if(b.start<r.s+(low?46:100)){
+        if(!b.detail) {
+          b.detail=terrain(b.pending);
+          b.pending=null;
+        }
+        if(b.detail.count)paint(b.detail);
+      }
+    }
+    if(forest)gl.uniform1f(loc.layer,0);
+    if(!r.showcase && (bay || coastal)) {
+      gl.uniform1f(loc.layer,1);
+      paint(bay?world.ocean:world.water);
+      gl.uniform1f(loc.layer,0);
+    }
+    if(!ready && !r.replaying && !r.preview && !r.flight && !r.fall && !r.finished) {
+      const first=Math.ceil((r.s+1)/2)*2, speed=Math.round(r.v*3.6)/3.6;
+      const bridge=Island.bridgeLine(r);
+      if(first!==line.first || speed!==line.speed || bridge!==line.bridge || line.finish!==r.finish || line.vehicle!==r.vehicle) {
+        line.count=Coast.guide(line.data,first,speed,bridge,r.finish,r.vehicle);
+        line.finish=r.finish;line.vehicle=r.vehicle;
+        line.first=first;line.speed=speed;line.bridge=bridge;
+        gl.bindBuffer(gl.ARRAY_BUFFER,line.buffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,line.data.subarray(0,line.count*6));
+      }
+      if(line.count)paint(line);
+    }
+    foot=ready || r.preview?null:point(r.s,r.x,r.y-height(r.s));
+    const rig=drawBike(r,time);
+    foot=null;
+    stream.count=effects.update(r,time,view,rig,low);
+    if(stream.count) {
+      const bytes=RideEffects.stride*4;
+      pose(origin,right,up,front);
+      gl.bindBuffer(gl.ARRAY_BUFFER,stream.buffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER,0,effects.data.subarray(0,stream.count*RideEffects.stride));
+      gl.enableVertexAttribArray(loc.stamp);
+      gl.vertexAttribPointer(loc.stamp,4,gl.FLOAT,false,bytes,24);
+      gl.enable(gl.BLEND);
+      gl.depthMask(false);
+      gl.uniform1f(loc.layer,2);
+      paint(stream,bytes);
+      gl.uniform1f(loc.layer,0);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+      gl.disableVertexAttribArray(loc.stamp);
+    }
+  }
+  function sample(dt) {
+    if(low) return;
+    slow=Math.max(0,slow+(dt>40?1:-.4));
+    if(slow>=12) { low=true; resize(); }
+  }
+  canvas.addEventListener('webglcontextlost',e=>{
+    e.preventDefault();
+    lost=true;
+    status(++failures>1?'failed':'lost');
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    if(failures>1) return;
+    try { lost=false; init(); status('restored'); }
+    catch(e) { lost=true; status('failed'); }
+  });
+  init();
+  return {draw,resize,sample,stats:()=>({calls,triangles,low})};
+}
