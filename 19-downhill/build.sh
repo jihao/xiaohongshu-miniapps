@@ -12,9 +12,9 @@ python3 - <<'PY'
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from json import loads
-assets = ('index.html','mini_tool.json','style.css','map.svg','race.js','scene.js','tricks.js','fleet.js','island.js','mesh.js','coast.js','rider.js','vehicles.js','effects.js','forest.js','gl.js','poster.js','sound.js','game.js',
+assets = ('index.html','mini_tool.json','style.css','map.svg','race.js','scene.js','tricks.js','fleet.js','island.js','mesh.js','coast.js','rider.js','vehicles.js','effects.js','forest.js','materials.js','gl.js','poster.js','sound.js','game.js',
           'audio/wind.wav','audio/tread.wav','audio/launch.wav','audio/landing.wav','audio/crash.wav',
-          'trail-ground.jpg','trail-plants.png')
+          'trail-ground.jpg','trail-plants.png','routes.webp','trees.webp')
 with ZipFile('19-downhill.zip', 'w', ZIP_DEFLATED) as package:
     for name in assets:
         package.write(Path('web') / name, name)

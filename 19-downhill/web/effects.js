@@ -10,7 +10,7 @@ const RideEffects=(()=>{
   const fract=x=>x-Math.floor(x);
   const hash=i=>fract(sin(i*173.61+63.91)*7247.46);
   const ice=0xe5faff,white=0xffffff;
-  function create() {
+  function create(wheelNormals=false) {
     const data=new Float32Array(capacity*6*stride);
     const particles=Array.from({length:poolSize},()=>({life:0}));
     const marks=Array.from({length:36},()=>({life:0}));
@@ -99,6 +99,12 @@ const RideEffects=(()=>{
           p.size=(fine?.018:.043)+.034*j;
         }
       } else if((stage(r.s)===5 || stage(r.s)===6 || stage(r.s)===10 || stage(r.s)===11) && kind===soft)p.color=0xe6eff9;
+      if(!muddy && !pour && !flame && kind!==spark && !r.fall){
+        const wheels=Fleet.contacts[r.vehicle];
+        const [x,z]=Fleet.contactPoint(r,wheels[Math.floor(j*wheels.length)]);
+        p.x=x;p.s=r.s+z-.06*h;p.y=height(p.s)+.09;
+        if(!wet && !snow && stage(r.s)===8 && kind===flake)p.color=0xffc2d9;
+      }
       p.angle=h*2*PI;p.bounces=0;
     }
     function advance(dt,t) {
@@ -159,7 +165,7 @@ const RideEffects=(()=>{
         }
       }
       if(grounded && !r.fall) {
-        const rate=muddy?138:paved?4+slip*86+(r.braking?18:0):wet?185:snow?40+80*power:9+76*r.dust+42*slip;
+        const rate=muddy?138:wet?185:paved?4+slip*86+(r.braking?18:0):snow?40+80*power:9+76*r.dust+42*slip;
         dustRate+=dt*quality*speed*rate;
         while(dustRate>=1) {
           const side=random()<.5?1:-1;
@@ -182,8 +188,8 @@ const RideEffects=(()=>{
           emberRate--;
         }
       }
-      // Stage 7 writes wheel normals directly into the terrain in forest.js.
-      if(stage(r.s)===7 || !grounded || r.fall || wet || (slip<.18 && !r.braking && !snow))lastTrack=null;
+      // Sprite skids are a fallback for renderers without a rolling normal map.
+      if(wheelNormals || stage(r.s)===7 || !grounded || r.fall || wet || (slip<.18 && !r.braking && !snow))lastTrack=null;
       else {
         const s=r.s-.55,x=r.x-.32*r.drift;
         if(!lastTrack || s-lastTrack.s>.27) {

@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','gl']
+const source=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','materials','gl']
   .map(name=>fs.readFileSync(__dirname+'/../web/'+name+'.js','utf8')).join('\n');
 function setup(images={}){
   return vm.runInNewContext(source+';({Island,Coast,makeIslandScene,Forest,Fleet})',{
@@ -10,7 +10,7 @@ function setup(images={}){
   });
 }
 
-test('仅泥潭山路使用地表和植被贴图，全部泥潭的可见边沿与物理采样重合',()=>{
+test('泥潭山路保留六种原材质，全部泥潭的可见边沿与物理采样重合',()=>{
   const {Island,Coast}=setup();
   const materials=new Set(),rim=new Set();
   const key=p=>Array.from(p,Math.fround).join(',');
@@ -28,36 +28,61 @@ test('仅泥潭山路使用地表和植被贴图，全部泥潭的可见边沿�
   for(const pool of Island.mud)for(let s=pool[0];s<=pool[1];s++){
     for(const x of Island.shore(pool,s))assert.ok(rim.has(key(Island.point(s,x,.033))),String(s));
   }
-  for(const t of Island.trails){
-    if(Island.stage(t.base)===7)continue;
-    const {ground,detail}=Coast.section(t.base-8,t.base+24);
-    for(const mesh of [ground,detail])for(let i=5;i<mesh.length;i+=6)assert.ok(mesh[i]>=0);
+});
+
+test('十一关的路面按赛段铺设，积水边缘和物理边界一致',()=>{
+  const {Island,Coast}=setup();
+  const road=[9,23,24,25,16,7,8,1,15,17,26,18,9];
+  const rim=new Set(),key=p=>Array.from(p,Math.fround).join(',');
+  for(const solo of [5,6,8,4,9,10,7,11,0,12,undefined]){
+    const r=Island.create(solo===undefined,0,solo);
+    for(let s=r.start;s<r.finish;s+=Island.length){
+      const ids=new Set();
+      for(let t=s;t<s+Island.length;t+=32){
+        const {ground}=Coast.section(t,Math.min(t+32,s+Island.length));
+        for(let j=0;j<ground.length;j+=6){
+          const id=Math.floor(-ground[j+5]);
+          ids.add(id);
+          if(id===19)rim.add(key(ground.subarray(j,j+3)));
+        }
+      }
+      assert.ok(ids.has(road[Island.stage(s)]),String(s));
+      if(solo===12)assert.ok(ids.has(10) && ids.has(21));
+      if(Island.stage(s)<5)assert.ok(ids.has(11));
+      if(solo!==7)assert.ok(!ids.has(3));
+    }
   }
+  for(const p of [...Island.pools,...Island.bayPools,...Island.docks])
+    for(let s=p[0];s<=p[1];s++)for(const x of Island.shore(p,s))
+      assert.ok(rim.has(key(Island.point(s,x,.033))),String(s));
 });
 
 test('赛道切换复用贴图，延迟解码后补传，WebGL 上下文恢复后重建',()=>{
-  const images={trailGround:{complete:true,naturalWidth:1024},trailPlants:{complete:false,naturalWidth:512}};
+  const images={trailGround:{complete:true,naturalWidth:1024},trailPlants:{complete:false,naturalWidth:512},
+    routeGround:{complete:true,naturalWidth:1024},routeTrees:{complete:false,naturalWidth:512}};
   const {Island,makeIslandScene}=setup(images);
   const events={},uploads=[],states=[];
   const gl=new Proxy({
     TEXTURE0:33984,getProgramParameter:()=>true,getUniformLocation:(_,n)=>n,
     texImage2D(...args){if(args.length===6)uploads.push(args[5]);},
-    uniform2f(name,x,y){if(name==='loaded')states.push([x,y]);}
+    texSubImage2D(...args){if(args.length===7)uploads.push(args[6]);},
+    uniform2f(name,x,y){if(name==='routeLoaded')states.push([x,y]);}
   },{get:(o,k)=>o[k] || (()=>{})});
   const scene=makeIslandScene({getContext:()=>gl,clientWidth:390,clientHeight:844,
     addEventListener(k,fn){events[k]=fn;}},()=>{});
   const draw=solo=>scene.draw(Island.create(false,0,solo),0,false);
   draw(5);
-  assert.equal(uploads.length,0);
+  assert.equal(uploads.length,2);
   draw(7);
-  assert.deepEqual(states,[[1,0]]);
-  images.trailPlants.complete=true;
+  assert.deepEqual(states,[[0,0],[1,0]]);
+  images.routeTrees.complete=images.trailPlants.complete=true;
   draw(7);draw(5);draw(7);
-  assert.deepEqual(uploads,[images.trailGround,images.trailPlants]);
+  assert.deepEqual(uploads,[images.trailGround,images.routeGround,images.trailPlants,images.routeTrees]);
   events.webglcontextlost({preventDefault(){}});
   events.webglcontextrestored();
   draw(7);
-  assert.deepEqual(states,[[1,0],[1,1],[1,0],[1,1]]);
+  assert.deepEqual(states.slice(-4),[[0,0],[0,0],[1,0],[1,1]]);
+  assert.equal(uploads.length,8);
 });
 
 // Reassemble the same partial row uploads that the renderer sends to WebGL.
@@ -143,4 +168,30 @@ test('第七关五车过泥加速时镜像和运动模糊共两次屏幕复制�
   r.s+=12;r.x=-.8;r.v=24;r.boost=1;copies.length=0;
   scene.draw(r,1,false);
   assert.deepEqual(copies,[]);
+});
+
+test('巡回跨过 240 米分界时沿用上段车辙，五辆车按轮距落在下一段',()=>{
+  const {Island,Forest}=setup();
+  for(let i=0;i<5;i++){
+    const r=Island.create(true,i),{move,grooves}=drive(Forest,r);
+    for(let s=236;s<=242;s+=.25)move(s,.3);
+    for(const s of [238,240,241])assert.equal(grooves(r.start+s).length,[1,5,2,2,2][i]);
+    assert.equal(grooves(r.start+243).length,0);
+  }
+});
+test('浅水、蓝冰和湿天桥开启倒影，干地与普通雪面不复制屏幕',()=>{
+  const {Island,makeIslandScene}=setup();
+  let copies=0;
+  const gl=new Proxy({getProgramParameter:()=>true,getUniformLocation:(_,n)=>n,
+    copyTexSubImage2D(){copies++;}}, {get:(o,k)=>o[k] || (()=>{})});
+  const scene=makeIslandScene({clientWidth:390,clientHeight:844,addEventListener(){},getContext:()=>gl},()=>{});
+  for(const [solo,s,x,expected] of [[4,10,-.8,1],[10,10,-.8,1],[10,10,2,0],[11,5,0,1],
+    [12,24,0,1],[12,8,0,0],[0,24,0,0],[5,22,0,0],[undefined,970,-.8,1]]){
+    const r=Island.create(solo===undefined,1,solo);
+    r.s+=s;r.x=x;r.v=12;r.y=Island.height(r.s);copies=0;
+    scene.draw(r,1,false);
+    assert.equal(copies,expected,String(solo));
+    r.air=1;copies=0;scene.draw(r,2,false);
+    assert.equal(copies,0);
+  }
 });

@@ -1,5 +1,5 @@
 'use strict';
-// Stage 7. Periodic road-space relief stays fixed through bends and chunk swaps.
+// Periodic road-space relief stays fixed through bends and chunk swaps.
 const Forest=(()=>{
   const size=256;
   function relief(){
@@ -59,7 +59,7 @@ const Forest=(()=>{
       }
     }
     function update(r,send){
-      const s=Island.local(r.s),mode=r.showcase?'garage':r.portrait?'poster':r.replaying?'replay':'ride';
+      const s=r.s,mode=r.showcase?'garage':r.portrait?'poster':r.replaying?'replay':'ride';
       const reset=mode!==lastMode || vehicle!==r.vehicle || r.t<lastTime || s<station || s-station>4;
       const first=Math.floor(station*16),last=Math.floor(s*16);
       if(reset){
@@ -165,11 +165,12 @@ const Forest=(()=>{
       return extent*(.24*exp(-.22*d)+slit*exp(-1.32*d))*inversesqrt(k);
     }
     vec3 airLight(vec3 c){
-      if(weather.z<.5)return c;
+      if(weather.z<.01)return c;
       vec3 dir=normalize(ray);
       float span=length(ray);
       float light=beam(shaftA,dir,span)+beam(shaftB,dir,span);
-      return c+vec3(.29,.232,.116)*light;
+      vec3 glow=biome==0. || biome==12.?vec3(.16,.21,.27):vec3(.29,.232,.116);
+      return c+glow*light*weather.z;
     }
     // A soft wheel-contact occlusion term and a wider chassis penumbra.
     float occlusion(){
@@ -199,9 +200,15 @@ const Forest=(()=>{
       float spots=texture2D(groundMap,.514+.46*fract(uv*1.06)).r;
       float coverage=weather.x*(1.-smoothstep(.42,1.38,ray.y-anchor.y));
       float stain=smoothstep(.89,.99,dirt+.79*coverage)*min(1.,coverage*3.5);
-      albedo=mix(albedo,vec3(.29,.145,.069)*(.7+spots),stain);
+      vec3 deposit=biome==7.?vec3(.29,.145,.069):biome==0. || biome==12.?vec3(.83,.94,1.):
+        biome==4. || biome==10.?vec3(.48,.78,.92):biome==9.?vec3(.63,.31,.15):vec3(.59,.43,.29);
+      albedo=mix(albedo,deposit*(.7+spots),stain);
       vec3 env=mix(vec3(.68,.52,.43),vec3(.93,1.02,1.15),skyFill);
       vec3 lit=albedo*(env*.84+key*vec3(.72,.61,.42));
+      if(biome==11.){
+        lit=albedo*(.45+skyFill*.45)+mix(vec3(.04,.52,.71),vec3(.77,.06,.45),smoothstep(-.4,.4,n.x))*(.22+.64*rim);
+      }else if(biome==12. || biome==0.)lit+=albedo*vec3(.09,.19,.29)*(1.-skyFill);
+      else if(biome==9.)lit*=vec3(1.12,.94,.82);
       return grade(lit+vec3(.11,.155,.19)*rim+vec3(.29,.24,.16)*spec);
     }
     vec3 motion(vec2 uv){
@@ -212,24 +219,30 @@ const Forest=(()=>{
       return c*.2;
     }
     uniform float reflected;
+    vec4 imprint(vec2 p){
+      float behind=mod(station-p.y+16.,32.)-16.;
+      if(behind>-.73 && behind<13. && length(ray)<19. && abs(p.x)<3.95)
+        return texture2D(trackMap,vec2(.5+p.x*.125,p.y/16.));
+      return vec4(0.);
+    }
+    float canopy(vec2 p){
+      float shadeWave=sin(p.y*.392699+seconds*.77);
+      vec2 uv=vec2(fract((p.y+p.x*.57+.43*shadeWave+.19*sin(seconds*1.2))/8.)*.445,
+                   clamp(.39-.10*p.x+.23*sin(p.y*.392699)+.019*shadeWave,0.,1.));
+      float shade=texture2D(plants,uv*vec2(1.,.5),2.35).a*.54;
+      shade+=.23*(texture2D(plants,(uv+.009)*vec2(1.,.5),2.).a+texture2D(plants,(uv-.009)*vec2(1.,.5),2.).a);
+      return shade*loaded.y;
+    }
     vec3 earth(vec4 m){
       vec2 p=m.xy;
       vec4 map=texture2D(reliefMap,vec2(.5,0.)+p*.125);
-      float behind=mod(station-p.y+16.,32.)-16.;
-      vec4 rut=vec4(0.);
-      if(behind>-.73 && behind<13. && length(ray)<19. && abs(p.x)<3.95)
-        rut=texture2D(trackMap,vec2(.5+p.x*.125,p.y/16.));
+      vec4 rut=imprint(p);
       vec2 tilt=2.*map.rg-1.;
       tilt.x+=.72*(rut.g-rut.r);
       float pressure=rut.b;
       map.b*=1.-.39*pressure;
       vec3 normal=normalize(vec3(tilt,.9));
-      float shadeWave=sin(p.y*.392699+seconds*.77);
-      vec2 uv=vec2(fract((p.y+p.x*.57+.43*shadeWave+.19*sin(seconds*1.2))/8.)*.445,
-                   clamp(.39-.10*p.x+.23*sin(p.y*.392699)+.019*shadeWave,0.,1.));
-      float shade=texture2D(plants,uv,2.35).a*.54;
-      shade+=.23*(texture2D(plants,uv+.009,2.).a+texture2D(plants,uv-.009,2.).a);
-      shade*=loaded.y;
+      float shade=canopy(p);
       vec3 light=mix(vec3(1.21,1.12,.97),vec3(.67,.755,.89),shade);
       float slopeLight=dot(normal,vec3(.87,.33,.36))-.36;
       float cavity=smoothstep(.07,.56,map.a);

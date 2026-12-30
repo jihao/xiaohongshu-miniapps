@@ -67,7 +67,7 @@ const Fleet=(function(){
   // Copy only values used to draw a frame. All mutable poses must be frozen.
   function snapshot(r) {
     const frame={replaying:true};
-    for(const k of ['vehicle','finish','s','x','y','v','vx','vy','heave','sway','air','pitch','lean','turn','kick','t','boost','dust','impact','mudDistance',
+    for(const k of ['vehicle','finish','s','x','y','v','vx','vy','heave','sway','air','pitch','lean','turn','kick','t','boost','dust','impact','mudDistance','coating',
       'charge','drift','braking','brakePower','bridge','swivel','wave','water','jet','bounce','finished'])frame[k]=r[k];
     frame.front={travel:r.front.travel};frame.rear={travel:r.rear.travel};
     if(r.flight)frame.flight={time:r.flight.time,duration:r.flight.duration,moves:r.flight.moves.slice()};

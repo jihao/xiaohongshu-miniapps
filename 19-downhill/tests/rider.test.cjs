@@ -38,7 +38,7 @@ test('独立头颈的头盔上缘不超过原高度，头宽小于肩宽，前�
 });
 
 test('五车近景、跟车、十招和回放的变换矩阵与顶点都有效，完整帧不超过原预算',()=>{
-  const names=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','gl'];
+  const names=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','materials','gl'];
   const {Island,Tricks,makeIslandScene}=vm.runInNewContext(names.map(s=>fs.readFileSync(
     __dirname+'/../web/'+s+'.js','utf8')).join('\n')+';({Island,Tricks,makeIslandScene})',
     {window:{devicePixelRatio:2}});

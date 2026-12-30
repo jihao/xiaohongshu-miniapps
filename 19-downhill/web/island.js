@@ -416,7 +416,7 @@ const Island = (function () {
     const s=trail?trail.base:solo===4?bay:solo===0?snow:tour?start:0;
     const finish=trail || ridge(s)?s+distance:length;
     const boosts=trail?trail.items:ridge(s)?ridgeItems[s===bay?0:1]:allItems;
-    return Object.assign(Downhill.create(),Tricks.create(),Fleet.equip(vehicle),{s,start:s,finish,boosts,ground:contact(s,0),mudDistance:0,y:height(s),pads:0,boost:0,
+    return Object.assign(Downhill.create(),Tricks.create(),Fleet.equip(vehicle),{s,start:s,finish,boosts,ground:contact(s,0),mudDistance:0,coating:0,y:height(s),pads:0,boost:0,
       front:spring(),rear:spring(),charge:0,holding:false,push:0,pushEdge:null,
       drift:0,drifts:0,driftTime:0,lastBend:null,skid:0,exits:0,grace:0,
       heave:0,heaveV:0,sway:0,swayV:0,dust:0,impact:0,perfects:0,pops:0,launchGrade:'',landing:null,
@@ -556,6 +556,12 @@ const Island = (function () {
     const prev=section;
     const advance=Math.min(r.finish-r.s,r.v*dt);
     if(tire===surfaces.mud)r.mudDistance+=advance;
+    // Render-only deposits accumulate by rolling distance and fade on hard ground.
+    if(!r.air && !r.flight && !r.fall){
+      const target=tire===surfaces.wet?.88:tire===surfaces.snow?.75:tire===surfaces.ice?.28:
+        tire===surfaces.earth?.61:tire===surfaces.dirt?.39:0;
+      r.coating+=(target-r.coating)*Math.min(1,advance/(target>r.coating?5:24));
+    }
     r.s+=advance;
     const u=local(r.s);
     while(r.boosts[r.next] && r.s>=r.boosts[r.next].s) {

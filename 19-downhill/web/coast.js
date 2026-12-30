@@ -49,19 +49,9 @@ const Coast = (function () {
   // Shallow runoff follows the road. Shared contour samples keep the
   // physical splash boundary aligned with the rendered water surface.
   const {pools,shore,wet}=Island;
-  function water(longBay=false) {
+  function water() {
     const m=Mesh.build();
     m.quad([-900,0,-1200],[900,0,-1200],[900,0,680],[-900,0,680],0x1bc8d8);
-    if(longBay)return m.finish();
-    for(const p of pools)for(let s=p[0];s<p[1];s++){
-      const a=shore(p,s),b=shore(p,s+1);
-      const at=(t,edge,q)=>P(t,edge[0]+q*(edge[1]-edge[0]),.029);
-      m.quad(at(s,a,0),at(s,a,1),at(s+1,b,1),at(s+1,b,0),0x64cfe2);
-      for(const side of [0,1]) {
-        const inner=side?.977:.023;
-        m.quad(P(s,a[side],.032),at(s,a,inner),at(s+1,b,inner),P(s+1,b[side],.032),0xd3f8fa);
-      }
-    }
     return m.finish();
   }
   function horizon() {
@@ -158,8 +148,18 @@ const Coast = (function () {
     box(0,2.8,1.83,.65,.57,.13,0xffcc69);
   }
   // The start camera looks uphill, outside the normal chase camera's view.
-  function lookout() {
+  function lookout(coast=false) {
     const m=Mesh.build();
+    if(coast){
+      m.lathe([4,-8,-12],[14,1,6],[[0,1.6],[8,1.05],[9,1],[9,0]],0x679741,14,1);
+      lighthouse(m,[6,.86,-16],.87);
+      for(let j=-2;j<=5;j++){
+        const x=j*3.5;
+        tree(m,[x,.91,-10-noise(j)*2],.95+.56*noise(j+2),4);
+        plant(m,shrub,[x,.72,-8.3],3.7,2.22,j,1.04);
+      }
+      return m.finish();
+    }
     for(let j=0;j<9;j++) {
       peak(m,[-65+j*21,-22,-68+noise(j)*22],22+noise(j)*14,31+noise(j+31)*13,0xf4ffff,j);
     }
@@ -172,7 +172,7 @@ const Coast = (function () {
     for(let j=0;j<14;j++){
       const x=-5+j*1.45;
       if(x>0 && x<5)continue;
-      pine(m,[x,.92,-8.2-noise(j)*3],.72+noise(7*j)*.86,0);
+      tree(m,[x,.92,-8.2-noise(j)*3],.72+noise(7*j)*.86,0);
     }
     for(let j=0;j<5;j++){
       const p=[j*14-20,8+noise(j)*5,-48];
@@ -180,49 +180,65 @@ const Coast = (function () {
     }
     return m.finish();
   }
-  function pine(m,p,k,stage) {
-    const at=(x,y,z)=>add(p,[x*k,y*k,z*k]);
-    const tint=foliage[stage];
-    m.lathe(p,[k,k,k],[[0,.135],[1.62,.076]],0x844c32,5);
-    if(stage===1 || stage===2) {
-      for(const d of [-1,1]){
-        m.tri(at(-.11,.77,0),at(.11,.77,0),at(d*.54,1.8,0),0x884435);
-        m.ball(at(d*.47,1.68+d*.17,0),[k*.71,k*.77,k*.73],tint[d<0?0:1],6,3);
-      }
-      m.ball(at(0,2.35,.04),[k*.86,k*.93,k*.8],tint[2],6,3);
-      return;
-    }
-    if(stage===4 && k>1.08) {
-      m.rod(at(0,1,0),at(.18,2.74,0),.086*k,0x97552d,5);
-      for(let j=0;j<9;j++) {
-        const a=j*2.4,b=j%2?.92:1.32;
-        const leaf=(x,y,z)=>at(.18+cos(a)*x-sin(a)*z,y,sin(a)*x+cos(a)*z);
-        const l=leaf(.68,2.89,-.23),r=leaf(.68,2.89,.23);
-        m.tri(leaf(0,2.63,0),l,r,tint[j%3]);
-        m.tri(l,r,leaf(b,2.14+.37*(j%3),.09),tint[j%3],.89);
-      }
-      return;
-    }
-    for(let j=0;j<3;j++) {
-      const w=.95-j*.158,h=.52+j*.675;
-      const tip=at(0,h+1.41,0);
-      const branch=(i,t)=>{
-        const a=(i+j*.47)*PI/3;
-        return at(w*cos(a)*t,h+1.41*(1-t)+(i%2)*.098,w*sin(a)*t);
+  // Material ids 1–6 belong to the forest. Other patches share the same
+  // metre-based UVs, including negative stations and the five tour legs.
+  const asphalt=7,concrete=8,powder=9,ice=10,wood=11,sandstone=12,glass=13,steel=14,
+    petals=15,sand=16,dust=17,neonRoad=18,puddle=19,grass=20,crystal=21,
+    rock=22,maple=23,wisteria=24,forestFloor=25,quay=26,river=27,windows=28,
+    cherryTree=29,snowFir=30,mapleTree=31,purpleTree=32,frond=33;
+  function path(m,s,l,r,id,h=0,k=1) {
+    const v=s-32*Math.floor(s/32);
+    const soft=l<0 && r>0 && (id===powder || id===petals || id===dust || id===sand || id>=maple && id<=forestFloor);
+    const pieces=soft?4:1;
+    const at=(j,n)=>{
+      const x=l+(r-l)*n/pieces;
+      const dip=n===0 || n===pieces?0:.009*(1+sin((s+j)*1.3+x*3.7))+.008*noise(7*(s+j)+n);
+      return [P(s+j,x,h-dip),x,v+j,k];
+    };
+    for(let n=0;n<pieces;n++)m.patch(id,at(0,n),at(0,n+1),at(1,n+1),at(1,n));
+  }
+  function poolsAt(m,s,list){
+    for(const pool of list)if(s>=pool[0] && s<pool[1]){
+      const edge=(j,f)=>{
+        const [l,r]=shore(pool,s+j),x=l+(r-l)*f;
+        return [P(s+j,x,.033),x,s-32*Math.floor(s/32)+j,f===0 || f===1?1.5:1];
       };
-      for(let i=0;i<6;i++){
-        const shade=.88+.13*cos(i+2.7),a=branch(i,1),b=branch(i+1,1);
-        if(stage===0) {
-          const c=branch(i,.76+.08*(i%2)),d=branch(i+1,.76+.08*((i+1)%2));
-          m.quad(a,b,d,c,0x286982,shade);
-          m.tri(c,d,tip,0xe8faff,shade);
-        } else m.tri(a,b,tip,tint[j],shade);
-      }
+      for(const [l,r] of [[0,.06],[.06,.94],[.94,1]])
+        m.patch(puddle,edge(0,l),edge(0,r),edge(1,r),edge(1,l));
     }
   }
-  const foliage=[[0x226681,0x73b9cf,0xfffafa],[0x9b3122,0xf3581d,0xffc13d],
-    [0x614789,0xb370d3,0xffc5e3],[0x166953,0x27a678,0xa6d73c],[0x137363,0x159773,0x45bb71]];
-  const shoulder=[0xebfaff,0xffbd46,0xd9afff,0x7dc743,0xa9df47];
+  function plant(mesh,id,base,w,h,seed,light,angle=0) {
+    const flip=noise(seed*3)>.5;
+    const a=angle+(noise(seed)-.5)*1.25;
+    for(const theta of [a,a+PI/2]) {
+      const vertex=(x,y)=>[add(base,[(x-.5)*w*cos(theta),h*y,-(x-.5)*w*sin(theta)]),
+        flip?1-x:x,1-y,light*(y?1.16:.57)];
+      mesh.patch(id,vertex(0,0),vertex(1,0),vertex(1,1),vertex(0,1));
+    }
+  }
+  function tree(m,p,k,stage) {
+    if(stage!==4){
+      const id=[snowFir,mapleTree,purpleTree,fir][stage];
+      const h=k*(stage===3?6.8:stage===0?5.7:4.55);
+      plant(m,id,p,h*[.81,1,1,.47][stage],h,p[0]+p[2],.98+noise(p[2])*.17);
+      return;
+    }
+    const at=(x,y,z)=>add(p,[x*k,y*k,z*k]);
+    const lean=.22+.25*noise(p[0]);
+    const crown=at(lean,3.44,0),mid=at(lean*.74,1.76,0);
+    m.rod(p,mid,.139*k,0x765133,6);
+    m.rod(mid,crown,.102*k,0x906443,6);
+    // Three bent sections per frond. Cut the fine leaflets in the shader.
+    for(let j=0;j<11;j++){
+      const a=j*2.4+p[0],w=1.46+.77*noise(p[2]+j),lift=1.28+.21*j;
+      const leaf=(t,d)=>{
+        const x=w*t,z=d*.38;
+        return [at(lean+cos(a)*x-sin(a)*z,3.44+t*(lift-2.78*t),sin(a)*x+cos(a)*z),
+          t,d,.68+.044*j];
+      };
+      for(let i=0;i<3;i++)m.patch(frond,leaf(i/3,-1),leaf(i/3,1),leaf((i+1)/3,1),leaf((i+1)/3,-1));
+    }
+  }
   const cliff=[0xa3c7de,0xd57832,0x9a7fcc,0x54a13a,0x7cc844];
   // Peaks and clouds are local to each block so only a short window is submitted.
   function mountain(m,s,i) {
@@ -268,15 +284,26 @@ const Coast = (function () {
     const a=yaw(s),color=[0xff5943,0x20c2cc,0xffbf24,0xf3fafc,0x557ceb][Math.floor(noise(s+d)*5)];
     const p=P(s,d*5.8,.06);
     const at=(x,y,z)=>add(p,[x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)]);
-    m.box(at(0,.02,0),3.86,.08,1.89,0x46506b,a);
-    m.box(at(0,.25,0),3.65,.65,1.77,color,a);
-    m.box(at(.12*d,.87,0),2.14,.55,1.57,0x183952,a);
-    m.box(at(.12*d,1.39,0),2.19,.12,1.64,color,a);
-    m.box(at(-1.85*d,.36,0),.1,.18,1.57,navy,a);
-    for(const z of [-.61,.61]){
-      m.box(at(-1.85*d,.68,z),.09,.18,.36,0xffffcf,a);
-      for(const x of [-1.1,1.1])m.box(at(x,0,z*1.27),.59,.55,.31,0x14263e,a);
+    const point=(x,y,z)=>at(x*d,y,z);
+    // Chamfered bonnet and sloping glass, with a darker sill and wheel wells.
+    const profile=[[-1.87,.24,.82],[-1.87,.61,.86],[-1.61,.79,.88],[-.96,.86,.86],
+      [-.39,1.37,.69],[.69,1.38,.68],[1.29,.88,.84],[1.78,.81,.86],[1.88,.58,.85],[1.88,.24,.82]];
+    const corner=(j,k)=>point(profile[j][0],profile[j][1],k*profile[j][2]);
+    for(let j=0;j<9;j++){
+      const glass=j===3 || j===5;
+      m.quad(corner(j,-1),corner(j,1),corner(j+1,1),corner(j+1,-1),
+        glass?0x3b5b74:color,[.52,.83,1,.96,1.12,.84,.96,.77,.56][j]);
     }
+    for(const side of [-1,1]){
+      m.quad(corner(0,side),corner(1,side),corner(2,side),corner(3,side),color,.77);
+      m.quad(corner(0,side),corner(3,side),corner(6,side),corner(9,side),color,.74);
+      m.quad(corner(6,side),corner(7,side),corner(8,side),corner(9,side),color,.68);
+      m.quad(corner(3,side),corner(4,side),corner(5,side),corner(6,side),0x223857);
+      m.box(point(-1.86,.59,side*.61),.12,.14,.41,0xfff4d8,a);
+      for(const x of [-1.13,1.14])m.rod(point(x,.29,side*.66),point(x,.29,side*.91),.31,0x15212d,7);
+    }
+    m.box(point(-1.88,.41,0),.08,.2,.9,0x1c2d42,a);
+    m.box(point(0,.03,0),3.78,.07,1.81,0x3e4652,a);
   }
   function parkingSign(m,s,d) {
     const a=yaw(s);
@@ -286,31 +313,55 @@ const Coast = (function () {
       m.box(P(s,d*3.45+x,y),w,h,.18,whitePaint,a);
   }
   const whitePaint=0xf1fbff;
+  function facade(m,p,a,w,h,d,id,roof) {
+    const corner=(j,y)=>add(p,[cos(a)*(j===0||j===3?-w:w)*.5+sin(a)*(j<2?-d:d)*.5,
+      y,cos(a)*(j<2?-d:d)*.5-sin(a)*(j===0||j===3?-w:w)*.5]);
+    for(let j=0;j<4;j++){
+      const at=(n,y)=>[corner((j+n)%4,y),n*(j%2?d:w),h-y,[.94,.77,.85,1.06][j]];
+      m.patch(id,at(0,0),at(1,0),at(1,h),at(0,h));
+    }
+    m.quad(corner(0,h),corner(1,h),corner(2,h),corner(3,h),roof);
+  }
+  function outcrop(m,p,h,r,id,seed){
+    const frost=id===crystal;
+    const ring=frost?[[0,1],[.71,.74],[1,.035]]:[[0,1.06],[.32,1],[.38,.89],[.81,.81],[.86,.74],[1,.61]];
+    const at=(j,n,k)=>{
+      const [level,width]=ring[n],a=j*PI/4,f=j%8;
+      const radius=r*width*(.86+.18*noise(seed+f*31+n));
+      const y=h*level*(.94+.08*noise(seed+f));
+      return [add(p,[cos(a)*radius,y,sin(a)*radius]),j*r*.76,-y,k];
+    };
+    for(let j=0;j<8;j++){
+      for(let n=1;n<ring.length;n++){
+        const k=(.83+.28*cos(j*.785+1.2))*(n%2?1:1.14);
+        m.patch(id,at(j,n-1,k),at(j+1,n-1,k),at(j+1,n,k),at(j,n,k));
+      }
+      const top=j=>at(j,ring.length-1,1)[0];
+      m.tri(top(j),top(j+1),add(p,[0,h,0]),frost?0xaaffff:0xd98a5c);
+    }
+  }
   function tower(m,s,d) {
     const h=17+noise(s)*39,w=9+noise(s+3)*7;
     const p=P(s,24*d,-18),a=yaw(s);
-    const tint=s%3===0?0x4882ab:0x5baec8;
-    m.box(p,w,h+18,10,tint,a);
-    m.box(add(p,[0,h+18,0]),w+.32,.75,10.32,whitePaint,a);
+    facade(m,p,a,w,h+18,10,glass,whitePaint);
     m.box(add(p,[0,h+18,0]),w*.53,2.7,6,0x537287,a);
-    for(let y=9;y<h+18;y+=3.6)m.box(add(p,[0,y,0]),w+.14,.48,10.14,0x9bd8ea,a);
   }
-  // The five courses share batching with the road. Only nearby props go into detail.
   function roadside(ground,detail,s,u,d,i,edge) {
     const a=yaw(s),p=(x,y)=>P(s,x*d,y);
     const wall=(x,h,c)=>ground.quad(p(x,0),P(s+1,x*d,0),P(s+1,x*d,-h),p(x,-h),c);
     const rail=(x,h,c,w)=>ground.rod(p(x,h),P(s+4,x*d,h),w,c,4);
+    const verge=(l,r,id,h,k)=>path(ground,s,l*d,r*d,id,h,k);
     if(i===8) {
-      edge(2.7,3.42,0xe7ad96);
-      edge(3.42,6,0x92ca78);
+      verge(2.7,3.42,petals,0,.87);
+      verge(3.42,6,grass);
       wall(6,14,0x4b8478);
-      ground.quad(p(6,-1.1),P(s+1,d*6,-1.1),P(s+1,d*18,-1.1),p(18,-1.1),0x37c6cf,.94+.05*sin(u*.7));
+      verge(6,18,river,-1.1);
+      if(u%3===0 && !(d<0 && u>=0 && u<=5))plant(detail,shrub,p(4.63,-.14),2,1.35,s+d,.95,a);
       if((u+d*2)%7===0){
         // Keep the first left canopy clear of the garage camera at its widest angle.
-        const tree=u===2 && d<0?P(s+3,-5.5,0):p(5.2,0);
-        ground.rod(tree,add(tree,[0,2.58,0]),.19,0x733f53,5);
-        for(const n of [-1,0,1])ground.ball(add(tree,[n,3.07-Math.abs(n)*.62,n*.43]),
-          [1.58,1.26,1.58],[0xff9abd,0xffdfed,0xffb2d5][n+1],6,3);
+        const centre=u===2 && d<0?P(s+3,-5.93,0):p(5.92,0);
+        const h=5.7+noise(s)*1.9;
+        plant(ground,cherryTree,centre,h*.9,h,s+d,1.04,a);
         detail.tri(p(8,-1.05),p(12,-1.05),P(s+.32,d*10,-1.05),whitePaint);
       }
       if(u%4===0){
@@ -322,14 +373,11 @@ const Coast = (function () {
         }
       }
     } else if(i===9) {
-      edge(2.68,3.42,0xffd882);
-      edge(3.42,8,0xc76741);
+      verge(2.68,3.42,dust,0,.88);
+      verge(3.42,8,sandstone,0,.86);
       wall(8,84,0x9d473c);
-      if((u+d*4)%12===0){
-        const h=6+noise(s+d)*17;
-        ground.lathe(p(9,-6),[1,1,1],[[0,5.2],[7,4.7],[8,4.4,0xfcb469],[h+4,3.6,0xc05332],
-          [h+4.7,3.48,0xf9a44e],[h+7,2.98,0xe38148],[h+7,0,0xffbd72]],0xad4630,7);
-      }
+      if((u+d*4)%12===0)outcrop(ground,p(9,-6),12+noise(s+d)*17,5.25,sandstone,s);
+      if((u+d)%3===0)plant(detail,tuft,p(3.98,-.08),1,.75,s+d,.87,a);
       if((u+d)%8===0) {
         const h=.94+noise(s)*1.64;
         detail.rod(p(4.37,0),p(4.37,h),.21,0x237962,6);
@@ -340,14 +388,14 @@ const Coast = (function () {
       }
     } else if(i===10) {
       edge(2.76,3.42,u%4<2?0xffcf25:navy);
-      edge(3.42,7.4,0x66778f);
+      verge(3.42,7.4,quay,0,.79);
       wall(7.4,55,0x344456);
-      ground.quad(p(7.4,-1.8),P(s+1,d*7.4,-1.8),P(s+1,d*19,-1.8),p(19,-1.8),0x1388ad,.97+.07*cos(s));
+      verge(7.4,19,river,-1.8);
       if((u+d*3)%10===0) {
         for(let n=0;n<(noise(s)>.51?2:1);n++){
           const c=[0xf85336,0x17ac9e,0x2c67af,0xf89e29][Math.floor(noise(73*s+d+n)*4)];
-          ground.box(p(5.62,n*2.3),2.68,2.26,6,c,a);
-          for(let k=-2;k<=2;k++)detail.box(P(s+k,d*4.28,n*2.3+.12),.14,2.04,.13,c,a);
+          facade(ground,p(5.62,n*2.3),a,2.68,2.26,6,steel,c);
+          for(const y of [.04,2.15])detail.box(p(5.62,n*2.3+y),2.78,.095,6.1,c,a);
           detail.box(p(5.62,n*2.3+.23),2.48,1.8,6.06,navy,a);
           detail.box(p(5.62,n*2.3+.31),2.26,1.63,6.1,c,a);
         }
@@ -371,9 +419,9 @@ const Coast = (function () {
       }
       if((u+d*3)%12===0){
         const h=35+noise(s)*66,x=17+12*noise(s*3);
-        ground.box(p(x,-56),10,h,10,0x22284c,a);
+        facade(ground,p(x,-56),a,10,h,10,windows,navy);
         ground.box(p(x,h-56),10.23,.35,10.23,neon,a);
-        for(let j=13;j<h;j+=5) {
+        for(let j=13;j<h;j+=15) {
           ground.box(p(x,j-56),10.1,.68,10.1,j%3===0?neon:0x5a5fc9,a);
         }
       }
@@ -382,15 +430,14 @@ const Coast = (function () {
         ground.rod(p(4.7,5.6),p(3.3,6.7),.14,neon,5);
       }
     } else {
-      edge(2.75,3.42,0xf0fbff);
-      edge(3.42,6.2,0xcbe6ff);
+      verge(2.75,3.42,powder);
+      verge(3.42,6.2,powder,0,.87);
       wall(6.2,89,0x5785be);
       if((u+2*d)%9===0){
         const h=4+noise(2*s)*10;
         for(let n=0;n<3;n++){
           const k=n===1?1:.55;
-          ground.lathe(P(s+1.41*n,d*(5.36+n*.71),-1),[k,k,k],[[0,1.82],[h*.74,1.22,0x64bde9],
-            [h,0,0xb6fff9]],0x457dc8,5);
+          outcrop(ground,P(s+1.41*n,d*(5.36+n*.71),-1),h*k,1.82*k,crystal,s+n);
         }
       }
       if(u%5===0){
@@ -415,16 +462,6 @@ const Coast = (function () {
     });
     const start=crossSection(0),end=crossSection(1);
     for(let i=1;i<start.length;i++)ground.patch(soil,start[i-1],start[i],end[i],end[i-1]);
-    // Two crossed planes keep branches three-dimensional when rounding bends.
-    function plant(mesh,id,base,w,h,seed,light) {
-      const flip=noise(seed*3)>.5;
-      const a=angle+(noise(seed)-.5)*1.25;
-      for(const theta of [a,a+PI/2]) {
-        const vertex=(x,y)=>[add(base,[(x-.5)*w*cos(theta),h*y,-(x-.5)*w*sin(theta)]),
-          flip?1-x:x,1-y,light*(y?1.16:.57)];
-        mesh.patch(id,vertex(0,0),vertex(1,0),vertex(1,1),vertex(0,1));
-      }
-    }
     for(const d of [-1,1]){
       const seed=s*13+d*74,rand=n=>noise(seed+n*7);
       const p=(x,y)=>P(s,d*x,y);
@@ -452,21 +489,21 @@ const Coast = (function () {
       const c=cut(u),top=a[4][0];
       if((u+d)%3===0){
         const size=5.5+rand(1)*7;
-        plant(ground,fir,add(top,[d*(.25+rand(3)), -1.25,0]),size*(.37+rand(2)*.18),size,seed,.82+rand(4)*.38);
+        plant(ground,fir,add(top,[d*(.25+rand(3)), -1.25,0]),size*(.37+rand(2)*.18),size,seed,.82+rand(4)*.38,angle);
       }
       if((u+d*3)%5===0){
         const size=12+rand(5)*9;
-        plant(ground,fir,p(10+rand(2)*2,-5),size*.47,size,seed+1,.69+rand(3)*.22);
+        plant(ground,fir,p(10+rand(2)*2,-5),size*.47,size,seed+1,.69+rand(3)*.22,angle);
       }
       const garage=d<0 && u>=0 && u<=5;
       if(!garage && (u+2*d)%4===0){
         const h=.95+rand(5)*1.7;
-        plant(detail,shrub,p(4.58,-.26),h*1.32,h,seed+3,.84+rand(6)*.35);
+        plant(detail,shrub,p(4.58,-.26),h*1.32,h,seed+3,.84+rand(6)*.35,angle);
       }
-      if(rand(2)>.33)plant(detail,shrub,add(top,[0,-.5,0]),2.3,1.5+rand(4),seed+5,1.02);
+      if(rand(2)>.33)plant(detail,shrub,add(top,[0,-.5,0]),2.3,1.5+rand(4),seed+5,1.02,angle);
       for(let n=0;n<2;n++) {
         const h=.26+rand(n+8)*.54;
-        plant(detail,tuft,P(s+n*.49,d*((garage?4.05:3.22)+rand(n+6)*.94),-.09),h*1.4,h,seed+n,.89+rand(n+3)*.34);
+        plant(detail,tuft,P(s+n*.49,d*((garage?4.05:3.22)+rand(n+6)*.94),-.09),h*1.4,h,seed+n,.89+rand(n+3)*.34,angle);
       }
       // Rough timber rails on the exposed side, with reflective end caps.
       if(u%4===0 && c<.58) {
@@ -498,17 +535,11 @@ const Coast = (function () {
     }
     for(let s=start===t.base-8 && !lot?start-20:start;s<end;s++){
       const a=yaw(s),u=s-t.base;
-      const light=road || lot?1:.93+.11*noise(s);
-      const surface=i===8?0xf6cbb2:i===9?0xe19356:i===10?0x8999ab:i===11?0x25274d:
-        i===12?(Island.icy(u)?0x61caee:0xcad9f8):road?0x535e72:lot?0x8c99aa:0xc38348;
+      const surface=[asphalt,concrete,soil,petals,dust,quay,neonRoad,Island.icy(u)?ice:powder][i-5];
       // Meet shoulders edge-to-edge to avoid coplanar flicker in long views.
       const half=i===8?2.7:i===9?2.68:i===10?2.76:i===11?2.54:i===12?2.75:3.42;
       if(i===7)woodland(ground,detail,s,u);
-      else band(s,-half,half,surface,0,light);
-      if(i===12 && Island.icy(u)) {
-        const x=noise(s)*4-2;
-        detail.tri(P(s,x,.016),P(s,x+.54,.016),P(s+.61,x+.51,.016),0xb5f3ff);
-      }
+      else path(ground,s,-half,half,surface);
       if(road && u%5<2)band(s,-.064,.064,whitePaint,.014);
       if(lot && u%36>=2 && u%36<5)for(let j=-3;j<=3;j++)band(s,j*.77-.21,j*.77+.21,0xcbd7dd,.013);
       if(i!==7)for(const d of [-1,1]){
@@ -520,16 +551,18 @@ const Coast = (function () {
           edge(2.82,3.42,lot?0x525f79:0x3e485c,.009);
           if(road){
             edge(3.15,3.44,u%6<3?red:whitePaint,.027);
-            edge(3.42,9.5,0x9dda51);
+            path(ground,s,3.42*d,9.5*d,grass);
+            if((u+d)%2===0)plant(detail,tuft,P(s,3.97*d,-.08),1.22,.78,s,.97,a);
+            if((u+d)%5===0 && !(u===1 && d<0))plant(detail,shrub,P(s,5.36*d,-.19),2.4,1.74,s,1.03,a);
             ground.quad(P(s,d*9.5,0),P(s+1,d*9.5,0),P(s+1,d*19,-55),P(s,d*19,-55),0x52ad77);
             if(u%4===0){
               ground.box(P(s,d*3.48,0),.13,.73,.16,navy,a);
               ground.rod(P(s,d*3.48,.61),P(s+4,d*3.48,.61),.105,whitePaint,4);
             }
-            if((u+d*3)%10===0)pine(detail,P(s,d*5.1,0),.87+noise(s)*.63,3);
+            if((u+d*3)%10===0 && !(u===3 && d<0))tree(detail,P(s,d*5.1,0),.87+noise(s)*.63,3);
             if((u+d*18)%72===0)turbine(ground,P(s,d*17,-6),17+4*noise(s));
           } else {
-            edge(3.42,9,0x6a778b);
+            path(ground,s,3.42*d,9*d,concrete,0,.82);
             if(u%4===0) {
               ground.box(P(s,6*d,.021),5.1,.016,.114,whitePaint,a);
               if(noise(s+d*9)>.31)parked(detail,s+2,d);
@@ -557,15 +590,7 @@ const Coast = (function () {
         band(s,x-pad.width,x+pad.width,0xff6319,.046);
         for(const d of [-1,1])ground.quad(P(s,x+d*.75,.067),P(s+.47,x,.067),P(s+.89,x,.067),P(s+.42,x+d*.75,.067),cream);
       }
-      if(i===10)for(const pool of Island.docks)if(s>=pool[0] && s<pool[1]){
-        const a=shore(pool,s),b=shore(pool,s+1);
-        const pt=(u,v,k)=>P(u,v[0]+k*(v[1]-v[0]),.033);
-        for(const [l,r,col] of [[0,.04,0xd0faff],[.04,.96,0x56b6e5],[.96,1,0xd0faff]]){
-          ground.quad(pt(s,a,l),pt(s,a,r),pt(s+1,b,r),pt(s+1,b,l),col,.93+.1*noise(s));
-        }
-        const x=a[0]+(.18+noise(s)*.6)*(a[1]-a[0]);
-        detail.tri(P(s,x,.044),P(s,x+.37,.044),P(s+.25,x+.08,.044),0xeafaff);
-      }
+      if(i===10)poolsAt(ground,s,Island.docks);
       if(u===Island.distance)finishLine(ground,s);
     }
     return {start,end,ground:ground.finish(),detail:detail.finish()};
@@ -573,7 +598,7 @@ const Coast = (function () {
   function section(start,end,finish) {
     if(start>=400)return trailSection(start,end);
     const ground=Mesh.build(),detail=Mesh.build();
-    const outer=(s,side)=>4.6+.65*sin(s*.34+side)+noise(s)*.42;
+    const outer=(s,side)=>6.4+.65*sin(s*.34+side)+noise(s)*.42;
     function strip(m,s,a,b,n,k,y) {
       const up=y||0;
       m.quad(P(s,a,up),P(s,b,up),P(s+1,b,up),P(s+1,a,up),n,k);
@@ -589,14 +614,10 @@ const Coast = (function () {
         }
         if(q===76)balloon(ground,P(s,-20,6));
         if(q===190)peak(ground,P(s,43,-64),24,79,0x9ecca9,s);
-        for(const p of Island.bayPools)if(s>=p[0] && s<p[1]){
-          const a=shore(p,s),b=shore(p,s+1);
-          ground.quad(P(s,a[0],.029),P(s,a[1],.029),P(s+1,b[1],.029),P(s+1,b[0],.029),0x64cfe2);
-          detail.tri(P(s,a[0],.032),P(s,a[0]+.17,.032),P(s+1,b[0],.032),0xd3f8fa);
-        }
       }
+      if(i===4)poolsAt(ground,s,Island.ridge(s)?Island.bayPools:pools);
       if(q>=lip && q<bank) {
-        strip(ground,s,1.4,3.9,s%2?0xc98147:0xf6b564,1);
+        path(ground,s,1.4,3.9,wood);
         detail.quad(P(s,1.4,.01),P(s,3.9,.01),P(s+.038,3.9,.01),P(s+.038,1.4,.01),0x905237);
         for(const x of [1.4,3.85]) {
           ground.rod(P(s,x,.1),P(s+1,x,.1),.09,0x7f462e,4);
@@ -606,18 +627,9 @@ const Coast = (function () {
         continue;
       }
       const shade=1-.21*Island.smooth((q-72)/10)*Island.smooth((112-q)/10);
-      const lit=(.98+noise(s)*.035)*shade;
-      strip(ground,s,-1.08,1.08,i===0?0xd3e7ef:0xffc784,lit);
-      // Small chips, dirt ruts and snow carried onto the edge of the track.
-      for(const d of [-1,1]){
-        const w=noise(23*s+d),x=d*(1.42+w*.97);
-        detail.tri(P(s,x,.012),P(s+.18,x+d*.045,.012),P(s+.4+w*.42,x+d*.033,.012),i===0?0x89b4cc:0xda9659,lit);
-        detail.tri(P(s,2.68*d,.013),P(s+.82,2.69*d,.013),P(s+.52,d*(2.66-w*.18),.013),shoulder[i],lit);
-      }
+      const lit=shade;
+      path(ground,s,-2.7,2.7,[powder,maple,wisteria,forestFloor,sand][i],0,lit);
       for(const side of [-1,1]) {
-        strip(ground,s,2.48*side,2.7*side,i===0?0xf3fcff:0xffdf97,lit);
-        strip(ground,s,1.08*side,1.38*side,i===0?0xb6d2e1:0xeeb070,lit);
-        strip(ground,s,1.38*side,2.48*side,i===0?0xe0f2fc:0xfab777,lit);
         const a=outer(s,side)*side,b=outer(s+1,side)*side;
         const edge=t=>{
           const n=Island.local(t);
@@ -625,35 +637,25 @@ const Coast = (function () {
         };
         const top=(t,x)=>P(t,x,edge(t)*(8.5+noise(t)*1.8));
         const u=top(s,a),v=top(s+1,b);
-        ground.quad(P(s,2.7*side,0),P(s+1,2.7*side,0),P(s+1,3.6*side,0),P(s,3.6*side,0),shoulder[i],lit);
+        const border=i===0?powder:grass;
+        path(ground,s,2.7*side,3.6*side,border,0,lit);
         const foot=P(s,3.6*side,0),nextFoot=P(s+1,3.6*side,0);
+        const t=s-32*Math.floor(s/32);
         if(edge(s)||edge(s+1)) {
-          const split=(t,p)=>Mesh.add(Mesh.mul(p,.56),Mesh.mul(P(t,3.32*side,0),.44));
-          const a=split(s,u),b=split(s+1,v);
-          ground.quad(foot,nextFoot,b,a,0x556583,lit*.93+noise(s)*.19);
-          ground.tri(a,b,u,0x8491a3,lit);
-          ground.tri(b,u,v,0xa8a9b1,lit);
+          ground.patch(rock,[foot,t,0,.72],[nextFoot,t+1,0,.72],
+            [v,t+1,v[1]-nextFoot[1]+.8,1.15],[u,t,u[1]-foot[1]+.8,1.15]);
         } else {
-          ground.quad(foot,nextFoot,v,u,cliff[i],lit);
-          if(s%5===0 && q>6) {
-            const p=P(s,side*3.84,-.11);
-            detail.lathe(p,[.55,1,.69],[[0,.91],[.38,.76],[.57,0,i===0?0xfaffff:shoulder[i]]],i===0?0x9dbfda:0x849087,5);
-          }
+          ground.patch(border,[foot,3.6*side,t,lit],[nextFoot,3.6*side,t+1,lit],[v,b,t+1,lit],[u,a,t,lit]);
         }
         const f=P(s,a*1.26,-2.2),g=P(s+1,b*1.26,-2.2);
         ground.quad(u,v,g,f,0x449470,lit);
         ground.quad(f,g,P(s+1,b*1.75,-79),P(s,a*1.75,-79),0x546681,.82+noise(s)*.24);
         if((s+side*2)%6===0 && !edge(s) && q>2 && q<234 && Math.abs(q-lip)>4) {
           const size=.69+noise(s)*.86;
-          pine(detail,P(s,side*4.04,-.13),size,i);
-          const tip=3.08-size*.89;
-          const shadow=[0xafcde2,0xe19234,0xaa7cc6,0x58943c,0x84ad3f][i];
-          detail.tri(P(s,side*4,.014),P(s+.66,side*2.7,.014),P(s+1.63,side*3.12,.014),shadow);
-          detail.tri(P(s+.66,side*2.7,.014),P(s+1.34,side*2.71,.014),P(s+1.29,side*tip,.014),0xd59661);
-          if(i<3 && (s+side*2)%12===0) {
-            detail.lathe(P(s+.9,side*3.8,-.08),[size*.45,size*.51,size*.45],
-              [[0,.7],[.62,1],[1.23,.84,foliage[i][1]],[1.65,0,foliage[i][2]]],foliage[i][0],6);
-          }
+          // Keep the inner edge of large crowns outside the racing line.
+          const radius=[2.31,2.28,2.28,1.6,1.9][i]*size;
+          tree(detail,P(s,side*(2.83+radius),-.13),size,i);
+          if(i!==0)plant(detail,shrub,P(s+.9,side*3.89,-.17),1.81,1.35,s,.94,yaw(s));
         }
         if(s%6===0 && q<237 && q>=2) {
           const p=P(s,3.31*side,0);
@@ -666,14 +668,8 @@ const Coast = (function () {
             ground.tri(at(.12,1.04),at(.12,.81),at(.35,.92),cream);
           }
         }
-        if(s%2===0) {
-          const p=P(s,side*(2.92+.47*noise(s+side)),0);
-          for(let j=-1;j<=1;j++) detail.tri(p,add(p,[.1+j*.14,.19+.14*noise(s),.02]),add(p,[j*.12,0,.08]),foliage[i][1],lit);
-          if(s%4===0) detail.ball(add(p,[.08,.22,0]),[.1,.1,.1],s%8?cream:0xff7444,4,2);
-        }
+        if(i!==0 && s%2===0)plant(detail,tuft,P(s,side*(3.12+.45*noise(s+side)),-.09),.89,.59,s+side,.98,yaw(s));
       }
-      const x=noise(s+31)*4.6-2.3;
-      detail.tri(P(s,x,.02),P(s,x+.18,.02),P(s+.23,x+.14,.02),s%2?0xffdf91:0xc9914f,lit);
       const kicker=Island.pairAt(s)[0];
       if(q>=kicker.at-kicker.run && q<kicker.at) {
         // Wide blue launch deck with a striped leading edge.
@@ -693,7 +689,7 @@ const Coast = (function () {
       }
       if(q>=lip-Island.pairAt(s)[1].run && q<lip) {
         strip(ground,s,-2.6,1.4,0xe36123,1,.03);
-        strip(ground,s,1.45,3.88,0xbf8244,1,.035);
+        path(ground,s,1.45,3.88,wood,.035);
         if(s%2===0) for(const d of [-1,1]) {
           const t=-.6;
           ground.quad(P(s,t+d*1.52,.055),P(s+.63,t,.055),P(s+.99,t,.055),P(s+.41,t+d*1.52,.055),cream);
@@ -748,7 +744,7 @@ const Coast = (function () {
       for(let s=origin-8;s<origin+Island.distance+8;s+=32)blocks.push({start:s,end:s+32});
     const mist=Mesh.build();
     mist.quad([-560,0,-1200],[560,0,-1200],[560,0,670],[-560,0,670],0x9cddee);
-    return {blocks,water:water(),ocean:water(true),skyline:horizon(),mist:mist.finish()};
+    return {blocks,water:water(),skyline:horizon(),mist:mist.finish()};
   }
   // One small, reusable mesh. Each road-space chevron has a contrasting
   // border and a long centre dash, tangent to the suggested line.

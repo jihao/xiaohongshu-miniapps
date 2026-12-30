@@ -74,7 +74,7 @@ function makeIslandScene(canvas, status) {
         if(loaded.y<.5)discard;
         vec2 uv=id<4.5?vec2(.445*p.x+.004,p.y):
           vec2(.471+.525*p.x,.01+.475*p.y+step(5.5,id)*.505);
-        vec4 leaf=texture2D(plants,uv);
+        vec4 leaf=texture2D(plants,uv*vec2(1.,.5));
         if(leaf.a<.47)discard;
         vec3 green=leaf.rgb*vec3(.89,1.02,.95)+vec3(.012,.035,.038);
         return green*m.w;
@@ -139,6 +139,7 @@ function makeIslandScene(canvas, status) {
       if(c.r>.7)pool=vec3(.82,.96,1.);
       return mix(mix(sea,pool,water.z),vec3(.94,1.,1.),glints*.82);
     }
+    ${routeShader}
     void main(){
       vec3 haze=biome==7.?vec3(.90,.93,.86):biome>11.5?vec3(.36,.84,.88):biome>10.5?vec3(.82,.33,.65):
         biome==9.?vec3(1.,.82,.56):vec3(.80,.947,1.);
@@ -161,13 +162,13 @@ function makeIslandScene(canvas, status) {
           float ribbon=(1.-smoothstep(.0,.125,abs(h-wave)))*(.48+.16*cos(x*39.+seconds));
           colour+=ribbon*mix(vec3(.13,.95,.57),vec3(.61,.27,.83),x);
         }
-        gl_FragColor=vec4(biome==7.?grade(colour):colour,1.);
+        gl_FragColor=vec4(grade(colour),1.);
       }else if(layer>4.5){
         gl_FragColor=detail.w>.5?vec4(tint,opacity):vec4(vehicleLight(),1.);
       }else if(layer>3.5){
         gl_FragColor=vec4(max(tint,vec3(.09)),1.);
       }else if(layer>2.5){
-        vec3 shade=tint.b<0.?woodland(detail):tint;
+        vec3 shade=tint.b<0.?(detail.z>6.5?routeMaterial(detail):woodland(detail)):tint;
         gl_FragColor=vec4(grade(airLight(mix(shade,haze,mist))),1.);
       }else if(layer>1.5) {
         gl_FragColor=effect(detail,tint);
@@ -181,28 +182,14 @@ function makeIslandScene(canvas, status) {
   let line,lookout,stream,effects,models,firstBlock,lastBlock;
   let calls=0,triangles=0,low=false,slow=0;
   const basis=new Float32Array(9);
-  function upload(data,packed=false) {
+  function upload(data) {
     const buffer=gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
     gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
-    return {buffer,packed,count:data.byteLength/(packed?16:24)};
+    return {buffer,count:data.length/6};
   }
-  // Section arrays are transient. Pack the flat terrain colours in place
-  // after generation. The rider keeps float highlights and effects keep UVs.
-  function uploadTerrain(data) {
-    const count=data.length/6;
-    const bytes=new Uint8ClampedArray(data.buffer,data.byteOffset,count*16);
-    for(let i=0,j=0;i<data.length;i+=6,j+=4) {
-      data[j]=data[i];data[j+1]=data[i+1];data[j+2]=data[i+2];
-      bytes[j*4+12]=data[i+3]*255;
-      bytes[j*4+13]=data[i+4]*255;
-      bytes[j*4+14]=data[i+5]*255;
-      bytes[j*4+15]=255;
-    }
-    return upload(new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.length),true);
-  }
-  // Only allocate the full textures when this trail is visible. Rebuild
-  // from the page's local images after WebGL context restoration.
+  // WebGL 1 guarantees eight fragment samplers. Stack the two 512 px
+  // foliage atlases in one texture, allowing each to finish decoding alone.
   let maps=[];
   function prepareMaps(){
     maps=[];mirror=null;
@@ -212,29 +199,28 @@ function makeIslandScene(canvas, status) {
     scenery=texture(4,'scenery',gl.RGB);
     trackMap=texture(5,'trackMap');
     specks=texture(6,'specks');
-    for(const [i,name] of ['groundMap','plants'].entries()){
-      const texture=gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0+i);
-      gl.bindTexture(gl.TEXTURE_2D,texture);
-      gl.uniform1i(gl.getUniformLocation(program,name),i);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-      const img=document.getElementById(i?'trailPlants':'trailGround');
-      maps.push({texture,img,ready:false});
-    }
+    const leaves=texture(1,'plants');
+    allocate(leaves,512,1024);
+    maps=[
+      [texture(0,'groundMap'),'trailGround'],
+      [leaves,'trailPlants',0],
+      [texture(7,'routeMap'),'routeGround'],
+      [leaves,'routeTrees',512]
+    ].map(([map,id,y])=>({map,img:document.getElementById(id),y,ready:false}));
   }
   function loadMaps(){
-    for(let i=0;i<maps.length;i++){
-      const map=maps[i];
-      if(map.ready || !map.img || !map.img.complete || !map.img.naturalWidth)continue;
-      gl.activeTexture(gl.TEXTURE0+i);
-      gl.bindTexture(gl.TEXTURE_2D,map.texture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,map.img);
+    for(const entry of maps){
+      const {map,img,y}=entry;
+      if(entry.ready || !img || !img.complete || !img.naturalWidth)continue;
+      gl.activeTexture(gl.TEXTURE0+map.unit);
+      gl.bindTexture(gl.TEXTURE_2D,map.handle);
+      if(y===undefined)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      else gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,img);
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-      map.ready=true;
+      entry.ready=true;
       gl.uniform2f(loc.loaded,+maps[0].ready,+maps[1].ready);
+      gl.uniform2f(loc.routeLoaded,+maps[2].ready,+maps[3].ready);
     }
   }
   // Forest texture units 2..6. Both screen copies use the current canvas.
@@ -267,7 +253,7 @@ function makeIslandScene(canvas, status) {
     gl.bindTexture(gl.TEXTURE_2D,map.handle);
     gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h);
   }
-  function forestPass(r,time,view,ready){
+  function materialPass(r,time,view,ready){
     if(reliefMap && reliefMap.w===1){
       traces=Forest.tracks();
       allocate(trackMap,Forest.size,Forest.size);
@@ -280,7 +266,7 @@ function makeIslandScene(canvas, status) {
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
       }
     }
-    gl.uniform1f(loc.station,Island.local(r.s)%32);
+    gl.uniform1f(loc.station,r.s%32);
     if(traces){
       gl.activeTexture(gl.TEXTURE0+trackMap.unit);
       traces.update(r,(row,h,data)=>gl.texSubImage2D(gl.TEXTURE_2D,0,0,row,Forest.size,h,gl.RGBA,gl.UNSIGNED_BYTE,data));
@@ -291,15 +277,22 @@ function makeIslandScene(canvas, status) {
       Math.min(1,.59*Island.smooth((r.v-17)/7)+.74*Math.max(r.boost||0,r.jet||0));
     gl.uniform3fv(loc.anchor,sub(base,view.eye));
     gl.uniform3f(loc.trail,cos(a),-sin(a),1-Island.smooth(r.air/1.2));
-    gl.uniform3f(loc.weather,1-Math.exp(-(r.mudDistance||0)/8),blur,low?0:1);
-    if(!low){
-      const next=Math.floor((Island.local(r.s)+5)/16)*16+Island.trails[2].base;
+    const biome=Island.stage(r.s);
+    const strength=[.5,.81,.76,.94,.29,.47,0,1,.81,.51,0,0,.3][biome];
+    const exposure=biome===7?1-Math.exp(-(r.mudDistance||0)/8):r.coating||0;
+    gl.uniform3f(loc.weather,exposure,blur,low?0:strength);
+    if(!low && strength){
+      const next=Math.floor((r.s+5)/16)*16;
       const gap=s=>sub(point(s,1.9*sin(s*.83)-1,0),view.eye);
       gl.uniform3fv(loc.shaftA,gap(next));
       gl.uniform3fv(loc.shaftB,gap(next+16));
     }
+    const reflective=s=>{
+      const surface=Island.contact(s,r.x);
+      return surface===Island.surfaces.mud || surface===Island.surfaces.ice || surface===Island.surfaces.wet;
+    };
     const wet=!ready && !low && mirrorMap && r.air<.55 &&
-      (Island.contact(r.s,r.x)===Island.surfaces.mud || Island.contact(r.s-1.2,r.x)===Island.surfaces.mud);
+      (biome===11 || reflective(r.s) || reflective(r.s-1.2));
     gl.uniform1f(loc.reflected,wet?1:0);
     if(!wet)return blur;
     if(!mirror){
@@ -354,7 +347,7 @@ function makeIslandScene(canvas, status) {
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     loc={};
-    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','loaded','trail','weather','anchor','shaftA','shaftB','reflected','station'])loc[name]=gl.getUniformLocation(program,name);
+    for(const name of ['view','model','offset','eye','focal','size','sky','shadow','layer','seconds','biome','loaded','routeLoaded','trail','weather','anchor','shaftA','shaftB','reflected','station'])loc[name]=gl.getUniformLocation(program,name);
     for(const name of ['pos','colour']){
       loc[name]=gl.getAttribLocation(program,name);
       gl.enableVertexAttribArray(loc[name]);
@@ -366,8 +359,7 @@ function makeIslandScene(canvas, status) {
     world.blocks.sort((a,b)=>a.start-b.start);
     firstBlock=lastBlock=0;
     world.water=upload(world.water);
-    world.ocean=upload(world.ocean);
-    effects=RideEffects.create();
+    effects=RideEffects.create(true);
     stream={buffer:gl.createBuffer(),count:0};
     gl.bindBuffer(gl.ARRAY_BUFFER,stream.buffer);
     gl.bufferData(gl.ARRAY_BUFFER,effects.data.byteLength,gl.DYNAMIC_DRAW);
@@ -376,7 +368,7 @@ function makeIslandScene(canvas, status) {
     gl.bufferData(gl.ARRAY_BUFFER,line.data.byteLength,gl.DYNAMIC_DRAW);
     world.skyline=upload(world.skyline);
     world.mist=upload(world.mist);
-    lookout=null;
+    lookout=[];
     models=[[],[]];
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.DEPTH_TEST);
@@ -407,15 +399,14 @@ function makeIslandScene(canvas, status) {
     } else gl.uniform3fv(loc.offset,p);
     gl.uniformMatrix3fv(loc.model,false,basis);
   }
-  function paint(mesh,bytes=mesh.packed?16:24) {
+  function paint(mesh,bytes=24) {
     if(collecting){
       mirror.batch.append(mesh.vertices,basis,translation);
       return;
     }
     gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
     gl.vertexAttribPointer(loc.pos,3,gl.FLOAT,false,bytes,0);
-    if(mesh.packed)gl.vertexAttribPointer(loc.colour,3,gl.UNSIGNED_BYTE,true,bytes,12);
-    else gl.vertexAttribPointer(loc.colour,3,gl.FLOAT,false,bytes,12);
+    gl.vertexAttribPointer(loc.colour,3,gl.FLOAT,false,bytes,12);
     gl.drawArrays(gl.TRIANGLES,0,mesh.count);
     calls++; triangles+=mesh.count/3;
   }
@@ -430,14 +421,15 @@ function makeIslandScene(canvas, status) {
     const orbit=ready?2.48+.23*sin(time*.71):r.replaying?.82:arc*(r.preview ? 1.19 : .95);
     let angle=ready?a+orbit:a+(yaw(s+10)-a)*.21*(1-arc)+orbit,range=back;
     const eye=add(point(s,ready?r.x:r.x*(.83+.17*arc),0),[-sin(a+orbit)*back,r.y-height(s)+lift,-cos(a+orbit)*back]);
-    // On the forest trail the outside of a turn can rise above the camera.
-    // Keep the airborne side view inside the corridor and follow its bend.
-    if(Island.stage(s)===7 && !r.showcase){
+    // Keep the airborne orbit inside the tree line and rock walls.
+    // Follow the bend under the camera rather than cutting the corner.
+    if(!r.showcase && !r.preview && (!ready || Island.stage(s)===7)){
       const station=s-back*cos(orbit);
       const lateral=2.38*Math.tanh((r.x*.83-back*sin(orbit))/2.38);
       const rail=point(station,lateral,0),target=point(s,r.x,0);
       eye[0]=rail[0];eye[2]=rail[2];
       angle=Math.atan2(target[0]-eye[0],target[2]-eye[2]);
+      if(Island.stage(s)!==7)angle+=(yaw(s+10)-a)*.16*(1-arc);
       range=Math.hypot(target[0]-eye[0],target[2]-eye[2]);
     }
     if(!ready)eye[1]=Math.max(eye[1],height(s-back)+1.32);
@@ -607,9 +599,9 @@ function makeIslandScene(canvas, status) {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(loc.biome,Island.stage(r.s));
     gl.uniform1f(loc.seconds,time%512);
-    const forest=Island.stage(r.s)===7;
+    loadMaps();
     const view=camera(r,ready,time);
-    const blur=forest?forestPass(r,time,view,ready):0;
+    const blur=materialPass(r,time,view,ready);
     gl.uniform1f(loc.sky,1);
     paint(sky);
     gl.uniform1f(loc.sky,0);
@@ -618,23 +610,21 @@ function makeIslandScene(canvas, status) {
     const bay=Island.ridge(r.s) && Island.stage(r.s)===4;
     const coastal=bay?r.s>=Island.bay+Island.distance-Island.length-175:!custom && r.s>=-175;
     if(r.showcase && !custom) {
-      if(!lookout)lookout=upload(Coast.lookout());
+      if(!lookout[+bay])lookout[+bay]=upload(Coast.lookout(bay));
       pose(point(r.s,0,0),right,up,front);
-      paint(lookout);
+      gl.uniform1f(loc.layer,3);
+      paint(lookout[+bay]);
+      gl.uniform1f(loc.layer,0);
       pose(origin,right,up,front);
     } else if(coastal)paint(world.skyline);
-    if(custom && !forest) {
+    if(custom && Island.stage(r.s)!==7 && Island.stage(r.s)!==11) {
       // Keep the valley floor under the entire descent, including the last kilometre.
       pose([0,height(r.s)-70,0],right,up,front);
       paint(world.mist);
       pose(origin,right,up,front);
     } else if(!bay && r.s<10)paint(world.mist);
     // Fixed-length sections are sorted. Only retire and visit the visible window.
-    if(forest) {
-      loadMaps();
-      gl.uniform1f(loc.layer,3);
-    }
-    const terrain=forest?upload:uploadTerrain;
+    gl.uniform1f(loc.layer,3);
     const blocks=world.blocks;
     let lo=0,hi=blocks.length;
     while(lo<hi) {
@@ -655,25 +645,25 @@ function makeIslandScene(canvas, status) {
       const b=blocks[lastBlock++];
       if(!b.ground) {
         const geometry=Coast.section(b.start,b.end,r.finish);
-        b.ground=terrain(geometry.ground);
+        b.ground=upload(geometry.ground);
         b.pending=geometry.detail;
       }
       paint(b.ground);
       if(b.start<r.s+(low?46:100)){
         if(!b.detail) {
-          b.detail=terrain(b.pending);
+          b.detail=upload(b.pending);
           b.pending=null;
         }
         if(b.detail.count)paint(b.detail);
       }
     }
-    if(forest)gl.uniform1f(loc.layer,0);
-    if(blur>.015)blurTerrain();
+    gl.uniform1f(loc.layer,0);
     if(!r.showcase && (bay || coastal)) {
       gl.uniform1f(loc.layer,1);
-      paint(bay?world.ocean:world.water);
+      paint(world.water);
       gl.uniform1f(loc.layer,0);
     }
+    if(blur>.015)blurTerrain();
     if(!ready && !r.replaying && !r.preview && !r.flight && !r.fall && !r.finished) {
       const first=Math.ceil((r.s+1)/2)*2, speed=Math.round(r.v*3.6)/3.6;
       const bridge=Island.bridgeLine(r);
@@ -687,9 +677,9 @@ function makeIslandScene(canvas, status) {
       if(line.count)paint(line);
     }
     foot=ready || r.preview?null:point(r.s,r.x,r.y-height(r.s));
-    if(forest)gl.uniform1f(loc.layer,5);
+    gl.uniform1f(loc.layer,5);
     const rig=drawBike(r,time);
-    if(forest)gl.uniform1f(loc.layer,0);
+    gl.uniform1f(loc.layer,0);
     foot=null;
     stream.count=effects.update(r,time,view,rig,low);
     if(stream.count) {

@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const scripts=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','gl'];
+const scripts=['race','tricks','fleet','island','mesh','coast','rider','vehicles','effects','forest','materials','gl'];
 const {Mesh,Island,Coast,RideEffects,makeRider,makeVehicle,makeIslandScene,Tricks}=vm.runInNewContext(scripts
   .map(name=>fs.readFileSync(__dirname+'/../web/'+name+'.js','utf8')).join('\n')+
   '\n;({Mesh,Island,Coast,RideEffects,makeRider,makeVehicle,makeIslandScene,Tricks})',{window:{devicePixelRatio:3}});
@@ -196,10 +196,20 @@ test('全线几何数据有效，默认画质每帧低于三万面和四十次�
   const double=['wheel','glove','upper','lower','thigh','shin','shoe'];
   const fixed=1+extra+Coast.guideData().length/18+Object.keys(rider).reduce((n,k)=>n+rider[k].length*(double.includes(k)?2:1),0)/18;
   const ranges=[[Island.start,240],...[Island.bay,Island.snow,...Island.trails.map(t=>t.base)].map(s=>[s,s+960])];
+  const pools=[...Island.pools,...Island.bayPools,...Island.docks,...Island.mud];
   for(const [first,last] of ranges)for(let s=first;s<=last;s++){
     let calls=2+Object.keys(rider).length+double.length+1,faces=fixed+2*RideEffects.capacity;
     if(s>=-175 && s<=240 || s>=Island.bay+545 && s<=Island.bay+960){faces+=(world.skyline.length+world.water.length)/18;calls+=2;}
-    if(s<10 || s>240){faces+=world.mist.length/18;calls++;}
+    const stage=Island.stage(s);
+    if(stage===0 || !Island.ridge(s) && s<10 || stage>=5 && stage!==7 && stage!==11){
+      faces+=world.mist.length/18;calls++;
+    }
+    // Allow a full-size mirror batch at every reflective stretch, plus blur.
+    calls++;faces++;
+    if(stage===11 || [s,s-1.2].some(t=>Island.icy(Island.local(t)) && stage===12 ||
+      pools.some(p=>t>=p[0] && t<p[1]))){
+      calls++;faces+=3600;
+    }
     for(const b of blocks){
       if(b.end<s-10 || b.start>s+165)continue;
       calls++; faces+=b.ground.length/18;
