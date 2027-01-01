@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>知识就是力量</title>
+    <meta name="description" content="第一次见老师打架，居然全是知识点。" />
+    <style>
+      * {
+        margin: 0;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #142445;
+        color: white;
+        font-family: sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      #status {
+        position: absolute;
+        top: 48%;
+        text-align: center;
+        width: 100%;
+        font-weight: bold;
+        pointer-events: none;
+      }
+      #insets {
+        position: absolute;
+        visibility: hidden;
+        padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0px))
+          var(--safe-area-inset-right, env(safe-area-inset-right, 0px))
+          var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+          var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      }
+    </style>
+  </head>
+  <body>
+    <canvas aria-label="知识就是力量。第一次见老师打架，居然全是知识点。十位老师自由对战。左下摇杆，右下 A 出拳、B 出腿，后拉防御，双拨快走或快退，C 和 D 必杀。"></canvas>
+    <i id="insets"></i>
+    <div id="status">体育老师正在热身…</div>
+    <script src="./teachers.js"></script>
+    <script src="./duel.js"></script>
+    <script src="./finisher.js"></script>
+    <script src="./arcade.js"></script>
+    <script src="./ring.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
