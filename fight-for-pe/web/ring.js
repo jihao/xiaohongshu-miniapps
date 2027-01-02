@@ -3,6 +3,7 @@
 function createRing({
   ctx: c,
   art,
+  inkArt,
   frame,
   poly,
   circle,
@@ -11,12 +12,9 @@ function createRing({
   ruler,
   burst,
   zone,
-  sound,
-  rushSound,
+  sfx,
   vibrate,
-  story,
-  rotate,
-  toggleSound
+  rotate
 }) {
   const { roster, stages, clamp, arrows, directions, Match, basicRange, bonusDamage, markLife } =
     Arcade
@@ -30,17 +28,15 @@ function createRing({
   const selected = [0, 1],
     pads = new Map(),
     held = new Map(),
-    keys = [[], []]
-  const modes = ['人机对战', '双人对战', '自由练习']
+    keys = []
+  const modes = { cpu: '人机对战', practice: '自由练习' }
   const handNames = ['A', 'B', 'C', 'D']
-  let active = true,
-    edit = 0,
-    mode = 0,
+  let edit = 0,
+    mode = 'cpu',
     stage = 0,
     match = null,
     open = '',
     paused = false,
-    muted = false,
     showSide = 0
   let w,
     h,
@@ -171,15 +167,7 @@ function createRing({
     c.restore()
     if (large || side >= 0) {
       plate(x - b / 2 + 22, y - d / 2 + 11, 42, 22, col)
-      label(
-        side ? (mode === 1 ? '2P' : 'CPU') : '1P',
-        x - b / 2 + 22,
-        y - d / 2 + 11,
-        13,
-        ink,
-        false,
-        true
-      )
+      label(side ? 'CPU' : '1P', x - b / 2 + 22, y - d / 2 + 11, 13, ink, false, true)
     }
   }
   function lobby() {
@@ -191,11 +179,10 @@ function createRing({
     const gy = wide ? 95 : 296,
       gx = wide ? 416 : 50
     const top = wide ? 141 : 139
-    label('知识就是力量', wide ? x : 101, 17, wide ? 29 : 26, gold, true, true)
+    label('知识就是力量', x, 17, wide ? 29 : 26, gold, true, true)
     label('第一次见老师打架，居然全是知识点。', x, 44, 14, white, true)
     const menuY = wide ? 25 : 18
-    btn('story', '争课剧情', wide ? 697 : 330, menuY, 94, 31)
-    if (canTurn) btn('turn', wide ? '竖握' : '横握', wide ? 597 : 236, menuY, 65, 31)
+    if (canTurn) btn('turn', wide ? '竖握' : '横握', wide ? 697 : 332, menuY, 88, 31)
     for (let i = 0; i < 2; i++) {
       const px = x + (i ? 1 : -1) * 95
       tile(selected[i], px, top, 167, 160, i, true)
@@ -204,7 +191,7 @@ function createRing({
     }
     label('VS', x, top, 36, gold, true, true)
     label(
-      edit ? (mode === 1 ? '选对手  /  2P' : '选对手  /  CPU') : '选角色  /  1P',
+      edit ? '选对手  /  CPU' : '选角色  /  1P',
       wide ? 445 : 80,
       wide ? 28 : 242,
       15,
@@ -218,7 +205,7 @@ function createRing({
       const cx = gx + (i % 5) * 72,
         cy = gy + Math.floor(i / 5) * 75
       tile(i, cx, cy, 70, 69, selected.indexOf(i), false)
-      if (selected[0] === i && selected[1] === i) label('2P', cx + 18, cy - 22, 13, red, true)
+      if (selected[0] === i && selected[1] === i) label('CPU', cx + 20, cy - 22, 11, red, true)
       zone('role' + i, ox + cx * u, oy + cy * u, 72 * u, 74 * u)
     }
     const sx = wide ? 421 : 58,
@@ -238,7 +225,8 @@ function createRing({
       zone('stage' + i, ox + cx * u, oy + sy * u, 91 * u, 64 * u)
     }
     const my = wide ? 311 : 532
-    modes.forEach((name, i) => btn('mode' + i, name, x + (i - 1) * 118, my, 115, 36, mode === i))
+    btn('cpu', modes.cpu, x - 90, my, 172, 42, mode === 'cpu', 17)
+    btn('practice', modes.practice, x + 90, my, 172, 42, mode === 'practice', 17)
     const [punch, kick] = roster[selected[0]].basics
     label(
       '1P    A  ' + punch.name + '     B  ' + kick.name,
@@ -250,11 +238,9 @@ function createRing({
       true
     )
     label(
-      [
-        '后拉防御  ·  双拨快移  ·  方向 + A 特殊技',
-        '同键盘双人  ·  出招表查看键位',
-        '能量无限  ·  对手静止  ·  不限时'
-      ][mode],
+      mode === 'practice'
+        ? '能量无限  ·  对手静止  ·  不限时'
+        : '后拉防御  ·  双拨快移  ·  方向 + A 特殊技',
       x,
       wide ? 375 : 584,
       13,
@@ -262,7 +248,7 @@ function createRing({
     )
     btn(
       'go',
-      '开 始 对 战    ▶',
+      mode === 'practice' ? '开 始 练 习    ▶' : '开 始 对 战    ▶',
       wide ? 560 : mid,
       wide ? 351 : 625,
       wide ? 335 : 352,
@@ -431,16 +417,7 @@ function createRing({
     if (open === 'list') {
       const f = roster[selected[showSide]]
       btn('tab0', '1P  ' + roster[selected[0]].name, x - 86, cy - 155, 164, 37, !showSide, 17)
-      btn(
-        'tab1',
-        (mode === 1 ? '2P' : 'CPU') + '  ' + roster[selected[1]].name,
-        x + 86,
-        cy - 155,
-        164,
-        37,
-        !!showSide,
-        17
-      )
+      btn('tab1', 'CPU  ' + roster[selected[1]].name, x + 86, cy - 155, 164, 37, !!showSide, 17)
       f.basics.forEach((skill, i) => {
         const y = cy - 113 + i * 29
         plate(x - 98, y, 134, 25, i ? '#195eab' : '#ad303c')
@@ -462,21 +439,12 @@ function createRing({
       )
       label('前进 · 后退遇袭格挡 · 双拨快走 / 快退', x, cy + 75, 14, soft)
       label('1P   方向键  +  J K U I', x, cy + 100, 14, white)
-      label(
-        mode === 1 ? '2P   W A S D  +  F G R T' : '摇杆上跳、下蹲，方向 + A 放特殊技',
-        x,
-        cy + 121,
-        14,
-        soft
-      )
+      label('摇杆上跳、下蹲，方向 + A 放特殊技', x, cy + 121, 14, soft)
       btn('close', '返 回', x, cy + 159, 236, 39, true, 17)
     } else {
       label(
         finished
-          ? (match.winner ? (mode === 1 ? '2P' : 'CPU') : '1P') +
-              '  ' +
-              match.p[match.winner].spec.name +
-              ' 胜利'
+          ? (match.winner ? 'CPU' : '1P') + '  ' + match.p[match.winner].spec.name + ' 胜利'
           : '对战暂停',
         x,
         cy - 119,
@@ -498,7 +466,7 @@ function createRing({
       )
       btn('list', '出招表', x - 71, cy + 42, 134, 40)
       btn('home', '重新选人', x + 71, cy + 42, 134, 40)
-      btn('mute', muted ? '开启音效' : '关闭音效', x - 71, cy + 93, 134, 40)
+      btn('mute', sfx.muted ? '开启音效' : '关闭音效', x - 71, cy + 93, 134, 40)
       btn('go', '重新开始', x + 71, cy + 93, 134, 40)
       if (canTurn) btn('turn', wide ? '竖握' : '横握', x, cy + 144, 275, 38)
     }
@@ -507,26 +475,18 @@ function createRing({
   function signal(type, a, n, kind) {
     const power = type === 'smash'
     if (type === 'super') {
-      rushSound(false)
-      sound('catch')
+      sfx.play(match.cinema.tier === 1 ? 'super' : 'charge', a.x, a.spec.icon)
       fx = []
       return
     }
-    if (type === 'heal') {
-      fx.push({ a, n, heal: true, age: 0 })
-      return
-    }
-    if (type === 'blast') {
-      rushSound(true)
-      return
-    }
     if (type === 'swing') {
-      if (a.action.kind === 'kick') rushSound(false)
-      else sound('swing')
+      const m = a.action
+      sfx.play(!m.basic ? 'cast' : m.kind === 'kick' ? 'leg' : 'swing', a.x, a.spec.icon)
       return
     }
-    if (type === 'end') {
-      rushSound(true)
+    if (type === 'heal') fx.push({ a, n, heal: true, age: 0 })
+    if (type !== 'hit' && type !== 'block' && !power) {
+      sfx.play(type, a.x)
       return
     }
     const guard = type === 'block'
@@ -544,9 +504,23 @@ function createRing({
         scale: basic ? 0.235 : 0.43,
         height: basic ? strikeHeight(m) : 0.58
       })
-    sound(guard ? 'catch' : power ? 'power' : 'hit')
+    // Use the actual contact event. A projectile can land after its owner
+    // has already started another move, and a block overrides every accent.
+    const film = match.cinema
+    let cue = 'special'
+    if (guard) cue = 'block'
+    else if (power) cue = film.tier === 1 ? 'finish' : 'smash'
+    else if (film || (basic && m.count > 1 && m.fired < m.count && !m.extra)) cue = 'flurry'
+    else if (basic) cue = kind === 'punch' ? 'hit' : 'kick'
+    const beat = film
+      ? film.index
+      : basic && m.count > 1
+      ? m.fired
+      : kind === 'punch'
+      ? source.chain
+      : 1
+    sfx.play(cue, a.x, source.spec.icon, beat)
     if (power || (!guard && !match.cinema)) vibrate(power)
-    if (power) rushSound(true)
   }
   function gem(a, x, y, r) {
     const icon = a.spec.icon
@@ -565,21 +539,24 @@ function createRing({
         c.stroke()
       }
       c.restore()
-    } else if (icon === 'ruler') ruler(x, y, r, t * 8, false)
+    } else if (icon === 'ruler') ruler(x, y, r, t * 8)
     else {
       c.save()
       c.translate(x, y)
       c.scale(-a.face, 1)
-      orb(icon, 0, 0, r, false, a.spec.color)
+      orb(icon, 0, 0, r, a.spec.color)
       c.restore()
     }
   }
-  // Keep a shoulder-width gap in portrait. Interpolate projectiles in the
-  // same coordinate system as their owners, including the edge of the arena.
+  function stanceGap() {
+    return sz * (wide ? 0.57 : 0.76)
+  }
+  // Interpolate projectiles in the same coordinates as their owners.
   function point(v, left = match.p[0].x, right = match.p[1].x) {
     const room = w - sz * 0.89,
       gap = right - left
-    const reach = sz * 0.57
+    // Leave room for both stances and a visible miss on a narrow screen.
+    const reach = stanceGap()
     const distance = reach + ((room - reach) * gap) / 100
     const mid = (left + right) / 2
     const center = w / 2 + ((mid - 50) * (room - reach)) / 100
@@ -628,7 +605,10 @@ function createRing({
       c.shadowBlur = 9 * u
       c.shadowColor = a.spec.color
     }
-    actor(a.spec.id, pose, x, y, sz * (a.crouch ? 0.79 : 1), a.face, turn)
+    if (pose === 'step') {
+      const unitWidth = (w - sz * 0.89 - stanceGap()) / 100
+      Footwork.draw(c, a, frame, x, y, sz, unitWidth)
+    } else actor(a.spec.id, pose, x, y, sz * (a.crouch ? 0.79 : 1), a.face, turn)
     c.restore()
   }
   function special(a, x, y) {
@@ -704,7 +684,7 @@ function createRing({
   }
   // Draw in local, right-facing coordinates. Multi-hit normals retrace the
   // attack path at each contact, with the fighter's own prop as the origin.
-  function trace(a, m, x, y, hit) {
+  function trace(a, m, x, y, hit, tip) {
     const id = a.spec.id,
       col = a.spec.color,
       kick = m.kind === 'kick'
@@ -716,15 +696,13 @@ function createRing({
     c.globalAlpha = Math.min(1, 4 * p) * (1 - p * p)
     const d = sz,
       r = d * (0.16 + p * 0.28),
-      dx = d * (0.24 + 0.42 * ease(p * 3))
-    const start = d * 0.1
-    const limit = a.x + a.face * m.range
-    const target = a.face > 0 ? Math.min(m.target, limit) : Math.max(m.target, limit)
-    const end = clamp((point(target) - x) * a.face, d * 0.5, d * 2.2)
+      start = d * 0.1,
+      end = (tip - x) * a.face,
+      dx = lerp(start, end, ease(1 + hit / 0.06))
     const colors = ['#ff3d79', '#ffcd30', '#42dcff']
     if (id === 0) {
       // Wind curls along the jumping shoe or rises with the uppercut.
-      c.translate(dx, 0)
+      c.translate(dx - 0.12 * d, 0)
       for (let j = 0; j < 3; j++) {
         c.beginPath()
         c.arc(-d * 0.2, d * 0.18, d * (0.24 + j * 0.044), -0.85 - p * 2, 0.9 - p * 2)
@@ -757,11 +735,13 @@ function createRing({
       rect(dx, -r * 0.72, u, 1.44 * r, cyan)
     } else if (id === 2) {
       c.translate(start, 0)
-      c.rotate(m.fired === 2 ? -0.73 : kick ? -0.18 : 0.11)
+      // The painted tip, rather than the droplets, is the damaging edge.
+      const length = dx - start
+      const bend = m.fired === 2 ? 0.35 : kick ? 0.1 : -0.08
       c.beginPath()
-      c.moveTo(0, d * 0.07)
-      c.quadraticCurveTo(dx * 0.38, -r * 0.5, dx * 1.22, 0)
-      c.quadraticCurveTo(dx * 0.45, -r * 0.09, 0, d * 0.07)
+      c.moveTo(0, d * bend)
+      c.quadraticCurveTo(length * 0.38, d * bend * 0.5 - r * 0.5, length, 0)
+      c.quadraticCurveTo(length * 0.45, d * bend * 0.5 - r * 0.09, 0, d * bend)
       c.fillStyle = '#080b14'
       c.fill()
       c.strokeStyle = '#f6e6ce'
@@ -769,7 +749,7 @@ function createRing({
       c.stroke()
       for (let i = 0; i < 13; i++)
         circle(
-          dx + Math.sin(i * 24) * r * 0.68,
+          length - (1 + Math.sin(i * 24)) * r * 0.5,
           Math.cos(i * 8) * r * 0.55,
           d * (0.009 + 0.007 * (i % 4)),
           i % 4 ? ink : red
@@ -779,16 +759,15 @@ function createRing({
       for (let j = 0; j < n; j++) {
         const color = kick ? (m.stacks ? colors[j] : col) : colors[(a.chain - 1) % 3]
         const offset = (j - (n - 1) * 0.5) * d * 0.082
-        const tip = kick ? Math.max(dx, end * 0.91 * ease(p * 4)) : dx
         c.beginPath()
         c.moveTo(start, offset + d * 0.18)
-        c.quadraticCurveTo(tip * 0.48, offset + d * 0.18, tip, offset - d * 0.1)
+        c.quadraticCurveTo(dx * 0.48, offset + d * 0.18, dx, offset - d * 0.1)
         c.strokeStyle = color
         c.lineWidth = d * 0.07
         c.stroke()
         for (let i = 0; i < 6; i++)
           circle(
-            tip + Math.sin(i * 7 + j) * r * 0.38,
+            dx - (1 + Math.sin(i * 7 + j)) * r * 0.38,
             offset + Math.cos(i * 12 + j) * r * 0.6,
             d * (0.012 + i * 0.004),
             color
@@ -820,12 +799,11 @@ function createRing({
         for (let j = 0; j < 4; j++)
           circle(dx * (1 - p), d * 0.08 * Math.sin(5 * j + 8 * p), 3 * u, '#d8ff53')
     } else if (id === 5) {
-      const step = kick ? end * ease(p * 4) : dx
       if (kick)
         poly(
           [
             [start, d * 0.09],
-            [step, d * 0.09]
+            [dx, d * 0.09]
           ],
           null,
           gold,
@@ -834,7 +812,7 @@ function createRing({
       for (let j = 0; j < 7; j++) {
         const v = (j + 1) / 7
         const h = d * (0.06 + 0.08 * (j % 3)) * clamp(4 * p - v)
-        const px = step * v
+        const px = dx * v
         poly(
           [
             [px - d * 0.07, d * 0.08],
@@ -858,9 +836,9 @@ function createRing({
       const color = kick ? '#ff582f' : cyan
       for (let i = 0; i < 3; i++) {
         const v = (p + i / 3) % 1
-        ring(end * (kick ? v : 1 - v), 0, d * (0.095 + v * 0.16), color, 2 * u, 0.42, Math.PI / 2)
+        ring(dx * (kick ? v : 1 - v), 0, d * (0.095 + v * 0.16), color, 2 * u, 0.42, Math.PI / 2)
       }
-      bolt(start, 0, end, 0, color, d * 0.061)
+      bolt(start, 0, dx, 0, color, d * 0.061)
     } else if (id === 7) {
       for (let j = 0; j < 10; j++) {
         const v = (p * 1.4 + j * 0.34) % 1
@@ -904,13 +882,20 @@ function createRing({
       : clamp(Math.floor((m.elapsed - m.wind + 0.04) / m.interval), 0, m.count - 1)
     const hit = m.elapsed - m.wind - i * m.interval
     const thrust = ease(m.elapsed / m.wind) * (1 - ease((hit - 0.04) / (m.recovery - 0.04)))
-    const end = point(m.target)
-    const reach = clamp(
-      Math.abs(end - x) / sz - (kick ? 0.71 : 0.66),
-      0.045,
-      m.low ? 0.26 : kick ? 0.47 : 0.42
-    )
-    const px = x + a.face * sz * reach * thrust
+    // Project the same reach used by basicHit into this camera. Body and
+    // weapon share that distance instead of adding two independent lunges.
+    const opponent = match.p[1 - a.side]
+    const resolved = m.fired > i
+    const target = resolved ? m.contactX : opponent.x
+    const gap = Math.abs(target - a.x)
+    const within = resolved ? m.inRange : gap <= m.range
+    const limit = a.x + a.face * Math.min(gap, m.range)
+    const front = (point(limit) - x) * a.face
+    const inset = within ? 0.14 : m.low ? 0.44 : 0.32
+    const reach = Math.max(sz * 0.4, front - sz * inset)
+    const lunge = clamp(reach / sz - (kick ? 0.6 : 0.56), 0, m.low ? 0.26 : kick ? 0.47 : 0.42)
+    const px = x + a.face * sz * lunge * thrust
+    const tip = x + a.face * reach
     const air = m.leap ? 0.225 * Math.sin(Math.PI * clamp(m.elapsed / m.duration)) : 0
     const lift = a.jump + air
     const winding = hit < -0.033
@@ -923,10 +908,10 @@ function createRing({
     // The extra chemical hit belongs to the marked ground, not a second kick.
     if (m.detonate && m.fired && m.elapsed > m.wind + 0.13) pose = 0
     body(a, px, lift, pose)
-    return { a, m, px, lift, pose, hit }
+    return { a, m, px, lift, pose, hit, tip }
   }
-  function basicEffects({ a, m, px, lift, pose, hit }) {
-    trace(a, m, px, ground - sz * (strikeHeight(m) + lift), hit)
+  function basicEffects({ a, m, px, lift, pose, hit, tip }) {
+    trace(a, m, px, ground - sz * (strikeHeight(m) + lift), hit, tip)
     if (m.launcher && a.chain === 3 && pose === 'hand')
       gem(a, px + a.face * sz * 0.48, ground - sz * (0.99 + lift), sz * 0.095)
     if (m.detonate && m.count === 2) {
@@ -958,34 +943,33 @@ function createRing({
     const m = a.action,
       x = point(a.x),
       col = a.spec.color
-    const walking = a.walk && !a.stun && !a.guard && !m
-    const retreating = walking && a.walk !== a.face
-    const hop = retreating && a.dash ? 0.076 : 0.027
-    const lift = a.jump + (walking ? hop * Math.abs(Math.sin(a.stride)) : 0)
+    const lift = a.jump
     const y = ground - sz * (lift + 0.52)
     const pose =
       a.hit && !a.guard
         ? 4
         : a.guard
-          ? 'brace'
-          : m
-            ? m.fired
-              ? 1
-              : 7
-            : (walking && !retreating) || a.jump
-              ? 3
-              : 0
+        ? 'brace'
+        : m
+        ? m.fired
+          ? 1
+          : 7
+        : a.jump
+        ? 3
+        : a.stepWeight && !a.stun
+        ? 'step'
+        : 0
     if (match.winner === 1 - a.side) {
       const p = ease(match.roundOver / 0.42)
       body(a, x, -p * 0.36, 4, -a.face * 1.44 * p)
       return
     }
     if (m && m.basic) return basicAttack(a, x)
-    if (walking && a.dash) {
+    if (pose === 'step' && a.dash && a.walk) {
       for (let i = 1; i <= 2; i++)
-        body(a, x - a.walk * sz * i * 0.115, lift, pose, a.walk * 0.13, true)
+        body(a, x - a.walk * sz * i * 0.115, lift, pose, 0, true)
       for (let i = 0; i < 7; i++) {
-        const dust = (a.stride / 3 + i * 0.39) % 1
+        const dust = (2 + a.stride * a.walk * a.face * 2 + i * 0.39) % 1
         const dx = x - a.walk * sz * (0.17 + dust * 0.51)
         const dy = ground - sz * (0.015 + (i % 4) * 0.031 * dust)
         poly(
@@ -1008,9 +992,7 @@ function createRing({
       x + a.face * sz * 0.065 * reach,
       lift + (pose === 0 ? 0.009 * Math.sin(t * 5 + a.side) : 0),
       pose,
-      walking
-        ? a.walk * (a.dash ? 0.13 : 0.045)
-        : a.face * (a.hit && !a.guard ? -0.21 : reach * 0.12)
+      a.face * (a.hit && !a.guard ? -0.21 : reach * 0.12)
     )
     if (m) special(a, x, y)
     if (a.guard) {
@@ -1120,13 +1102,7 @@ function createRing({
       }
       for (let j = 0; j < 3; j++) {
         c.rotate(tau / 3)
-        ruler(0, -r * 0.86, r * 0.98, spin, false)
-      }
-    } else if (id === 2) {
-      for (let i = 0; i < 10; i++) {
-        const v = (i * 0.173 + p * 1.3) % 1
-        const dx = -a.face * v * w
-        gem(a, dx, Math.sin(v * 3 + i * 2) * sz * 0.57 * v, r * (1 - v))
+        ruler(0, -r * 0.86, r * 0.98, spin)
       }
     } else if (id === 3) {
       for (const k of [-1, 1])
@@ -1181,7 +1157,7 @@ function createRing({
       gem(a, 0, 0, r * 0.92)
     } else if (id === 9) {
       c.rotate((1 - p) * 0.86)
-      orb('book', 0, 0, r * 1.3, false, col)
+      orb('book', 0, 0, r * 1.3, col)
       for (let j = 0; j < 6; j++)
         label(
           'ABCXYZ'[j],
@@ -1236,9 +1212,9 @@ function createRing({
           2 * u
         )
         c.rotate(q * 0.5)
-      } else if (id === 2 || id === 3) {
+      } else if (id === 3) {
         c.rotate(1.047)
-        const color = id === 2 ? '#06081e' : ['#ff2a83', gold, cyan][i % 3]
+        const color = ['#ff2a83', gold, cyan][i % 3]
         c.beginPath()
         c.moveTo(0, 0)
         c.quadraticCurveTo(r * 0.85, r * 0.6, r, 0)
@@ -1286,7 +1262,9 @@ function createRing({
     const x0 = point(s.ax),
       target = point(s.bx)
     const start = big ? 0.94 : 0.26
-    const close = target - face * sz * 0.61
+    const brush = a.spec.icon === 'swallow'
+    const verseBelow = brush && big && (wide || ground < sz * 2.14 + 58 * u)
+    const close = target - face * sz * (brush ? 0.86 : 0.61)
     const step = ease((age - start) / (end - start - (big ? 0 : 1.12)))
     const reach = finish ? 0 : Math.sin(q * 23) * 0.055 * sz
     const orig = lerp(x0, close, step) + face * (index ? reach : 0)
@@ -1296,155 +1274,173 @@ function createRing({
     const bound = point(landing, ...pair)
     const bx = lerp(target, bound, launch)
     const ax = lerp(orig, point(recovery, ...pair), settle)
-    const wind = clamp(age / (big ? 0.87 : 0.5))
-    const lift = big
-      ? (wide ? 0.32 : 0.64) * Math.sin(Math.PI * clamp((age - 0.29) / 1.29))
-      : 0.07 * Math.sin(step * Math.PI)
+    const wind = clamp(age / (big && brush ? beats[0] : big ? 0.87 : 0.5))
+    // Let the defender settle before the next ink strike, even on short beats.
+    const recoil = big && brush && index && !finish ? beats[index] - beats[index - 1] : 0.2
+    const lift =
+      big && !brush
+        ? (wide ? 0.32 : 0.64) * Math.sin(Math.PI * clamp((age - 0.29) / 1.29))
+        : 0.07 * Math.sin(step * Math.PI)
     const by = blocked
       ? 0
       : finish
-        ? (wide ? 0.38 : 0.64) * Math.sin(launch * Math.PI)
-        : index
-          ? (big ? 0.12 : 0.05) * Math.sin(clamp(q / 0.2) * Math.PI)
-          : s.bj * (1 - wind)
+      ? (wide ? 0.38 : 0.64) * Math.sin(launch * Math.PI)
+      : index
+      ? (big ? 0.12 : 0.05) * (recoil / 0.2) * Math.sin(clamp(q / recoil) * Math.PI)
+      : s.bj * (1 - wind)
     const ay = lift + s.aj * (1 - wind)
     const tx = target - face * sz * 0.14,
       ty = ground - sz * 0.56
     const cx = lerp(x0, tx, ease((age - 0.16) / 0.42))
-    const zoom =
-      1 +
-      (big ? (wide ? 0.055 : 0.18) : 0.18) * ease(age / 0.29) * (1 - ease((since - 0.12) / 0.45))
-    const dark = clamp(age * 8) * clamp((2.33 - age) * 2.5)
-    const radius = Math.max(w, h)
-    c.save()
-    c.translate(-clamp(cx * zoom - w * 0.5, 0, w * (zoom - 1)), ground * (1 - zoom))
-    c.scale(zoom, zoom)
-    c.save()
-    c.globalAlpha = dark
-    rect(
-      -w,
-      -h,
-      w * 3,
-      h * 3,
-      gradient(0, 0, ground, '#020219ed', big ? '#101135db' : '#1b0929d9', '#100e22ae')
-    )
-    const glow = c.createRadialGradient(cx, ty, 0, cx, ty, sz * 1.6)
-    glow.addColorStop(0, col + 'aa')
-    glow.addColorStop(1, col + '00')
-    rect(0, 0, w, h, glow)
-    c.translate(cx, ty)
-    for (let i = 0; i < 65; i++) {
-      const p = (i * 0.73 + age * (finish ? 2.6 : 1.5)) % 1
-      const d = sz * (0.45 + (finish ? p : 1 - p) * 1.36)
-      c.rotate(2.4)
-      poly(
-        [
-          [d, 0],
-          [radius * 1.7, -((i % 8) + 2) * u],
-          [radius * 1.4, u]
-        ],
-        i % 3 ? col + '88' : '#ffffffbb'
+    const zoom = brush
+      ? 1
+      : 1 +
+        (big ? (wide ? 0.055 : 0.18) : 0.18) * ease(age / 0.29) * (1 - ease((since - 0.12) / 0.45))
+    function fighters() {
+      if (!brush && !finish && step > 0) {
+        for (let j = 5; j > 0; j--) {
+          const drift = face * j * sz * (big ? 0.11 : 0.08)
+          body(a, ax - drift, ay + (big ? j * 0.055 : 0), j % 2 ? 1 : 3, face * 0.14, true)
+        }
+      }
+      const pose = finish ? (since < 0.5 ? 1 : 0) : index ? (q < 0.093 ? 1 : 7) : step > 0 ? 3 : 7
+      body(
+        b,
+        bx,
+        by,
+        blocked ? 'brace' : index ? 4 : 0,
+        blocked ? 0 : face * (finish ? 1.57 * Math.sin(launch * Math.PI) : index ? 0.16 : 0)
       )
+      if (brush) {
+        const overhead = !finish && (big || !index || q > 0.09)
+        const stroke = !index ? 0 : Math.sin(index * 2.6) * 0.18
+        body(a, ax, ay, overhead ? 2 : pose, face * (overhead ? -0.07 : finish ? 0 : stroke))
+        return
+      }
+      body(a, ax, ay, pose, face * (pose === 1 ? 0.15 : pose === 7 ? -0.13 : 0))
     }
-    c.restore()
-    if (!finish) {
+    if (brush) {
+      inkArt(s, { w, h, ground, sz, wide, tx, ty, since, u, verseBelow }, fighters)
+    } else {
+      const dark = clamp(age * 8) * clamp((2.33 - age) * 2.5)
+      const radius = Math.max(w, h)
       c.save()
-      c.globalAlpha = clamp(age * 6) * clamp((end - age) * 3)
-      crest(
-        a,
-        lerp(ax, tx, big ? ease(age) : 0.82),
-        ground - sz * (0.6 + ay * 0.49),
-        sz * (big ? 0.68 : 0.53) * (0.5 + wind * 0.5),
-        age * (big ? 2 : 4)
+      c.translate(-clamp(cx * zoom - w * 0.5, 0, w * (zoom - 1)), ground * (1 - zoom))
+      c.scale(zoom, zoom)
+      c.save()
+      c.globalAlpha = dark
+      rect(
+        -w,
+        -h,
+        w * 3,
+        h * 3,
+        gradient(0, 0, ground, '#020219ed', big ? '#101135db' : '#1b0929d9', '#100e22ae')
       )
-      c.restore()
-    }
-    if (age < 0.55) {
-      for (let i = 0; i < 32; i++) {
-        const p = (age * 2 + i * 0.33) % 1
-        const r = sz * (1 - p),
-          dx = Math.cos(i * 34),
-          dy = Math.sin(i * 34)
+      const glow = c.createRadialGradient(cx, ty, 0, cx, ty, sz * 1.6)
+      glow.addColorStop(0, col + 'aa')
+      glow.addColorStop(1, col + '00')
+      rect(0, 0, w, h, glow)
+      c.translate(cx, ty)
+      for (let i = 0; i < 65; i++) {
+        const p = (i * 0.73 + age * (finish ? 2.6 : 1.5)) % 1
+        const d = sz * (0.45 + (finish ? p : 1 - p) * 1.36)
+        c.rotate(2.4)
         poly(
           [
-            [ax + dx * r, ty + dy * r],
-            [ax + dx * r * 0.62, ty + dy * r * 0.62]
+            [d, 0],
+            [radius * 1.7, -((i % 8) + 2) * u],
+            [radius * 1.4, u]
           ],
-          null,
-          i % 2 ? white : col,
-          2 * u
-        )
-      }
-    }
-    if (big && age > 0.36 && age < end) {
-      const p = clamp((age - 0.36) / 1.22)
-      const y = lerp(ground - sz * (wide ? 0.99 : 1.22), ty, p ** 5)
-      const r = sz * (0.12 + 0.24 * p)
-      ultimate(a, tx, y, tx, ty, r, p)
-    }
-    if (!finish && step > 0) {
-      for (let j = 5; j > 0; j--) {
-        const drift = face * j * sz * (big ? 0.11 : 0.08)
-        body(a, ax - drift, ay + (big ? j * 0.055 : 0), j % 2 ? 1 : 3, face * 0.14, true)
-      }
-    }
-    const pose = finish ? (since < 0.5 ? 1 : 0) : index ? (q < 0.093 ? 1 : 7) : step > 0 ? 3 : 7
-    body(
-      b,
-      bx,
-      by,
-      blocked ? 'brace' : index ? 4 : 0,
-      blocked ? 0 : face * (finish ? 1.57 * Math.sin(launch * Math.PI) : index ? 0.16 : 0)
-    )
-    body(a, ax, ay, pose, face * (pose === 1 ? 0.15 : pose === 7 ? -0.13 : 0))
-    if (index && !finish) {
-      const p = clamp(q / (big ? 0.23 : 0.15))
-      signature(a, tx, ty, p, sz * (0.19 + p * 0.63), false)
-      c.save()
-      c.translate(tx, ty)
-      c.rotate(index * 2.4)
-      poly(
-        [
-          [-w, -1],
-          [-sz * 0.25, -sz * 0.045],
-          [w, 0],
-          [sz * 0.21, sz * 0.04]
-        ],
-        col
-      )
-      rect(-w, -u, w * 2, 2 * u, white)
-      c.restore()
-      if (!big) gem(a, tx, ty, sz * 0.14)
-    }
-    if (finish && since < 0.8) {
-      const p = clamp(since / 0.8)
-      signature(a, tx, ty, p, sz * (0.3 + 1.35 * Math.sqrt(p)), true)
-      burst(tx, ty, since)
-      c.save()
-      c.translate(tx, ty)
-      for (let i = 0; i < 57; i++) {
-        const angle = i * 2.4,
-          dist = Math.sqrt(p) * sz * (0.45 + (i % 11) * 0.17)
-        const dx = dist * Math.cos(angle),
-          dy = dist * Math.sin(angle) + p * p * sz
-        c.globalAlpha = 1 - p
-        poly(
-          [
-            [dx, dy],
-            [dx + 14 * u, dy - 6 * u],
-            [dx + dx * 0.18, dy + dy * 0.2]
-          ],
-          i % 2 ? col : white
+          i % 3 ? col + '88' : '#ffffffbb'
         )
       }
       c.restore()
-      if (since < 0.09) rect(0, 0, w, h, '#fff7')
+      if (!finish) {
+        c.save()
+        c.globalAlpha = clamp(age * 6) * clamp((end - age) * 3)
+        crest(
+          a,
+          lerp(ax, tx, big ? ease(age) : 0.82),
+          ground - sz * (0.6 + ay * 0.49),
+          sz * (big ? 0.68 : 0.53) * (0.5 + wind * 0.5),
+          age * (big ? 2 : 4)
+        )
+        c.restore()
+      }
+      if (age < 0.55) {
+        for (let i = 0; i < 32; i++) {
+          const p = (age * 2 + i * 0.33) % 1
+          const r = sz * (1 - p),
+            dx = Math.cos(i * 34),
+            dy = Math.sin(i * 34)
+          poly(
+            [
+              [ax + dx * r, ty + dy * r],
+              [ax + dx * r * 0.62, ty + dy * r * 0.62]
+            ],
+            null,
+            i % 2 ? white : col,
+            2 * u
+          )
+        }
+      }
+      if (big && age > 0.36 && age < end) {
+        const p = clamp((age - 0.36) / 1.22)
+        const y = lerp(ground - sz * (wide ? 0.99 : 1.22), ty, p ** 5)
+        const r = sz * (0.12 + 0.24 * p)
+        ultimate(a, tx, y, tx, ty, r, p)
+      }
+      fighters()
+      if (index && !finish) {
+        const p = clamp(q / (big ? 0.23 : 0.15))
+        signature(a, tx, ty, p, sz * (0.19 + p * 0.63), false)
+        c.save()
+        c.translate(tx, ty)
+        c.rotate(index * 2.4)
+        poly(
+          [
+            [-w, -1],
+            [-sz * 0.25, -sz * 0.045],
+            [w, 0],
+            [sz * 0.21, sz * 0.04]
+          ],
+          col
+        )
+        rect(-w, -u, w * 2, 2 * u, white)
+        c.restore()
+        if (!big) gem(a, tx, ty, sz * 0.14)
+      }
+      if (finish && since < 0.8) {
+        const p = clamp(since / 0.8)
+        signature(a, tx, ty, p, sz * (0.3 + 1.35 * Math.sqrt(p)), true)
+        burst(tx, ty, since)
+        c.save()
+        c.translate(tx, ty)
+        for (let i = 0; i < 57; i++) {
+          const angle = i * 2.4,
+            dist = Math.sqrt(p) * sz * (0.45 + (i % 11) * 0.17)
+          const dx = dist * Math.cos(angle),
+            dy = dist * Math.sin(angle) + p * p * sz
+          c.globalAlpha = 1 - p
+          poly(
+            [
+              [dx, dy],
+              [dx + 14 * u, dy - 6 * u],
+              [dx + dx * 0.18, dy + dy * 0.2]
+            ],
+            i % 2 ? col : white
+          )
+        }
+        c.restore()
+        if (since < 0.09) rect(0, 0, w, h, '#fff7')
+      }
+      c.restore()
     }
-    c.restore()
-    if (age < 0.86) {
+    const titleEnd = brush && big ? 0.56 : 0.86
+    if (age < titleEnd) {
       c.save()
-      const p = ease(age / 0.19) * ease((0.86 - age) / 0.18)
-      const y = wide ? h * 0.883 : h * 0.209
+      const p = ease(age / 0.19) * ease((titleEnd - age) / 0.18)
+      const y = verseBelow ? 97 * u : wide || brush ? h * 0.883 : h * 0.209
       c.globalAlpha = p
       c.translate(-face * (1 - p) * w * 0.33, y)
       plate(w * 0.5, 0, w * 1.25, 55 * u, ink + 'ed', col)
@@ -1456,14 +1452,14 @@ function createRing({
       label(
         blocked ? 'GUARD' : index + ' HITS',
         side,
-        wide ? 112 * u : h * 0.32,
+        brush ? (wide ? h * 0.86 : h * 0.74) : wide ? 112 * u : h * 0.32,
         25 * u,
         blocked ? cyan : gold,
         true,
         true
       )
     }
-    if (finish && !b.hp && since > 0.13 && mode !== 2) {
+    if (finish && !b.hp && since > 0.13 && !match.practice) {
       const p = ease((since - 0.13) / 0.19)
       c.save()
       c.translate(w * 0.5, h * 0.415)
@@ -1495,16 +1491,17 @@ function createRing({
       const x = i ? w - 12 * u - b / 2 : 12 * u + b / 2,
         col = i ? red : cyan
       plate(x, y, b, 16 * u, ink, white)
-      const life = ((b - 5 * u) * a.hp) / 100
+      const fraction = a.hp / Arcade.maxHp
+      const life = (b - 5 * u) * fraction
       if (life > 0)
         plate(
           x + (b - 5 * u - life) * (i ? 0.5 : -0.5),
           y,
           life,
           11 * u,
-          gradient(0, y - 6 * u, y + 6 * u, '#fff9b2', a.hp <= 25 ? red : '#ff9626')
+          gradient(0, y - 6 * u, y + 6 * u, '#fff9b2', fraction <= 0.25 ? red : '#ff9626')
         )
-      const title = (i ? (mode === 1 ? '2P' : 'CPU') : '1P') + '  ' + a.spec.name
+      const title = (i ? 'CPU' : '1P') + '  ' + a.spec.name
       label(title, x, y - 20 * u, 15 * u, col, true, true)
       for (let j = 0; j < 2; j++) {
         const bx = x + (i ? 1 : -1) * (b / 2 - ((j + 0.5) * b) / 2)
@@ -1546,7 +1543,7 @@ function createRing({
     })
     plate(mid, 29 * u, 64 * u, 51 * u, ink, gold)
     label(
-      mode === 2 ? '∞' : String(Math.max(0, Math.ceil(60 - match.t))),
+      match.practice ? '∞' : String(Math.max(0, Math.ceil(60 - match.t))),
       mid,
       29 * u,
       29 * u,
@@ -1555,7 +1552,7 @@ function createRing({
       true
     )
     if (match.cinema || match.winner !== null || paused) return
-    if (mode === 2) {
+    if (match.practice) {
       const gap = match.p[1].x - match.p[0].x
       plate(mid, 74 * u, 78 * u, 24 * u, ink + 'c9')
       label(gap.toFixed(1) + ' 格', mid, 74 * u, 14 * u, white)
@@ -1649,14 +1646,14 @@ function createRing({
       a.until > match.t
         ? a.tip
         : a.dash && a.walk
-          ? a.walk === a.face
-            ? '快走'
-            : '快退'
-          : dir < 0
-            ? mode === 2
-              ? practice
-              : '后拉防御 · 双拨快移'
-            : arrows[dir] + ' A  ' + a.spec.moves[dir].name
+        ? a.walk === a.face
+          ? '快走'
+          : '快退'
+        : dir < 0
+        ? match.practice
+          ? practice
+          : '后拉防御 · 双拨快移'
+        : arrows[dir] + ' A  ' + a.spec.moves[dir].name
     label(hint, x, y - (r + 23) * u, 14 * u, gold, true, true)
   }
   function draw(view) {
@@ -1768,17 +1765,17 @@ function createRing({
   }
   function reset() {
     held.clear()
-    for (let i = 0; i < 2; i++) {
-      keys[i] = []
-      if (match) {
-        match.clearInput(i)
-      }
+    keys.length = 0
+    if (match) {
+      match.clearInput(0)
+      match.clearInput(1)
     }
   }
   function pause() {
     if (!match || match.winner !== null) return
     reset()
     paused = true
+    sfx.stop()
   }
   function menu(id) {
     if (!id) return
@@ -1794,24 +1791,24 @@ function createRing({
     if (id.startsWith('side')) edit = n
     else if (id.startsWith('role')) {
       selected[edit] = n
+      sfx.play('select', 50, roster[n].icon)
       edit = 1 - edit
-    } else if (id.startsWith('stage')) stage = n
-    else if (id.startsWith('mode')) mode = n
-    else if (id === 'swap') selected.reverse()
-    else if (id === 'story') {
-      reset()
-      active = false
-      story()
-    } else if (id === 'turn') {
+    } else if (id.startsWith('stage') || id === 'cpu' || id === 'practice') {
+      if (id.startsWith('stage')) stage = n
+      else mode = id
+      sfx.play('select')
+    } else if (id === 'swap') selected.reverse()
+    else if (id === 'turn') {
       reset()
       rotate()
     } else if (id === 'home') {
+      sfx.stop()
       reset()
       match = null
       paused = false
       edit = 0
     } else if (id === 'pause') pause()
-    else if (id === 'mute') muted = toggleSound()
+    else if (id === 'mute') sfx.toggle()
     else if (id === 'resume') paused = false
     else if (id === 'list') {
       pause()
@@ -1823,7 +1820,7 @@ function createRing({
       paused = false
       shake = acc = 0
       fx = []
-      sound('catch')
+      sfx.play('start')
     }
   }
   function move(id, x, y) {
@@ -1834,12 +1831,12 @@ function createRing({
       Math.hypot(dx, dy) < (match.p[0].dir ? 0.19 : 0.3) * stick.r
         ? ''
         : Math.abs(dx) > Math.abs(dy)
-          ? dx < 0
-            ? 'left'
-            : 'right'
-          : dy < 0
-            ? 'up'
-            : 'down'
+        ? dx < 0
+          ? 'left'
+          : 'right'
+        : dy < 0
+        ? 'up'
+        : 'down'
     match.dir(0, dir)
   }
   function down(id, x, y, btn) {
@@ -1882,32 +1879,27 @@ function createRing({
       if (key === 'enter') menu(paused ? 'resume' : 'go')
       else if (!match) {
         const step = { arrowleft: -1, arrowright: 1, arrowup: -5, arrowdown: 5 }[key]
-        if (step) selected[edit] = (selected[edit] + step + 10) % 10
+        if (step) {
+          selected[edit] = (selected[edit] + step + 10) % 10
+          sfx.play('select', 50, roster[selected[edit]].icon)
+        }
         if (key === 'tab') edit = 1 - edit
       }
       return
     }
-    const side = mode === 1 && key.length === 1 && 'wasdfgrt'.includes(key) ? 1 : 0
-    const dir = (
-      side
-        ? { w: 'up', s: 'down', a: 'left', d: 'right' }
-        : { arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right' }
-    )[key]
+    const dir = { arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right' }[key]
     if (dir) {
-      keys[side] = keys[side].filter((k) => k !== dir)
-      if (down) keys[side].push(dir)
-      match.dir(side, keys[side][keys[side].length - 1] || '')
+      const index = keys.indexOf(dir)
+      if (index >= 0) keys.splice(index, 1)
+      if (down) keys.push(dir)
+      match.dir(0, keys[keys.length - 1] || '')
     } else {
-      const btn = (
-        side
-          ? { f: 'A', g: 'B', r: 'C', t: 'D' }
-          : { j: 'A', k: 'B', u: 'C', i: 'D', a: 'A', b: 'B', c: 'C', d: 'D', ' ': 'A' }
-      )[key]
+      const btn = { j: 'A', k: 'B', u: 'C', i: 'D', a: 'A', b: 'B', c: 'C', d: 'D', ' ': 'A' }[key]
       if (btn) {
         const id = 'key' + key
-        if (!side && down) held.set(id, btn)
+        if (down) held.set(id, btn)
         else held.delete(id)
-        match.press(side, btn, down)
+        match.press(0, btn, down)
       }
     }
   }
@@ -1925,15 +1917,6 @@ function createRing({
     fx = fx.filter((e) => e.age < 0.43)
   }
   return {
-    get active() {
-      return active
-    },
-    enter() {
-      active = true
-      open = ''
-      match = null
-      paused = false
-    },
     draw,
     tick,
     down,

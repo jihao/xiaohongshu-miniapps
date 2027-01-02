@@ -179,8 +179,8 @@ const Arcade = (() => {
       normal('黄金分割踢', '把对手调到尺尖距离', 10, 0.15, 0.28, 25, { space: true })
     ],
     [
-      normal('点墨拳', '命中留下墨印', [5, 5, 7], 0.085, 0.19, 21, { mark: '墨印' }),
-      normal('横折扫腿', '有墨印时追加一撇', 8, 0.16, 0.26, 26, {
+      normal('点墨拳', '笔锋 52 格，命中留墨印', [5, 5, 7], 0.085, 0.19, 52, { mark: '墨印' }),
+      normal('横折扫腿', '低扫 56 格，墨印追加一撇', 8, 0.16, 0.26, 56, {
         consume: '墨印',
         extra: 5,
         interval: 0.15,
@@ -235,6 +235,7 @@ const Arcade = (() => {
       normal('句号踢', '踢中后借力后跳', 9, 0.12, 0.26, 23, { rebound: true, push: 36 })
     ]
   ]
+  const maxHp = 180
   const markLife = 3
   function basicRange(a, skill) {
     return skill.range + (skill.paint ? 4 * a.stacks : 0)
@@ -279,7 +280,7 @@ const Arcade = (() => {
       side,
       face: side ? -1 : 1,
       x: side ? 75 : 25,
-      hp: 100,
+      hp: maxHp,
       mp: 100,
       dir: '',
       jump: 0,
@@ -292,6 +293,9 @@ const Arcade = (() => {
       dash: 0,
       dashUntil: 0,
       stride: 0,
+      stepWeight: 0,
+      lean: 0,
+      stepLength: 34,
       block: 0,
       stun: 0,
       root: 0,
@@ -318,22 +322,47 @@ const Arcade = (() => {
   }
   function stopFootwork(a) {
     a.dash = a.tap = a.walk = 0
+    resetStride(a)
     a.guard = false
     a.block = 0
   }
-  const hits = [0.52, 0.66, 0.8, 0.94, 1.08, 1.22, 1.36, 1.64]
-  const slam = [0.88, 1.06, 1.24, 1.58]
+  function resetStride(a) {
+    a.stride = a.stepWeight = a.lean = 0
+  }
+  // A signed cycle keeps the same foot planted through a mid-step reversal.
+  function groundStep(a, travel, dt) {
+    if (a.jump || a.crouch) return resetStride(a)
+    if (!travel) {
+      a.stepWeight = Math.max(0, a.stepWeight - dt / 0.1)
+      if (!a.stepWeight) resetStride(a)
+      return
+    }
+    a.stepLength = a.dash ? 44 : 34
+    a.stride = (1 + a.stride + travel * a.face / a.stepLength) % 1
+    a.stepWeight = Math.min(1, a.stepWeight + dt / 0.075)
+    a.lean += (Math.sign(travel) * a.face - a.lean) * Math.min(1, dt * 24)
+  }
+  const hits = {
+    beats: [0.52, 0.66, 0.8, 0.94, 1.08, 1.22, 1.36, 1.64],
+    damage: [2, 2, 2, 2, 2, 2, 2, 14]
+  }
+  const slam = { beats: [0.88, 1.06, 1.24, 1.58], damage: [5, 5, 5, 30] }
+  // 学 / 海 / 无 / 涯. Accents finish each character, the last stroke launches.
+  const inkSlam = {
+    beats: [0.36, 0.51, 0.63, 0.75, 0.88, 0.97, 1.06, 1.24, 1.38, 1.58],
+    damage: [2, 3, 2, 2, 3, 2, 3, 2, 2, 24]
+  }
   class Match {
-    constructor(left = 0, right = 1, mode = 0, emit = () => {}) {
+    constructor(left = 0, right = 1, mode = 'cpu', emit = () => {}) {
       this.p = [fighter(left, 0), fighter(right, 1)]
-      this.mode = mode
+      this.practice = mode === 'practice'
       this.emit = emit
       this.t = this.freeze = this.roundOver = this.cpuStep = 0
       this.next = 0.85
       this.winner = null
       this.cinema = null
       this.shots = []
-      if (mode === 2) this.p[0].mp = 200
+      if (this.practice) this.p[0].mp = 200
     }
     dir(i, dir) {
       const a = this.p[i]
@@ -346,6 +375,7 @@ const Arcade = (() => {
           if (step === a.tap && this.t - a.tapTime <= 0.26) {
             a.dash = step
             a.dashUntil = this.t + 0.2
+            this.emit('step', a)
             a.tap = 0
           } else {
             a.tap = step
@@ -404,13 +434,15 @@ const Arcade = (() => {
           return
         }
         a.mp -= tier * 100
+        const sequence = tier === 1 ? hits : a.spec.icon === 'swallow' ? inkSlam : slam
         this.cinema = {
           a,
           b,
           tier,
           time: 0,
           index: 0,
-          beats: tier === 1 ? hits : slam,
+          beats: sequence.beats,
+          damage: sequence.damage,
           blocked: defending(b),
           name: a.spec.supers[tier - 1],
           ax: a.x,
@@ -458,8 +490,7 @@ const Arcade = (() => {
       this.shots = []
       for (const a of this.p) {
         a.action = a.queue = null
-        a.walk = 0
-        a.guard = false
+        stopFootwork(a)
       }
       this.emit('end', this.p[winner])
     }
@@ -476,7 +507,9 @@ const Arcade = (() => {
       const amount = blocked ? Math.max(1, Math.round(n * 0.35)) : n
       b.hp = Math.max(0, b.hp - amount)
       if (!film) a.mp = Math.min(200, a.mp + amount * 1.85 + 3)
-      b.mp = Math.min(200, b.mp + amount * 1.45 + 2)
+      // Split the same eight points of D contact meter across all its hits.
+      const contact = film && film.tier === 2 ? 8 / film.beats.length : 2
+      b.mp = Math.min(200, b.mp + amount * 1.45 + contact)
       b.hit = blocked ? 0 : 0.14
       if (!blocked) {
         a.combo = this.t - a.comboTime < 0.72 ? a.combo + 1 : 1
@@ -494,8 +527,8 @@ const Arcade = (() => {
       if (!film) this.freeze = blocked ? 0.028 : kind === 'punch' ? 0.05 : 0.073
       this.emit(blocked ? 'block' : final ? 'smash' : 'hit', b, amount, kind)
       if (!film && !b.hp) {
-        if (this.mode === 2) {
-          b.hp = 100
+        if (this.practice) {
+          b.hp = maxHp
           clearMark(a)
         } else this.end(a.side)
         return false
@@ -508,11 +541,11 @@ const Arcade = (() => {
       while (s.index < s.beats.length && s.time >= s.beats[s.index]) {
         s.index++
         const final = s.index === s.beats.length
-        this.damage(s.a, s.tier === 1 ? (final ? 14 : 2) : final ? 30 : 5, 'super', final)
+        this.damage(s.a, s.damage[s.index - 1], 'super', final)
       }
       if (s.time < 2.51) return
       this.cinema = null
-      this.koFilm = !s.b.hp && this.mode !== 2
+      this.koFilm = !s.b.hp && !this.practice
       if (!s.blocked) this.shift(s.b, s.b.x + s.a.face * 26)
       this.shift(s.a, s.bx - s.a.face * 14)
       for (const a of this.p) {
@@ -520,10 +553,10 @@ const Arcade = (() => {
         a.guard = false
         a.block = 0
       }
-      if (!s.b.hp && this.mode !== 2) this.end(s.a.side)
-      if (this.mode === 2) {
+      if (!s.b.hp && !this.practice) this.end(s.a.side)
+      if (this.practice) {
         s.a.mp = 200
-        this.p[1].hp = 100
+        this.p[1].hp = maxHp
       }
     }
     basicHit(a, b, m) {
@@ -534,7 +567,11 @@ const Arcade = (() => {
         this.emit('blast', a, 0, m.kind)
         if (Math.abs(m.origin - b.x) > 11 || b.jump > 0.48) return
       } else {
-        if (gap > m.range) return
+        // Store the actual contact plane per strike. A fading trail must not
+        // follow a retreating opponent, or chase one after a miss.
+        m.contactX = b.x
+        m.inRange = gap <= m.range
+        if (!m.inRange) return
         const reach = m.high ? 0.82 : m.kind === 'kick' ? 0.34 : 0.48
         if (m.low ? Math.max(a.jump, b.jump) > 0.22 : Math.abs(a.jump - b.jump) > reach) return
       }
@@ -557,7 +594,7 @@ const Arcade = (() => {
         clearMark(a)
       }
       if (m.drain) {
-        const heal = Math.min(100 - a.hp, m.drain)
+        const heal = Math.min(maxHp - a.hp, m.drain)
         a.hp += heal
         if (heal) this.emit('heal', a, heal, m.kind)
       }
@@ -695,13 +732,13 @@ const Arcade = (() => {
         return
       }
       this.t += dt
-      if (this.mode !== 2 && this.t >= 60 && this.p[0].hp !== this.p[1].hp)
+      if (!this.practice && this.t >= 60 && this.p[0].hp !== this.p[1].hp)
         return this.end(this.p[0].hp > this.p[1].hp ? 0 : 1)
       for (const a of this.p)
         if (a.mark && this.t >= a.expires) {
           clearMark(a)
         }
-      if (this.mode === 0) this.ai()
+      if (!this.practice) this.ai()
       if (this.cinema) return
       for (const a of this.p) {
         for (const key of ['block', 'hit', 'inv', 'stun', 'root']) a[key] = Math.max(0, a[key] - dt)
@@ -711,6 +748,7 @@ const Arcade = (() => {
         if (a.jump > 0 && !['rise', 'dive'].includes(a.action && a.action.kind)) {
           a.vy -= dt * 14
           a.jump = Math.max(0, a.jump + dt * a.vy)
+          if (!a.jump) this.emit('land', a)
         }
         if (a.action) {
           this.attack(a, dt)
@@ -729,17 +767,21 @@ const Arcade = (() => {
         if (a.dash && this.t >= a.dashUntil && !a.dir) a.dash = 0
         a.guard = defending(a) && (a.block > 0 || this.threatened(a))
         a.crouch = a.dir === 'down' && !a.guard && !a.jump
-        if (a.guard || a.root) continue
+        if (a.guard || a.root) {
+          resetStride(a)
+          continue
+        }
         if (a.up > 0 && (a.up -= dt) <= 0 && !a.jump) {
           a.jump = 0.01
           a.vy = 4.4
+          this.emit('jump', a)
         }
         a.walk = a.dash || horizontal(a.dir)
         const forward = a.walk === a.face
-        const speed = a.dash ? (forward ? 88 : 80) : forward ? 47 : 34
+        const speed = a.dash ? (forward ? 120 : 104) : forward ? 72 : 57
         const start = a.x
         this.shift(a, a.x + a.walk * dt * speed)
-        a.stride += Math.abs(a.x - start) * 0.22
+        groundStep(a, a.x - start, dt)
         if (a.x === start) a.walk = 0
       }
       for (let i = this.shots.length - 1; i >= 0; i--) {
@@ -748,6 +790,6 @@ const Arcade = (() => {
       }
     }
   }
-  return { roster, directions, arrows, stages, Match, clamp, basicRange, bonusDamage, markLife }
+  return { roster, directions, arrows, stages, Match, clamp, basicRange, bonusDamage, markLife, maxHp }
 })()
 if (typeof module !== 'undefined') module.exports = Arcade
