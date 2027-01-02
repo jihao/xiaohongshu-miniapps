@@ -283,7 +283,7 @@ function render() {
     )
       style += ' marked'
     html +=
-      '<button class="tile ' +
+      '<button ' + (walking ? 'disabled ' : '') + 'class="tile ' +
       style +
       '" data-pos="' +
       p +

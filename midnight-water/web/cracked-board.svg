@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#ee8850"/>
+      <stop offset=".44" stop-color="#ca5433"/>
+      <stop offset=".88" stop-color="#df7041"/>
+      <stop offset="1" stop-color="#9b4036"/>
+    </linearGradient>
+    <g id="nail">
+      <circle r="2.5" cy="1" fill="#ffb26a"/>
+      <circle r="2.5" fill="#652d32"/>
+      <circle r="1.5" fill="#af7360"/>
+      <path d="M-1 0v-1h2" stroke="#ffd394" fill="none"/>
+    </g>
+    <path id="split" d="M1 20L11 24 19 23 33 34 26 36 41 41 44 39 54 46 63 47
+      V50L53 49 43 43 40 45 17 36 26 33 17 26 10 27 1 25Z
+      M18 26l5-9 5-1 7-6-6 8-4 1-4 8zM27 39l-5 7-5-1-8 5 7-7 5 1 3-6zM43 42l7-7 9-2-8 4-5 6z"/>
+  </defs>
+  <!-- Let the room's wood grain show through the warm stain. -->
+  <rect x="1" y="1" width="62" height="62" rx="4" fill="url(#wood)" fill-opacity=".78" stroke="#582435" stroke-width="2"/>
+  <path d="M2 58V5l3-3h54l3 3v53l-3 3H5z" fill="none" stroke="#ffb270" stroke-width="2"/>
+  <path d="M4 5h34M45 5h13M5 58h18" stroke="#ffd28a" stroke-linecap="round"/>
+  <g fill="none" stroke="#8c3831" stroke-opacity=".72" stroke-linecap="round">
+    <path d="M14 10q8 2 16-2h11M5 16q9 0 13 3m13 2q6-6 17-5M5 33q7-3 12 0M5 37h9M35 32q6-3 12-2t12-1M24 53q8-6 22-2M34 55h14"/>
+    <path stroke="#ffab62" d="M7 18l7 2m15 4q5-4 11-5M6 39h6m16 15q6-3 12-2"/>
+  </g>
+  <use href="#nail" x="9" y="10"/>
+  <use href="#nail" x="55" y="55"/>
+  <use href="#split" y="2" fill="#ffbb72"/>
+  <use href="#split" y="-1" fill="#91342e"/>
+  <use href="#split" fill="#39192b"/>
+</svg>

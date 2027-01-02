@@ -11,7 +11,8 @@ from json import loads
 
 web = Path("web")
 files = ["index.html", "mini_tool.json", "game.css", "engine.js", "levels.js",
-         "game.js", "platform.js", "rewards.js", "poster.js", "poster-art.js", "night.jpg", "awake.jpg", "floor.jpg", "pieces.png"]
+         "game.js", "platform.js", "rewards.js", "poster.js", "poster-art.js", "night.jpg", "awake.jpg",
+         "floor.jpg", "cracked-board.svg", "pieces.png"]
 manifest = loads((web / "mini_tool.json").read_text())
 assert manifest.get("is_high_consumption_scene") is False and len(manifest) == 1
 output = Path("midnight-water.zip")
